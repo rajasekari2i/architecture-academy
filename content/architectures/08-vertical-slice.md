@@ -29,41 +29,35 @@ There is a deeper idea underneath, and it is worth stating plainly:
 That trade is the whole architecture. If you want one canonical implementation of every concept, this is the wrong style. If you want a feature to be understandable, changeable and deletable in one place, it is the right one.
 
 ## Architecture diagram
-```mermaid
-flowchart TB
-    HOST["<b>Application host</b><br>routing · middleware · composition root"]
-    subgraph V1["Place Order"]
-        direction TB
-        E1["POST /orders"] --> R1["order rules"] --> D1["orders table"]
-    end
-    subgraph V2["Cancel Order"]
-        direction TB
-        E2["POST /orders/cancel"] --> R2["cancellation rules"] --> D2["orders table"]
-    end
-    subgraph V3["Apply Coupon"]
-        direction TB
-        E3["POST /coupons/apply"] --> R3["discount rules"] --> D3["coupons table"]
-    end
-    HOST --> V1 & V2 & V3
-    SHARED["<b>Shared</b><br>cross-cutting only<br>DbContext · logging · auth · message bus"]
-    D1 --> SHARED
-    D2 --> SHARED
-    D3 --> SHARED
-```
+<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" class="slices" role="img" aria-label="Four horizontal layers — UI, Application, Domain and Infrastructure — with a single vertical slice cutting down through all four of them.">
+<text class="slices__tag" x="138" y="22" text-anchor="middle">New feature</text>
+<rect class="slices__band" data-depth="0" x="10" y="40" width="740" height="96" rx="6" />
+<rect class="slices__band" data-depth="1" x="10" y="148" width="740" height="96" rx="6" />
+<rect class="slices__band" data-depth="2" x="10" y="256" width="740" height="96" rx="6" />
+<rect class="slices__band" data-depth="3" x="10" y="364" width="740" height="96" rx="6" />
+<text class="slices__layer" x="380" y="94" text-anchor="middle">UI</text>
+<text class="slices__layer" x="380" y="202" text-anchor="middle">Application</text>
+<text class="slices__layer" x="380" y="310" text-anchor="middle">Domain</text>
+<text class="slices__layer" x="380" y="418" text-anchor="middle">Infrastructure</text>
+<rect class="slices__cut" x="78" y="32" width="120" height="436" rx="8" />
+<text class="slices__cutlabel" x="138" y="250" text-anchor="middle" transform="rotate(-90 138 250)">Vertical Slice</text>
+</svg>
 
-**Explanation:** Each bordered column is one **slice** — one feature, owning everything it needs from the web endpoint at the top to the table it reads at the bottom. In a layered application those three rows would be three separate projects shared by every feature, and adding a field would mean editing all three. Here the cut runs the other way: the slice is the unit, and the layers live *inside* it.
+**Explanation:** The four bands are the layers a request passes through in almost any application — the screen or endpoint, the application service that coordinates the work, the domain rules, and the database and other infrastructure. A layered architecture treats each band as a separate project owned by everybody: one folder of controllers, one of services, one of repositories.
 
-- **Application host** is the shell the framework needs — where the app starts, how requests are routed, what middleware runs. It references every slice because it has to wire them up. It holds no business rules.
-- **A slice** is a complete feature. It may be as simple or as elaborate as its own problem deserves: a read-only screen can be a single SQL query, while a complex workflow can have a rich domain model next door, and neither forces the other to change.
-- **Shared** is only what genuinely belongs to no feature — database context, logging, authentication, the message bus. It is not a dumping ground for "code two slices happen to use".
+Vertical Slice turns the cut ninety degrees. **The orange column is one feature**, and it owns a piece of every band — its own endpoint, its own coordination, its own rules, its own queries. Adding a feature means adding a column, not editing four shared projects.
+
+- **The bands do not disappear.** A slice still has a UI part and a data part; the separation of concerns is still there. What changes is where the boundary with *other features* sits.
+- **The column is the unit of work.** One developer can build, test and delete it without opening anything another feature owns.
+- **Only genuinely cross-cutting code stays horizontal** — the database context, logging, authentication, the message bus. Everything else lives in a column.
 
 **What to notice:**
-- **There is no horizontal layer spanning the slices.** The three columns never touch. That empty space between them is the architecture: it is why `Apply Coupon` can be rewritten without opening `Place Order`.
-- **Place Order and Cancel Order both end at the orders table.** Sharing *data* is normal and expected. Sharing *code* is what this style refuses — each slice writes its own query against that table.
-- **Arrows only run downward.** The host may reference a slice, a slice may reference Shared, and nothing points back up.
-- **Nothing points sideways, and that is deliberate.** The moment `Apply Coupon` imports a class from `Place Order`, the two are welded together and you have a layered application again — just with the layers hidden inside feature folders.
+- **The slice crosses every band, and that is the whole idea.** In a layered application a single new field means editing the controller project, the service project and the repository project. Here it means editing one column.
+- **Nothing is shared between columns.** The moment one feature imports a class from another, the two are welded together and you have a layered application again, just with the layers hidden inside feature folders.
+- **Two slices may still read the same table.** Sharing *data* is normal. Sharing *code* is what this style refuses — each slice writes its own query.
+- **A slice may be as thin or as thick as its problem deserves.** A read-only screen can be one SQL statement that touches no domain model at all, while a complex workflow next door has a rich one. Neither forces the other to change.
 
-**A common trap:** developers arriving from Hexagonal or Clean see a folder called Core or Shared and fill it with domain rules, value objects and services, because that is what those words mean there. Here they mean the opposite — the host is framework plumbing, Shared is infrastructure, and business rules belong *inside the slice that needs them*. Expect to correct this in review for a while.
+**A common trap:** developers arriving from Hexagonal or Clean look for a folder called Core or Domain to put the rules in, because that is what those words mean there. Here the rules belong *inside the slice that needs them*, and a shared Domain project quietly rebuilds the coupling the style exists to remove. Expect to correct this in review for a while.
 
 ## Layer-by-layer: horizontal vs vertical
 ```mermaid

@@ -224,3 +224,32 @@
 
 .rings__arrow { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
 .rings__head  { fill: var(--accent-soft); stroke: none; }
+
+/* Vertical Slice (08). Hand-authored for the same reason as the rings above:
+   the whole point of the picture is one box OVERLAPPING four others, and
+   Mermaid has no way to draw overlapping shapes — it lays nodes out, it does
+   not let you place them. Layer order here is document order, so .slices__cut
+   must stay the last painted rect or the bands cover it. */
+.slices { display: block; margin: 0 auto; height: auto; max-width: 760px; }
+.slices text { font-family: var(--font-ui); }
+
+.slices__band {
+  fill: color-mix(in srgb, var(--accent) 6%, transparent);
+  stroke: var(--accent-border);
+}
+.slices__band[data-depth='1'] { fill: color-mix(in srgb, var(--accent) 9%, transparent); }
+.slices__band[data-depth='2'] { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+.slices__band[data-depth='3'] { fill: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+.slices__layer { fill: var(--accent-pale); font-size: 19px; font-weight: 600; }
+
+/* The slice reads as "on top" through value and weight rather than a second
+   hue: amber on this site means "not a good fit" and the client card, and a
+   diagram's hero element must not borrow that meaning. */
+.slices__cut {
+  fill: var(--surface-accent);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.slices__cutlabel { fill: var(--text); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+.slices__tag { fill: var(--muted); font-size: 13px; font-weight: 500; }

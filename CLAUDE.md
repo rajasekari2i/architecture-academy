@@ -146,7 +146,8 @@ takes ~13-20s (Mermaid renders 49 diagrams in headless Chromium); a warm one
 
 ## Diagrams
 
-The site renders **52 diagrams**: two per lesson, one on the decision guide,
+The site renders **52 diagrams** — 49 Mermaid plus 3 hand-authored SVG:
+two per lesson, one on the decision guide,
 one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
 and N-tier (added from the AlgoMaster client-server article) and two more on
 MVC/MVP/MVVM.
@@ -184,13 +185,17 @@ Mermaid ignores a subgraph's `direction` as soon as subgraphs are linked, so a
 single combined diagram renders either as reversed columns or a 1500px-tall
 sliver.
 
-**Onion and Clean use hand-authored inline SVG, not Mermaid** — Mermaid has no
-concentric shapes, and nested subgraphs render as left-aligned rectangles with
-large dead space. `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block
-in markdown into real hast elements so `rehype-diagram-frames` frames it like
-any other diagram, and the `.rings` styles in `lesson.css` colour it from the
-design tokens (inline SVG can read CSS custom properties, so nothing is
-hardcoded). Two markdown rules matter when editing them: **no blank line inside
+**Three diagrams are hand-authored inline SVG, not Mermaid** — Onion, Clean and
+Vertical Slice. Mermaid lays nodes out; it does not let you place them, so it
+cannot draw concentric rings (Onion, Clean) and it cannot draw one box
+*overlapping* four others (Vertical Slice, whose whole point is a column
+crossing the layer bands). Nested subgraphs render as left-aligned rectangles
+with large dead space. `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>`
+block in markdown into real hast elements so `rehype-diagram-frames` frames it
+like any other diagram, and the `.rings` / `.slices` styles in `lesson.css`
+colour them from the design tokens (inline SVG can read CSS custom properties,
+so nothing is hardcoded). In `.slices`, paint order is document order — the
+slice rect must stay last or the bands cover it. Two markdown rules matter when editing them: **no blank line inside
 the SVG** (a blank line ends the HTML block and the rest becomes stray
 paragraphs) and **a blank line after `</svg>`** (without it the following
 `**Explanation:**` is swallowed into the HTML block — the plugin throws rather
