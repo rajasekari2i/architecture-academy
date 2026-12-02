@@ -36,6 +36,8 @@ flowchart TD
     L6 --> FINISH(["Finish: Decision Guide — choose and explain"])
 ```
 
+**Explanation:** Read it top to bottom. Each box is one lesson and each level is a group of lessons that answer the same question; the arrow out of a level means its limit is what the next level exists to fix. Level 1 gives you the shapes most software already has, Level 2 protects the business rules from the technology around them, Level 3 splits a system along business lines, Level 4 splits it across machines, Level 5 changes how it moves data, and Level 6 handles the loads the earlier levels cannot. You finish at the Decision Guide, where you choose between them for a real business.
+
 ## Level 1 — Foundations
 **Monolithic, Client-Server, Layered, MVC/MVP/MVVM**
 Why first: these are the shapes most software already has. You must understand "one application", "client asks, server answers" and "separate layers" before anything else makes sense.

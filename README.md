@@ -63,7 +63,7 @@ npm run dev                       # http://localhost:4321
 > `src/plugins/`, `src/lib/mermaid-theme.ts` or the markdown config, run
 > `npm run clean` first — otherwise the cached HTML is reused and your change
 > appears to do nothing. This affects `astro dev` too, so restart it afterwards.
-> A cold build takes 15–20s (49 diagrams render in headless Chromium); a warm
+> A cold build takes 15–20s (50 diagrams render in headless Chromium); a warm
 > one about a second.
 
 ## How it is put together
@@ -141,7 +141,7 @@ real bugs here.
 npm run build:clean && npm run check     # expect 0 errors, 0 warnings, 0 hints
 ```
 
-Then against `npm run preview`: 51 diagrams render and are framed with 0 raw
+Then against `npm run preview`: 52 diagrams render and are framed with 0 raw
 mermaid blocks, all 22 lessons emit their sections in template order, prev/next
 walks 1 → 22 and ends at the decision guide, every internal link and anchor
 resolves, axe-core reports 0 WCAG 2.1 AA violations on every page type, and no

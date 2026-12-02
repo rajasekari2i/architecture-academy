@@ -1,5 +1,6 @@
 import { getEntry } from 'astro:content';
 import { smartQuotes } from './typography';
+import { renderMarkdownSnippet } from './render-markdown.ts';
 
 /**
  * The roadmap page needs each level's "Why here" and "Ready to move on when"
@@ -42,6 +43,29 @@ export interface RoadmapIntro {
   lede: string;
   /** The closing "Finish — The Decision Guide" paragraph. */
   finish: string;
+}
+
+/**
+ * The whole-path flowchart from content/02-roadmap.md, rendered to framed
+ * inline SVG through the site's own markdown pipeline.
+ *
+ * This page is built from structured data rather than from `<Content />`, so
+ * without this the fence in that file would never reach a page — it was
+ * authored and silently dropped for the first version of this site.
+ */
+export async function getRoadmapDiagram(): Promise<string> {
+  const entry = await getEntry('pages', 'roadmap');
+  // The fence plus its **Explanation:** paragraph — rehype-diagram-frames
+  // absorbs that paragraph into the diagram frame, which is how the other 50
+  // diagrams on the site are presented.
+  const fence = (entry?.body ?? '').match(/^```mermaid\n[\s\S]+?\n```\n\n\*\*Explanation:\*\*[\s\S]+?(?=\n\n)/m);
+  if (!fence) {
+    throw new Error(
+      'content/02-roadmap.md must contain a ```mermaid fence followed by a blank line ' +
+        'and an **Explanation:** paragraph — the roadmap overview renders from it.',
+    );
+  }
+  return renderMarkdownSnippet(fence[0]);
 }
 
 /** Mirrors github-slugger, which is what the markdown pipeline uses. */

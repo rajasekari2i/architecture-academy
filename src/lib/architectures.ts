@@ -1,4 +1,4 @@
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Architecture = CollectionEntry<'architectures'>;
 
@@ -79,16 +79,17 @@ export function lessonHref(slug: string): string {
  * (one per tier) and MVC/MVP/MVVM four, so the home page advertised 46 when
  * the real figure was 51. Count the markdown instead of predicting it.
  *
- * Counted: the 22 lessons and the decision guide, i.e. every page that renders
- * a markdown body. Deliberately NOT counted: `content/02-roadmap.md`, whose
- * flowchart never reaches the page — roadmap.astro builds that page from
- * structured data (see lib/roadmap.ts) and ignores the body.
+ * Counted: the 22 lessons, the decision guide, and the roadmap. The roadmap is
+ * the odd one — roadmap.astro builds that page from structured data rather than
+ * from `<Content />`, so its flowchart reaches the page through
+ * `getRoadmapDiagram()` instead. It is still rendered, so it still counts.
+ * `content/01-introduction.md` carries no diagrams.
  */
 const DIAGRAM_RE = /^```mermaid|<svg/gm;
 
 export async function getDiagramCount(): Promise<number> {
   const lessons = await getCollection('architectures');
-  const guide = await getEntry('pages', 'decision-guide');
-  const bodies = [...lessons.map((l) => l.body ?? ''), guide?.body ?? ''];
+  const pages = await getCollection('pages');
+  const bodies = [...lessons, ...pages].map((e) => e.body ?? '');
   return bodies.reduce((n, body) => n + (body.match(DIAGRAM_RE) ?? []).length, 0);
 }

@@ -2,11 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProgressController from '@/components/lesson/ProgressController.astro';
 import { getArchitectures, getLevels, lessonHref, TOTAL_LESSONS } from '@/lib/architectures';
-import { getRoadmap, FINISH_ANCHOR } from '@/lib/roadmap';
+import { getRoadmap, getRoadmapDiagram, FINISH_ANCHOR } from '@/lib/roadmap';
+import '@/styles/lesson.css';
 
 const levels = await getLevels();
 const all = await getArchitectures();
 const { levels: copy, intro } = await getRoadmap();
+const diagram = await getRoadmapDiagram();
 
 const byLevel = new Map(copy.map((c) => [c.level, c]));
 const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
@@ -46,6 +48,11 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
         </p>
       </div>
     </div>
+  </section>
+
+  <section class="shell overview" aria-labelledby="overview-title">
+    <h2 class="eyebrow" id="overview-title">The whole path at a glance</h2>
+    <Fragment set:html={diagram} />
   </section>
 
   <section class="shell rail">
@@ -125,7 +132,24 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
   <ProgressController />
 </BaseLayout>
 
+<!-- The diagram arrives via set:html, so it carries no scope attribute and
+     Astro's scoped styles cannot reach it. Namespaced global instead.
+     lesson.css floors diagrams at 480px on narrow screens; this map is the
+     widest on the site (1289px natural), so 480px would scale it to 0.37 and
+     the labels would be unreadable even while scrolling. -->
+<style is:global>
+  /* The container can only give this diagram its natural 1289px above roughly
+     1300px of viewport. Below ~1024px it would otherwise shrink to fit — 0.57
+     at tablet width, where the labels stop being readable. Floor it at 960px
+     (0.75 scale, the site's readability threshold) and scroll instead. */
+  @media (max-width: 1024px) {
+    .overview .diagram__scroll > svg { min-width: 960px; }
+  }
+</style>
+
 <style>
+  .overview { padding-block: 56px 8px; }
+  .overview .eyebrow { margin: 0 0 20px; }
   .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
   .glow { position: absolute; inset: 0; pointer-events: none; }
   .inner {

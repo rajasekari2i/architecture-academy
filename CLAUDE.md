@@ -143,21 +143,39 @@ takes ~13-20s (Mermaid renders 49 diagrams in headless Chromium); a warm one
 
 ## Diagrams
 
-The site renders **51 diagrams**: two per lesson, one on the decision guide,
-four more on the client-server page comparing 1-, 2-, 3- and N-tier (added from
-the AlgoMaster client-server article) and two more on MVC/MVP/MVVM.
+The site renders **52 diagrams**: two per lesson, one on the decision guide,
+one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
+and N-tier (added from the AlgoMaster client-server article) and two more on
+MVC/MVP/MVVM.
 
 **Never hardcode that number.** `getDiagramCount()` in `src/lib/architectures.ts`
-counts ```mermaid fences and inline `<svg>` across the lessons and the decision
-guide, and the home-page stat tile reads it. The tile previously computed
-`lessons * 2 + 2`, which silently went stale the moment client-server grew to
-six diagrams — it advertised 46 against a real 51.
+counts ```mermaid fences and inline `<svg>` across both collections, and the
+home-page stat tile reads it. The tile previously computed `lessons * 2 + 2`,
+which silently went stale the moment client-server grew to six diagrams — it
+advertised 46 against a real 51.
 
-A 52nd diagram exists in `content/02-roadmap.md` and is **deliberately not
-rendered**: `roadmap.astro` builds that page from structured data parsed by
-`lib/roadmap.ts`, which reads the prose and ignores the body's fence. If that
-flowchart should appear, it needs rendering explicitly — and then
-`getDiagramCount()` has to include the roadmap entry. That page is the one lesson that uses `###`
+**The roadmap diagram takes a different route to the page.** `roadmap.astro`
+builds that page from structured data parsed by `lib/roadmap.ts`, not from
+`<Content />`, so the fence in `content/02-roadmap.md` would never render. It is
+pulled out by `getRoadmapDiagram()` and run through `renderMarkdownSnippet()`
+(`src/lib/render-markdown.ts`), which uses the **same** plugin list as every
+other page — `src/lib/markdown-pipeline.ts` is imported both by that renderer
+and by `astro.config.mjs` precisely so the two cannot drift. A diagram rendered
+through a second, slightly different pipeline would be themed or framed
+differently from the other 51, and only an eye would catch it.
+
+Two consequences worth knowing:
+
+- That extraction regex requires the fence to be followed by a blank line and an
+  `**Explanation:**` paragraph, and throws with a clear message if not. The
+  paragraph is absorbed into the diagram frame, as on every other page.
+- The diagram is the widest on the site (1289px natural). `lesson.css` floors
+  diagrams at 480px below 760px viewport, which would scale this one to 0.37.
+  `roadmap.astro` overrides that to a 960px floor below 1024px — note the
+  override must be `is:global`, because the diagram arrives via `set:html` and
+  carries no scope attribute for Astro's scoped CSS to match.
+
+That page is the one lesson that uses `###`
 subsections — each tier gets its own diagram and explanation panel, because
 Mermaid ignores a subgraph's `direction` as soon as subgraphs are linked, so a
 single combined diagram renders either as reversed columns or a 1500px-tall
@@ -187,7 +205,7 @@ palette changes, those two `classDef` lines change with it.
 **The lesson article column is only ~874px wide** (1240 shell − 48 gutters −
 220 TOC − 56 gap). A Mermaid SVG wider than that is scaled down to fit, and
 past roughly 1200px natural width the labels stop being readable. An audit of
-all 51 diagrams once found 14 rendering below 0.75 scale, the worst at 0.41.
+all 51 lesson diagrams once found 14 rendering below 0.75 scale, the worst at 0.41.
 
 Rules that keep diagrams readable:
 - **`flowchart LR` only for chains of about four boxes.** Longer pipelines go
@@ -248,7 +266,7 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 51 diagrams render and are framed, 0 raw mermaid
+Then against `npm run preview`: 52 diagrams render and are framed, 0 raw mermaid
 blocks, all 22 lessons emit sections in template order with ids
 `meaning/diagram/layers/example/purpose/principles/check/client`, prev/next
 walks 1→22 and ends at the Decision Guide, 752 internal links and all 202
