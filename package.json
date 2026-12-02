@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "clean": "rm -rf dist .astro node_modules/.astro/data-store.json",
-    "build:clean": "npm run clean && astro build"
+    "build:clean": "npm run clean && astro build",
+    "diagrams": "npm run clean && rm -rf diagrams && DIAGRAMS_WRITE=1 astro build && echo \"diagrams/ rebuilt \u2014 commit it\""
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -19,9 +20,11 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@types/node": "^26.6.11",
+    "hast-util-from-html-isomorphic": "^2.0.0",
     "hast-util-to-string": "^3.0.1",
+    "mermaid-isomorphic": "^3.1.0",
     "playwright": "^1.65.1",
-    "rehype-mermaid": "^3.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "unist-util-visit-parents": "^6.1.0"
   }
 }

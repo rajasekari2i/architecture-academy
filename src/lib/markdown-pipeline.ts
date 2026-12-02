@@ -15,7 +15,7 @@ import type { RehypePlugins, SyntaxHighlightConfig } from '@astrojs/markdown-rem
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import rehypeMermaid from 'rehype-mermaid';
+import rehypeMermaidCached from '../plugins/rehype-mermaid-cached.ts';
 import rehypeInlineSvg from '../plugins/rehype-inline-svg.ts';
 import rehypeLessonSections from '../plugins/rehype-lesson-sections.ts';
 import rehypeDiagramFrames from '../plugins/rehype-diagram-frames.ts';
@@ -46,19 +46,18 @@ if (!existsSync(DIAGRAM_FONT_CSS)) {
 }
 
 export const rehypePlugins: RehypePlugins = [
-  // ```mermaid fences are rendered to inline SVG at BUILD time (headless
-  // Chromium via Playwright), so pages ship no diagram JavaScript and the
-  // diagrams are present for search engines and no-JS readers.
+  // ```mermaid fences become inline SVG read from the committed diagrams/
+  // cache, so no build anywhere needs a browser. `npm run diagrams` is the one
+  // command that renders them (see src/plugins/rehype-mermaid-cached.ts).
   [
-    rehypeMermaid,
+    rehypeMermaidCached,
     {
-      strategy: 'inline-svg',
+      cacheDir: resolve(process.cwd(), 'diagrams'),
       mermaidConfig,
-      // Load the same font file the page will use, so Mermaid measures label
-      // boxes with the metrics they are finally rendered at. Without this,
-      // labels are clipped ("ADAPTER" -> "ADAPTEF").
+      // The same font file the page will use, so Mermaid measures label boxes
+      // with the metrics they are finally rendered at. Without this, labels
+      // are clipped ("ADAPTER" -> "ADAPTEF").
       css: pathToFileURL(DIAGRAM_FONT_CSS),
-      launchOptions: { args: ['--no-sandbox'] },
     },
   ],
   // Hand-authored inline SVG becomes real elements before the framing plugin

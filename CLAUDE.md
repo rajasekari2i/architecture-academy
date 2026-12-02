@@ -46,9 +46,12 @@ not "fix" it back.
 light mode. This was decided with the user and overrides the brief's
 light+dark line. All tokens live in `src/styles/tokens.css`.
 
-**Deploy target is unset.** `astro.config.mjs` carries a `TODO(deploy)` comment
-marking where `site` and `base` go. Everything uses root-relative links, so
-those two lines are the only change needed.
+**Deployed on Vercel**, from `main`. `site` is set to
+`https://architecture-academy.vercel.app`, which is what makes `og:image`
+absolute; change it if a custom domain is attached. There is no `base` — the
+site is served from a root domain and every link is root-relative. Vercel runs
+a plain `npm run build`, which needs no browser (see **Diagrams**). There is
+still no sitemap or `robots.txt`.
 
 ## Adding an architecture
 
@@ -226,15 +229,44 @@ diagram its natural size on desktop. `.diagram__scroll > svg` only sets a
 `min-width` floor below 760px, so small diagrams are not stretched up on wide
 screens while narrow screens still scroll rather than shrink.
 
-```mermaid fences are rendered to **inline SVG at build time** via
-`rehype-mermaid` + Playwright, so pages ship no diagram JavaScript and the
-diagrams exist for search engines and no-JS readers. Total JS shipped: ~8KB.
+```mermaid fences become **inline SVG from a committed cache**, so pages ship
+no diagram JavaScript and the diagrams exist for search engines and no-JS
+readers. Total JS shipped: ~5KB.
+
+**Builds do not render Mermaid — `npm run diagrams` does.** The 50 rendered
+SVGs live in `diagrams/`, keyed by a hash of the fence text, and are committed.
+`src/plugins/rehype-mermaid-cached.ts` reads them; it only launches a browser
+under `DIAGRAMS_WRITE=1`, which is what `npm run diagrams` sets.
+
+This exists because of Vercel. Rendering Mermaid needs a real Chromium, and
+Vercel's build image is Amazon Linux: `playwright install --with-deps` cannot
+run there (no apt-get), and a plain `playwright install chromium` downloads a
+browser that will not launch because libnss3/libnspr4/libgbm are absent. The
+deploy died at `getBrowser`. A diagram is a pure function of its fence text, so
+rendering it on every deploy was never necessary.
+
+What this buys and what it costs:
+
+- No build anywhere needs a browser. A cold build is ~4s instead of ~16s.
+- **Edit a diagram and you must run `npm run diagrams` and commit `diagrams/`.**
+  Forget, and the build fails with the exact command to run — it cannot
+  silently ship the old picture, because the cache is keyed by content.
+- `npm run diagrams` runs `npm run clean` first. It must: without it Astro
+  reuses cached markdown and only the changed page re-renders, so the cache
+  comes out with a handful of entries instead of 50. This bit once already.
+- Mermaid builds element ids as `${prefix}-${index}` and each SVG carries a
+  `<style>` scoped to that id. The prefix is derived from the content hash, not
+  the position in a render batch, so ids stay unique per page and stable
+  wherever a diagram moves to.
+- `RENDER_VERSION` in the plugin is the escape hatch: bump it when something
+  would change rendered output without changing any fence — a Mermaid upgrade,
+  new theme variables, a different font — and every hash changes at once.
 
 Two things are easy to break here:
 
 - **Shiki must not touch mermaid fences.** `markdown.syntaxHighlight.excludeLangs`
-  includes `'mermaid'`; without it Shiki highlights the fence first and
-  `rehype-mermaid` never sees it.
+  includes `'mermaid'`; without it Shiki highlights the fence first and the
+  cache plugin never sees a `language-mermaid` code node.
 - **The render browser and the page must load the same font.** Mermaid measures
   label widths at build time in headless Chromium, then the SVG is displayed in
   the reader's browser. If those resolve different fonts the boxes are the wrong

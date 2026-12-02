@@ -5,11 +5,13 @@ import { unified } from '@astrojs/markdown-remark';
 // renderer in src/lib/render-markdown.ts cannot drift from this config.
 import { rehypePlugins, syntaxHighlight } from './src/lib/markdown-pipeline.ts';
 
-// TODO(deploy): when a hosting target is chosen, set `site` (absolute URL) and,
-// for a GitHub Pages project site, `base: '/architecture-academy'`. Everything
-// below uses root-relative links, so those two lines are the only change needed.
-
 export default defineConfig({
+  // Deployed on Vercel. `site` makes og:image absolute (the OG spec wants a
+  // full URL) and is what a sitemap or canonical tags would be built from.
+  // Preview deployments still serve from their own generated URLs; only the
+  // production domain belongs here. No `base` — this is a root domain, and
+  // every link in the site is root-relative.
+  site: 'https://architecture-academy.vercel.app',
   markdown: {
     syntaxHighlight,
     // The unified processor, so rehype plugins can run. (Astro 7's default

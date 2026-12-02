@@ -43,10 +43,13 @@ recommends a style from five answers.
 
 Node 22.23.4 or newer (Astro 7's floor) and npm 9.6.5+.
 
+Diagrams come from the committed `diagrams/` cache, so an ordinary build needs
+no browser. You only need Chromium (`npx playwright install chromium`) if you
+edit a diagram and have to re-render it.
+
 ```bash
 npm install
-npx playwright install chromium   # diagrams are rendered at build time
-npm run dev                       # http://localhost:4321
+npm run dev     # http://localhost:4321
 ```
 
 | Command | What it does |
@@ -57,14 +60,15 @@ npm run dev                       # http://localhost:4321
 | `npm run preview` | Serve the built `dist/` |
 | `npm run check` | `astro check` — types and template diagnostics |
 | `npm run clean` | Drop `dist/`, `.astro/` and the rendered-markdown cache |
+| `npm run diagrams` | Re-render every Mermaid diagram into `diagrams/` — **needs Chromium**, and the result must be committed |
 
 > **The markdown cache bites.** Rendered markdown is cached in
 > `node_modules/.astro/data-store.json`. After changing anything in
 > `src/plugins/`, `src/lib/mermaid-theme.ts` or the markdown config, run
 > `npm run clean` first — otherwise the cached HTML is reused and your change
 > appears to do nothing. This affects `astro dev` too, so restart it afterwards.
-> A cold build takes 15–20s (50 diagrams render in headless Chromium); a warm
-> one about a second.
+> A cold build takes about 4s. `npm run diagrams` takes ~30s, because that is
+> the one command that renders all 50 diagrams in headless Chromium.
 
 ## How it is put together
 
@@ -124,9 +128,11 @@ and a thinner lesson will read as a stub beside its neighbours.
   and no toggle. Every token lives in `src/styles/tokens.css`.
 - **"Good fit" is blue, "not a good fit" is amber** — not green and red. This is
   set in `design-reference/README.md` and deliberately overrides the build brief.
-- **Diagrams are rendered to inline SVG at build time** via `rehype-mermaid` and
-  Playwright, so pages ship no diagram JavaScript and every diagram is readable
-  by search engines and by readers without JS. Total JS shipped: about 4.7 KB.
+- **Diagrams are pre-rendered to inline SVG and committed** to `diagrams/`, so
+  pages ship no diagram JavaScript, every diagram is readable by search engines
+  and by readers without JS, and no build server needs a browser. Total JS
+  shipped: about 4.7 KB. Edit a diagram and you must run `npm run diagrams` and
+  commit the result — the build fails loudly rather than shipping a stale one.
 - **Onion and Clean use hand-authored SVG**, because Mermaid has no concentric
   shapes.
 - **Never define a global `.label` rule** — Mermaid uses that class inside its
@@ -151,10 +157,12 @@ page scrolls sideways at 390 / 820 / 1440 px.
 
 The site is fully static — build it and serve `dist/`.
 
-One step is outstanding: `astro.config.mjs` carries a `TODO(deploy)` marking
-where `site` and `base` go. Everything uses root-relative links, so those two
-lines are the only change needed. Setting `site` also upgrades `og:image` to an
-absolute URL and unlocks a sitemap and canonical URLs.
+Deployed on Vercel from `main`, with `site` set in `astro.config.mjs` to the
+production domain — change it if a custom domain is attached. Vercel runs a
+plain `npm run build`, which needs no browser because the diagrams are already
+rendered and committed.
+
+Still missing: a sitemap and a `robots.txt`.
 
 ## Credits
 
