@@ -46,6 +46,13 @@ flowchart TB
 - **Domain entities sit to the side,** connected by dotted lines rather than arrows, because they are not a step in the call chain — they are the vocabulary the middle bands share. An `Order` object is created in the business layer and persisted by the data layer; both speak about the same thing.
 - **The database is at the bottom, not the centre.** This is the detail that [Hexagonal](/architectures/hexagonal), [Onion](/architectures/onion) and [Clean](/architectures/clean) later object to: everything above ultimately depends on it.
 
+**What to notice:**
+- **There is no arrow from Presentation straight to the database, and that missing arrow is the architecture.** Every shortcut anyone is ever tempted to take would be drawn as a line that is not here. When you review this codebase, you are really checking that nobody has added one.
+- **Nothing points back up, even though results obviously travel back to the user.** The arrows are *dependencies*, not data flow — they record who is allowed to know about whom. Reading them as "the journey of a request" is the single most common misreading of a layered diagram.
+- **The dotted lines carry no arrowheads.** Direction would be meaningless: the business layer and the data layer both speak `Order`, neither owns it. A line with a head means "depends on"; a line without one means "shares a vocabulary with".
+- **Domain entities touch Business and Data access, but not Presentation.** The screen is not supposed to hand a raw `Order` to a template — it receives what it needs to display. The moment entities reach the top band, a change to a database column starts breaking web pages.
+- **The database is drawn as a cylinder, not a band.** It is the one box in the picture you do not write. Everything above it ultimately depends on it, which is exactly the dependency [Hexagonal](/architectures/hexagonal), [Onion](/architectures/onion) and [Clean](/architectures/clean) exist to invert.
+
 **What a layer buys you individually:** the presentation layer can be scaled out behind a load balancer without touching the rules; the business layer can be reused by a web app, a mobile API and a nightly batch job; the data access layer can switch database vendors without the rules noticing — provided nobody cheated.
 
 ## Layer-by-layer: "Place an order" flowing through the layers
