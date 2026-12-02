@@ -133,9 +133,10 @@ and a thinner lesson will read as a stub beside its neighbours.
   and by readers without JS, and no build server needs a browser. Total JS
   shipped: about 4.7 KB. Edit a diagram and you must run `npm run diagrams` and
   commit the result — the build fails loudly rather than shipping a stale one.
-- **Onion, Clean and Vertical Slice use hand-authored SVG.** Mermaid lays nodes
-  out rather than letting you place them, so it cannot draw concentric rings or
-  one box overlapping another.
+- **Onion, Clean, Vertical Slice and Space-Based use hand-authored SVG.**
+  Mermaid lays nodes out rather than letting you place them, so it cannot draw
+  concentric rings, one box overlapping another, or a layout that routes a path
+  around the outside of the diagram.
 - **Never define a global `.label` rule** — Mermaid uses that class inside its
   own rendered SVG. The site's eyebrow utility is `.eyebrow` for this reason.
 

@@ -30,27 +30,96 @@ Because there is **no central database in the request path**, the database bottl
 **The trade is severe and should be stated plainly.** Memory is finite and volatile. This suits **short-lived, high-volume data** — seat holds, bids, cart contents — and is a poor fit for a core ledger where a write must be durable the instant it is acknowledged.
 
 ## Architecture diagram
-```mermaid
-flowchart TB
-    U["Millions of users"] --> LB["Load balancer"]
-    LB --> PU1["Processing unit 1: app + in-memory data"]
-    LB --> PU2["Processing unit 2: app + in-memory data"]
-    LB --> PU3["Processing unit 3: app + in-memory data"]
-    PU1 <--> GRID["Data grid: keeps in-memory copies in sync"]
-    PU2 <--> GRID
-    PU3 <--> GRID
-    GRID --> DW["Data writer: background updates"] --> DB[("Database")]
-    DB --> DR["Data reader: loads data at start-up"] --> GRID
-```
-**Explanation:** Requests are handled entirely from memory, which is extremely fast. When load rises, more processing units are started automatically. The database is written asynchronously by **data writers**, and **data readers** load data into memory on start-up.
+<svg viewBox="0 0 760 614" xmlns="http://www.w3.org/2000/svg" class="space" role="img" aria-label="Three replicated processing units, each holding application modules, an in-memory data grid and a replication engine. The units replicate to each other and sit above a virtualised middleware band containing the messaging, data and processing grids and the deployment manager. Below, a data reader and data pump load the units from the database at start-up, and a second data pump and data writer push changes back to it asynchronously.">
+<rect class="space__pu" x="100" y="24" width="193" height="200" rx="8" />
+<text class="space__putitle" x="196" y="46" text-anchor="middle">Processing unit 1</text>
+<rect class="space__mod" x="149" y="56" width="26" height="22" rx="3" />
+<rect class="space__mod" x="183" y="56" width="26" height="22" rx="3" />
+<rect class="space__mod" x="217" y="56" width="26" height="22" rx="3" />
+<rect class="space__inner" x="112" y="90" width="169" height="64" rx="5" />
+<text class="space__innerlabel" x="196" y="112" text-anchor="middle">In-memory data grid</text>
+<text class="space__sub" x="162" y="136" text-anchor="middle">cache</text>
+<rect class="space__cache" x="188" y="127" width="13" height="11" rx="2" />
+<rect class="space__cache" x="206" y="127" width="13" height="11" rx="2" />
+<rect class="space__cache" x="224" y="127" width="13" height="11" rx="2" />
+<rect class="space__inner" x="112" y="166" width="169" height="38" rx="5" />
+<text class="space__innerlabel" x="196" y="190" text-anchor="middle">Replication engine</text>
+<rect class="space__pu" x="323" y="24" width="193" height="200" rx="8" />
+<text class="space__putitle" x="419" y="46" text-anchor="middle">Processing unit 2</text>
+<rect class="space__mod" x="372" y="56" width="26" height="22" rx="3" />
+<rect class="space__mod" x="406" y="56" width="26" height="22" rx="3" />
+<rect class="space__mod" x="440" y="56" width="26" height="22" rx="3" />
+<rect class="space__inner" x="335" y="90" width="169" height="64" rx="5" />
+<text class="space__innerlabel" x="419" y="112" text-anchor="middle">In-memory data grid</text>
+<text class="space__sub" x="385" y="136" text-anchor="middle">cache</text>
+<rect class="space__cache" x="411" y="127" width="13" height="11" rx="2" />
+<rect class="space__cache" x="429" y="127" width="13" height="11" rx="2" />
+<rect class="space__cache" x="447" y="127" width="13" height="11" rx="2" />
+<rect class="space__inner" x="335" y="166" width="169" height="38" rx="5" />
+<text class="space__innerlabel" x="419" y="190" text-anchor="middle">Replication engine</text>
+<rect class="space__pu" x="546" y="24" width="193" height="200" rx="8" />
+<text class="space__putitle" x="642" y="46" text-anchor="middle">Processing unit 3</text>
+<rect class="space__mod" x="595" y="56" width="26" height="22" rx="3" />
+<rect class="space__mod" x="629" y="56" width="26" height="22" rx="3" />
+<rect class="space__mod" x="663" y="56" width="26" height="22" rx="3" />
+<rect class="space__inner" x="558" y="90" width="169" height="64" rx="5" />
+<text class="space__innerlabel" x="642" y="112" text-anchor="middle">In-memory data grid</text>
+<text class="space__sub" x="608" y="136" text-anchor="middle">cache</text>
+<rect class="space__cache" x="634" y="127" width="13" height="11" rx="2" />
+<rect class="space__cache" x="652" y="127" width="13" height="11" rx="2" />
+<rect class="space__cache" x="670" y="127" width="13" height="11" rx="2" />
+<rect class="space__inner" x="558" y="166" width="169" height="38" rx="5" />
+<text class="space__innerlabel" x="642" y="190" text-anchor="middle">Replication engine</text>
+<path class="space__link" d="M293 185 L323 185" marker-start="url(#sb-head)" marker-end="url(#sb-head)" />
+<path class="space__link" d="M516 185 L546 185" marker-start="url(#sb-head)" marker-end="url(#sb-head)" />
+<rect class="space__band" x="100" y="272" width="639" height="104" rx="8" />
+<text class="space__bandtitle" x="419" y="298" text-anchor="middle">Virtualised middleware</text>
+<rect class="space__cell" x="112" y="312" width="146" height="48" rx="5" />
+<text class="space__celltext" x="185" y="341" text-anchor="middle">Messaging grid</text>
+<rect class="space__cell" x="268" y="312" width="146" height="48" rx="5" />
+<text class="space__celltext" x="341" y="341" text-anchor="middle">Data grid</text>
+<rect class="space__cell" x="424" y="312" width="146" height="48" rx="5" />
+<text class="space__celltext" x="497" y="341" text-anchor="middle">Processing grid</text>
+<rect class="space__cell" x="580" y="312" width="146" height="48" rx="5" />
+<text class="space__celltext" x="653" y="341" text-anchor="middle">Deployment manager</text>
+<path class="space__link" d="M196 224 L196 272" marker-start="url(#sb-head)" marker-end="url(#sb-head)" />
+<path class="space__link" d="M419 224 L419 272" marker-start="url(#sb-head)" marker-end="url(#sb-head)" />
+<path class="space__link" d="M642 224 L642 272" marker-start="url(#sb-head)" marker-end="url(#sb-head)" />
+<rect class="space__box" x="130" y="458" width="150" height="44" rx="6" />
+<text class="space__boxtext" x="205" y="485" text-anchor="middle">Data pump</text>
+<rect class="space__box" x="130" y="518" width="150" height="44" rx="6" />
+<text class="space__boxtext" x="205" y="545" text-anchor="middle">Data pump</text>
+<rect class="space__box" x="330" y="458" width="150" height="44" rx="6" />
+<text class="space__boxtext" x="405" y="485" text-anchor="middle">Data reader</text>
+<rect class="space__box" x="330" y="518" width="150" height="44" rx="6" />
+<text class="space__boxtext" x="405" y="545" text-anchor="middle">Data writer</text>
+<path class="space__db" d="M580 452 a80 18 0 0 1 160 0 L740 568 a80 18 0 0 1 -160 0 Z" />
+<ellipse class="space__dbtop" cx="660" cy="452" rx="80" ry="18" />
+<text class="space__boxtext" x="660" y="516" text-anchor="middle">Database</text>
+<path class="space__link" d="M580 480 L480 480" marker-end="url(#sb-head)" />
+<path class="space__link" d="M330 480 L280 480" marker-end="url(#sb-head)" />
+<path class="space__link" d="M130 480 L40 480 L40 120 L100 120" marker-end="url(#sb-head)" />
+<path class="space__link" d="M100 142 L66 142 L66 540 L130 540" marker-end="url(#sb-head)" />
+<path class="space__link" d="M280 540 L330 540" marker-end="url(#sb-head)" />
+<path class="space__link" d="M480 540 L580 540" marker-end="url(#sb-head)" />
+<text class="space__lane" x="205" y="446" text-anchor="middle">loads the space at start-up</text>
+<text class="space__lane" x="205" y="584" text-anchor="middle">writes back asynchronously</text>
+<defs><marker id="sb-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="space__head" d="M0 0 L10 5 L0 10 z" /></marker></defs>
+</svg>
+
+**Explanation:** Read it top to bottom. **Processing units** are the whole application, replicated: each carries the business logic *and* the data that logic needs, held in memory. Because a unit is self-sufficient, any unit can answer any request, and a new one can be started in seconds without asking a database for permission.
+
+- **Inside a unit** sit the application modules, an **in-memory data grid** holding its working set with a cache in front of it, and a **replication engine** whose only job is to push this unit's changes out to the others and accept theirs.
+- **The replication engines talk directly to each other.** That is the horizontal arrow between units — there is no central coordinator in the request path.
+- **The virtualised middleware** is the infrastructure the units run on, not a layer requests pass through: the *messaging grid* routes a request to a unit, the *data grid* keeps the in-memory copies consistent, the *processing grid* coordinates work that spans units, and the *deployment manager* starts and stops units as load changes.
+- **The database is reached only by the data pumps.** A **data reader** fills the space at start-up; a **data writer** drains changes back asynchronously. Nothing in the request path waits for either.
 
 **What to notice:**
-- **No arrow from a processing unit to the database.** Requests are answered entirely from memory — that absence *is* the architecture.
-- **The grid, not the database, keeps units consistent.** Units synchronise with each other, so no single component sees every request.
-- **Writes leave through the data writer, asynchronously.** The database becomes a system of record rather than a participant in the request.
-- **The data reader only runs at start-up**, loading state into memory before a unit begins serving.
-
-**What is inside one processing unit**, because the box hides the interesting part: the application modules, the in-memory data grid holding its working set, a replication engine that pushes its changes out to the other units, and optionally an asynchronous store used for failover. A processing unit is therefore not just "an app server" — it is an app server that carries its data with it.
+- **No arrow runs from a processing unit to the database, and that missing arrow is the point.** Every request is answered from memory. The database stops being a participant in the request and becomes the system of record.
+- **The data flows out through a pump, not a transaction.** A write is acknowledged once it is in memory and replicated, then drains to the database later. This is the trade the whole style is built on, and it is why you cannot have a strict "the money left the account the instant I clicked" guarantee here.
+- **The middleware sits beside the request, not inside it.** Messaging, replication, coordination and deployment are infrastructure; a request that is already on the right unit touches none of them.
+- **Scaling means adding another unit, not a bigger database.** Because each unit is identical and self-sufficient, capacity grows by copying a box — which is what "linear scalability" means in practice.
+- **Every unit holds the same data.** This is the constraint hiding behind the speed: the working set has to fit in one unit's memory, which is why this style suits a few hot entities under enormous load rather than a large, cold, sprawling dataset.
 
 ## Layer-by-layer: the middleware components
 ```mermaid

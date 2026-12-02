@@ -253,3 +253,39 @@
 }
 .slices__cutlabel { fill: var(--text); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
 .slices__tag { fill: var(--muted); font-size: 13px; font-weight: 500; }
+
+/* Space-Based (21). Hand-authored for the same reason as the two above: the
+   canonical picture nests three sub-boxes inside each processing unit, puts a
+   full-width middleware band beneath them and routes the persistence path up
+   the left margin. The faithful Mermaid version measured 1646px wide — 0.53
+   scale in the 874px article column, with unreadable labels. */
+.space { display: block; margin: 0 auto; height: auto; max-width: 760px; }
+.space text { font-family: var(--font-ui); }
+
+.space__pu {
+  fill: color-mix(in srgb, var(--accent) 7%, transparent);
+  stroke: var(--accent-border);
+}
+.space__putitle { fill: var(--accent-pale); font-size: 13px; font-weight: 600; }
+.space__mod, .space__cache {
+  fill: color-mix(in srgb, var(--accent) 26%, transparent);
+  stroke: var(--accent-soft);
+  stroke-width: 1;
+}
+.space__inner { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.space__innerlabel { fill: var(--text-1); font-size: 12px; font-weight: 500; }
+.space__sub { fill: var(--muted); font-size: 10px; }
+
+.space__band { fill: var(--surface-2); stroke: var(--accent); stroke-width: 1.8; }
+.space__bandtitle { fill: var(--text); font-size: 14px; font-weight: 600; }
+.space__cell { fill: var(--surface-accent); stroke: var(--accent-border); }
+.space__celltext { fill: var(--accent-pale); font-size: 11.5px; font-weight: 500; }
+
+.space__box { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.space__boxtext { fill: var(--text-1); font-size: 13px; font-weight: 600; }
+.space__db { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.space__dbtop { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.space__lane { fill: var(--muted); font-size: 11px; }
+
+.space__link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.space__head { fill: var(--accent-soft); stroke: none; }
