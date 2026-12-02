@@ -1,0 +1,162 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getLevels, lessonHref } from '@/lib/architectures';
+import '@/styles/prose.css';
+
+const entry = await getEntry('pages', 'introduction');
+if (!entry) throw new Error('content/01-introduction.md is missing');
+const { Content, headings } = await render(entry);
+const levels = await getLevels();
+const sections = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description="The blueprint idea, why architecture matters, what an architect decides, and how to use this site."
+  current="introduction"
+>
+  <section class="hero dots">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="shell inner">
+      <p class="eyebrow">01 — Start here</p>
+      <h1>What is software <span class="emph">architecture?</span></h1>
+      <p class="lede">
+        Before anyone builds a house, an architect draws a blueprint. This is the
+        same idea, applied to software — and the mindset the rest of the site builds on.
+      </p>
+    </div>
+  </section>
+
+  <div class="shell body">
+    <aside class="toc" aria-labelledby="toc-title">
+      <p class="eyebrow" id="toc-title">On this page</p>
+      <nav aria-labelledby="toc-title">
+        {sections.map((h, i) => (
+          <a href={`#${h.slug}`} data-toc-link={h.slug}>
+            <span class="marker" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span>{h.text}</span>
+          </a>
+        ))}
+      </nav>
+    </aside>
+
+    <article class="prose intro-article">
+      <Content />
+
+      <nav class="next-up" aria-label="Where to go next">
+        <h2>Where to go next</h2>
+        <div class="next-grid">
+          <a href="/roadmap" class="lift next-card next-card--primary">
+            <span class="eyebrow">Step 2</span>
+            <strong>Follow the roadmap</strong>
+            <span>Six levels, in the order that makes each new idea make sense.</span>
+          </a>
+          <a href={lessonHref(levels[0]!.items[0]!.data.slug)} class="lift next-card">
+            <span class="eyebrow">Or jump in</span>
+            <strong>{levels[0]!.items[0]!.data.title}</strong>
+            <span>The first lesson, and the shape most software already has.</span>
+          </a>
+        </div>
+      </nav>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .inner { position: relative; padding-block: 72px 56px; }
+  .inner .eyebrow { margin: 0 0 18px; }
+  h1 {
+    margin: 0; max-width: 16ch;
+    font-size: clamp(2.3rem, 5.4vw, 4rem);
+    font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--text);
+  }
+  .lede { margin: 20px 0 0; max-width: 60ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 56px;
+    padding-block: 48px 24px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) { .body { grid-template-columns: 1fr; gap: 0; } }
+
+  .toc { position: sticky; top: 92px; align-self: start; }
+  .toc .eyebrow { margin: 0 0 14px; }
+  .toc nav { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--hair); }
+  .toc a {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 8px 12px; margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--muted-2); text-decoration: none;
+    font-size: 14px; line-height: 1.35; min-height: 36px;
+  }
+  .toc a:hover { color: var(--text-1); background: var(--wash-1); }
+  .toc a[aria-current='true'] {
+    color: var(--text); border-left-color: var(--accent); background: var(--wash-1);
+  }
+  .toc .marker { font-family: var(--font-label); font-size: 11px; color: var(--muted-2); }
+  .toc a[aria-current='true'] .marker { color: var(--accent); }
+  @media (max-width: 1080px) {
+    .toc { position: static; margin-bottom: 32px; }
+    .toc nav { flex-direction: row; flex-wrap: wrap; border-left: 0; gap: 6px; }
+    .toc a { border: 1px solid var(--hair); border-radius: var(--r-pill); margin-left: 0; }
+  }
+
+  /* Without min-width:0 a grid item cannot shrink below its content's
+     min-content width, so the 520px-wide prose tables force the column wide
+     and the page scrolls sideways on phones. */
+  .intro-article { min-width: 0; }
+
+  .intro-article :global(h2) { scroll-margin-top: 92px; }
+  /* The markdown opens with an <h1> repeating the title the hero already shows. */
+  .intro-article :global(> h1:first-child) { display: none; }
+
+  .next-up { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--hair); }
+  .next-up h2 { margin: 0 0 18px; font-size: 1.4rem; font-weight: 600; color: var(--text); }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .next-grid { grid-template-columns: 1fr; } }
+  .next-card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    text-decoration: none;
+  }
+  .next-card strong { color: var(--text); font-size: 17px; font-weight: 600; }
+  .next-card > span:last-child { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .next-card--primary { border-color: var(--accent-border); background: var(--accent-bg); }
+  .next-card:hover strong { color: var(--accent-pale); }
+</style>
+
+<script>
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((a) => {
+    links.set(a.dataset.tocLink!, a);
+  });
+  const targets = [...links.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible[0]) return;
+        const id = visible[0].target.id;
+        links.forEach((a, key) => {
+          if (key === id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      },
+      { rootMargin: '-96px 0px -60% 0px', threshold: 0 },
+    );
+    targets.forEach((t) => observer.observe(t));
+  }
+</script>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture Academy — Decision guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#070B14}
+a{color:#9DB4FF}a:hover{color:#C7D4FF}
+.dots{background-color:#070B14;background-image:radial-gradient(rgba(148,163,184,0.18) 1px,transparent 1px);background-size:24px 24px}
+.glow{background-image:radial-gradient(55% 60% at 50% 0%,rgba(91,124,255,0.28),rgba(7,11,20,0) 70%)}
+.lift{transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.lift:hover{transform:translateY(-3px);border-color:rgba(157,180,255,0.5)!important;background-color:#131C30!important}
+.flow > path{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,156,255,0.5)}50%{box-shadow:0 0 0 10px rgba(124,156,255,0)}}
+.marq{display:flex;gap:12px;width:max-content;animation:marq 48s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.bento > *{grid-column:auto!important;grid-row:auto!important}}
+@media (prefers-reduced-motion: reduce){.flow > path,.pulse,.marq{animation:none}.lift{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Geist, Inter, system-ui, sans-serif; color: #E6EAF2; background: #070B14; min-height: 100vh">
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(7,11,20,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-height: 44px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" style="fill: none; stroke-linejoin: round"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2"></path><path d="M15 9.5 L20 12.5 L20 17.5 L15 20.5 L10 17.5 L10 12.5 Z" style="fill: #7C9CFF; stroke: none"></path></svg>
+<span style="font-weight: 600; font-size: 16px; letter-spacing: -0.01em">Architecture Academy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<a href="Main.dc.html#intro" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Introduction</a>
+<a href="Roadmap.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Roadmap</a>
+<a href="Architectures.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Architectures</a>
+<a href="DecisionGuide.dc.html" aria-current="page" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.08); font-weight: 500; font-size: 14px">Decision Guide</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<a href="Architectures.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #98A2B3; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="fill: none; stroke: #98A2B3; stroke-width: 1.6; stroke-linecap: round"><circle cx="7" cy="7" r="5"></circle><path d="M11 11 L14.5 14.5"></path></svg>Search lessons<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #C2C9D6">⌘K</span></a>
+<a href="Roadmap.dc.html" style="display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 14px">Start learning</a>
+</div></div></header>
+
+<section class="dots" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div class="glow" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 24px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #FFB547">DECISION GUIDE</span>
+<h1 style="margin: 0; max-width: 900px; font-weight: 600; font-size: clamp(2.4rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF">Start with the business, <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #FFB547">not the technology.</span></h1>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #A9B2C3">Answer five questions about a client’s business. Get a recommended combination, the trade-off to mention, and a ready explanation for the client.</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 600px; min-width: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; background: #0E1525; padding: 32px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; color: #98A2B3"><span>QUESTION {{ stepNum }} OF 5</span><span>{{ stepName }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+<sc-if value="{{ st.reached }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Go to question {{ st.num }}" onClick="{{ st.pick }}" style="height: 44px; border: 0; padding: 18px 0; background: transparent; cursor: pointer"><span style="display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #7C9CFF, #FFB547)"></span></button></sc-if>
+<sc-if value="{{ st.ahead }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Go to question {{ st.num }}" onClick="{{ st.pick }}" style="height: 44px; border: 0; padding: 18px 0; background: transparent; cursor: pointer"><span style="display: block; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1)"></span></button></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.15; color: #FFFFFF">{{ question }}</h2>
+<span style="font-size: 16px; color: #A9B2C3">{{ hint }}</span>
+</div>
+<div role="radiogroup" aria-label="{{ question }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="3">
+<sc-if value="{{ o.selected }}" hint-placeholder-val="{{ false }}"><button type="button" role="radio" aria-checked="true" onClick="{{ o.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 120px; padding: 20px; border-radius: 18px; border: 1.5px solid #7C9CFF; background: rgba(124,156,255,0.14); box-shadow: 0 0 32px rgba(91,124,255,0.2); color: #FFFFFF; font: inherit; text-align: left; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #7C9CFF; box-shadow: inset 0 0 0 5px #131F45"></span><b style="font-size: 17px">{{ o.label }}</b><span style="font-size: 14px; line-height: 1.45; color: #C7D4FF">{{ o.desc }}</span></button></sc-if>
+<sc-if value="{{ o.unselected }}" hint-placeholder-val="{{ true }}"><button type="button" role="radio" aria-checked="false" onClick="{{ o.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 120px; padding: 20px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.02); color: #E6EAF2; font: inherit; text-align: left; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3); box-sizing: border-box"></span><b style="font-size: 17px">{{ o.label }}</b><span style="font-size: 14px; line-height: 1.45; color: #A9B2C3">{{ o.desc }}</span></button></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px">
+<button type="button" onClick="{{ back }}" style="min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #E6EAF2; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">← Back</button>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ next }}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: #FFFFFF; color: #070B14; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Next question →</button></sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><a href="#result" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #FFB547; color: #070B14; text-decoration: none; font-size: 15px; font-weight: 600">See the recommendation →</a></sc-if>
+</div>
+</div>
+
+<aside id="result" aria-live="polite" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border-radius: 24px; padding: 1px; background: linear-gradient(160deg, rgba(124,156,255,0.6), rgba(255,181,71,0.35))">
+<div style="border-radius: 23px; background: #0B1120; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<span style="display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; color: #9DB4FF"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #7C9CFF"></span>LIVE RECOMMENDATION</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #98A2B3">Main shape</span><b style="font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; color: #FFFFFF">{{ main }}</b></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #98A2B3">Inside the code</span><b style="font-size: 18px; color: #E6EAF2">{{ inside }}</b></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #98A2B3">Add for special needs</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ extras }}" as="x" hint-placeholder-count="2"><span style="padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(124,156,255,0.45); background: rgba(124,156,255,0.12); color: #FFFFFF; font-size: 14px">+ {{ x }}</span></sc-for>
+<sc-if value="{{ noExtras }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #A9B2C3">Nothing extra — keep it simple.</span></sc-if>
+</div></div>
+<div style="border-radius: 14px; background: rgba(255,181,71,0.08); border: 1px solid rgba(255,181,71,0.3); padding: 14px 16px; font-size: 14px; line-height: 1.55; color: #E6EAF2"><b style="color: #FFB547">Trade-off to mention · </b>{{ tradeoff }}</div>
+</div>
+</div>
+<div style="border-radius: 24px; border: 1px solid rgba(255,181,71,0.35); background: #0E1525; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; color: #FFB547">SAY IT TO YOUR CLIENT</span>
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; line-height: 1.4; color: #FFFFFF">“{{ pitch }}”</span>
+</div>
+</aside>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #9DB4FF">COMMON BUSINESSES</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -0.035em; color: #FFFFFF">Which architecture fits <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #9DB4FF">which business.</span></h2>
+</div>
+<div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525">
+<table style="width: 100%; min-width: 780px; border-collapse: collapse; font-size: 15px; line-height: 1.5">
+<thead><tr style="text-align: left"><th scope="col" style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #98A2B3">BUSINESS</th><th scope="col" style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #98A2B3">RECOMMENDED COMBINATION</th><th scope="col" style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #98A2B3">WHY</th></tr></thead>
+<tbody style="color: #C2C9D6">
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Startup MVP</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Monolith or Modular Monolith + Layered / Clean</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Fastest to launch, cheapest to run, can be split later.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Internal HR or admin tool</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Layered monolith + MVC</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Simple forms and reports any developer can maintain.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Growing SaaS product</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Modular Monolith + DDD + Clean</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Clear modules for growing teams, no distributed complexity.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Large e-commerce platform</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Microservices + Event-Driven + CQRS + Micro-frontends</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Independent teams and scaling, fast browsing.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Bank or payments ledger</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">DDD + Hexagonal / Clean + Event Sourcing + CQRS</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Complex rules and a complete audit trail.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Rules engine for many clients</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Microkernel + Onion / Clean</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Client- or region-specific rules as plug-ins.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Food delivery or ride-hailing</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Microservices + Event-Driven</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Many real-time reactions to every order.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Video or data processing</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Pipe and Filter + Serverless</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Step-by-step processing that scales with uploads.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Tickets, flash sales, auctions</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Space-Based + Event-Driven</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Survives massive, sudden traffic spikes.</td></tr>
+<tr><td style="padding: 16px 20px; color: #FFFFFF; font-weight: 500">Enterprise with legacy systems</td><td style="padding: 16px 20px; color: #C7D4FF">SOA or Broker, moving toward Event-Driven</td><td style="padding: 16px 20px">Reuses existing systems through integration.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 112px">
+<div class="bento">
+<div class="lift" style="grid-column: span 4; border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; background: #0E1525; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Explain your choice in five steps</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<li style="border-radius: 14px; background: rgba(255,255,255,0.03); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #FFB547">01 · THEIR PROBLEM</span><span style="font-size: 15px; line-height: 1.5; color: #E6EAF2">“You expect huge traffic during sales.”</span></li>
+<li style="border-radius: 14px; background: rgba(255,255,255,0.03); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #FFB547">02 · OUR CHOICE</span><span style="font-size: 15px; line-height: 1.5; color: #E6EAF2">“Independent services, like stalls in a food court.”</span></li>
+<li style="border-radius: 14px; background: rgba(255,255,255,0.03); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #FFB547">03 · THE BENEFIT</span><span style="font-size: 15px; line-height: 1.5; color: #E6EAF2">“We scale only the busy parts; one problem won’t stop the store.”</span></li>
+<li style="border-radius: 14px; background: rgba(255,255,255,0.03); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #FFB547">04 · THE TRADE-OFF</span><span style="font-size: 15px; line-height: 1.5; color: #E6EAF2">“It needs more infrastructure and monitoring.”</span></li>
+<li style="border-radius: 14px; background: rgba(255,255,255,0.03); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #FFB547">05 · WHY IT’S RIGHT</span><span style="font-size: 15px; line-height: 1.5; color: #E6EAF2">“At your growth, faster releases are worth that cost.”</span></li>
+</ol>
+</div>
+<div class="lift" style="grid-column: span 2; border: 1px solid rgba(255,181,71,0.3); border-radius: 24px; background: rgba(255,181,71,0.05); padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Classic mistakes</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; color: #C2C9D6">
+<li>Microservices because big companies use them.</li>
+<li>Splitting before understanding the business.</li>
+<li>Event Sourcing or CQRS everywhere.</li>
+<li>Ignoring the cost of running the system.</li>
+<li>Treating the architecture as permanent.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #98A2B3">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 30 30" style="fill: none"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2.4"></path></svg>© [YEAR] [YOUR ORGANISATION] · Architecture Academy</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Main.dc.html" style="color: #C2C9D6; text-decoration: none">Home</a><a href="Roadmap.dc.html" style="color: #C2C9D6; text-decoration: none">Roadmap</a><a href="Architectures.dc.html" style="color: #C2C9D6; text-decoration: none">Architectures</a><a href="DecisionGuide.dc.html" style="color: #C2C9D6; text-decoration: none">Decision Guide</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, team: 'small', rules: 'complex', traffic: 'steady', audit: 'no', custom: 'no' };
+  }
+  renderVals() {
+    const s = this.state;
+    const defs = [
+      ['team', 'TEAM', 'How big is the development team?', 'Think now and over the next two years.', [['small', 'Small', 'Under 15 developers, one product team'], ['medium', 'Medium', '15 to 50 developers, a few teams'], ['large', 'Large', 'Many teams releasing independently']]],
+      ['rules', 'RULES', 'How complex are the business rules?', 'Pricing, approvals, regulations, workflows.', [['simple', 'Mostly simple', 'Forms, lists and reports'], ['complex', 'Complex', 'Rules that change and must be protected']]],
+      ['traffic', 'TRAFFIC', 'What does the traffic look like?', 'Steady growth, or sudden rushes?', [['steady', 'Steady', 'Predictable daily load'], ['spiky', 'Spiky', 'Sales, launches, unpredictable bursts']]],
+      ['audit', 'AUDIT', 'Is a full audit history required?', 'Finance, healthcare, legal disputes.', [['no', 'No', 'Current state is enough'], ['yes', 'Yes', 'Every change must be traceable']]],
+      ['custom', 'CUSTOM', 'Do clients or regions need custom features?', 'Different rules per customer or country.', [['no', 'No', 'One product for everyone'], ['yes', 'Yes', 'Per-client or per-region behaviour']]]
+    ];
+    const d = defs[s.step];
+    const mains = {
+      small: ['Monolith or Modular Monolith', 'If the business grows very large, some modules may later need to become separate services.', 'Since your team is small and speed matters, we’ll start with one well-organised application divided into clear business areas — fast and affordable to build and run.'],
+      medium: ['Modular Monolith', 'All modules still release together, so very independent teams may eventually outgrow it.', 'We’ll build one application split into strongly separated business modules, so several teams can work in parallel without the cost of running many services.'],
+      large: ['Microservices + Event-Driven', 'It needs more infrastructure, monitoring and DevOps skill than a single application.', 'We’ll split the platform into independent services that talk through events, so each team can release and scale its own part.']
+    };
+    const m = mains[s.team];
+    const extras = [];
+    let pitch = m[2];
+    if (s.rules === 'complex') pitch += ' Your business rules sit in a protected core, so vendors and technology can change without touching them.';
+    if (s.audit === 'yes') { extras.push('Event Sourcing + CQRS'); pitch += ' Every change is recorded permanently, like a passbook.'; }
+    if (s.traffic === 'spiky') { extras.push(s.team === 'large' ? 'Serverless or Space-Based' : 'Serverless for bursts'); pitch += ' Busy moments are handled by capacity that scales automatically.'; }
+    if (s.custom === 'yes') { extras.push('Microkernel plug-ins'); pitch += ' Client-specific features are added as plug-ins without touching the core.'; }
+    return {
+      stepNum: s.step + 1,
+      stepName: d[1],
+      question: d[2],
+      hint: d[3],
+      steps: defs.map((x, i) => ({ num: i + 1, reached: i <= s.step, ahead: i > s.step, pick: () => this.setState({ step: i }) })),
+      options: d[4].map((o) => ({ label: o[1], desc: o[2], selected: s[d[0]] === o[0], unselected: s[d[0]] !== o[0], pick: () => this.setState({ [d[0]]: o[0] }) })),
+      back: () => this.setState({ step: Math.max(0, s.step - 1) }),
+      next: () => this.setState({ step: Math.min(4, s.step + 1) }),
+      notLast: s.step < 4,
+      isLast: s.step === 4,
+      main: m[0],
+      inside: s.rules === 'complex' ? 'Hexagonal or Clean, with DDD for boundaries' : 'Layered architecture',
+      extras,
+      noExtras: extras.length === 0,
+      tradeoff: m[1],
+      pitch
+    };
+  }
+}
+
+</script>
+</body>
+</html>

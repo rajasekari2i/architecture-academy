@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture Academy — Roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#070B14}
+a{color:#9DB4FF}a:hover{color:#C7D4FF}
+.dots{background-color:#070B14;background-image:radial-gradient(rgba(148,163,184,0.18) 1px,transparent 1px);background-size:24px 24px}
+.glow{background-image:radial-gradient(55% 60% at 50% 0%,rgba(91,124,255,0.28),rgba(7,11,20,0) 70%)}
+.lift{transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.lift:hover{transform:translateY(-3px);border-color:rgba(157,180,255,0.5)!important;background-color:#131C30!important}
+.flow > path{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,156,255,0.5)}50%{box-shadow:0 0 0 10px rgba(124,156,255,0)}}
+.marq{display:flex;gap:12px;width:max-content;animation:marq 48s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.bento > *{grid-column:auto!important;grid-row:auto!important}}
+@media (prefers-reduced-motion: reduce){.flow > path,.pulse,.marq{animation:none}.lift{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Geist, Inter, system-ui, sans-serif; color: #E6EAF2; background: #070B14; min-height: 100vh">
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(7,11,20,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-height: 44px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" style="fill: none; stroke-linejoin: round"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2"></path><path d="M15 9.5 L20 12.5 L20 17.5 L15 20.5 L10 17.5 L10 12.5 Z" style="fill: #7C9CFF; stroke: none"></path></svg>
+<span style="font-weight: 600; font-size: 16px; letter-spacing: -0.01em">Architecture Academy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<a href="Main.dc.html#intro" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Introduction</a>
+<a href="Roadmap.dc.html" aria-current="page" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.08); font-weight: 500; font-size: 14px">Roadmap</a>
+<a href="Architectures.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Architectures</a>
+<a href="DecisionGuide.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Decision Guide</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<a href="Architectures.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #98A2B3; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="fill: none; stroke: #98A2B3; stroke-width: 1.6; stroke-linecap: round"><circle cx="7" cy="7" r="5"></circle><path d="M11 11 L14.5 14.5"></path></svg>Search lessons<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #C2C9D6">⌘K</span></a>
+<a href="Roadmap.dc.html" style="display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 14px">Start learning</a>
+</div></div></header>
+
+<section class="dots" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div class="glow" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 24px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #9DB4FF">LEARNING ROADMAP</span>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(2.4rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF">From your first monolith to <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #9DB4FF">extreme scale.</span></h1>
+<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #A9B2C3">Learn the 22 architectures in this order. Each level fixes a limit of the one before it, so every new idea has a clear reason to exist.</p>
+</div>
+<div style="flex: 0 1 340px; min-width: 0; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); background: rgba(14,21,37,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; color: #C2C9D6">Your progress</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px; color: #FFFFFF">0 / 22</span></div>
+<div style="display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 3px"><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span><span style="height: 8px; border-radius: 3px; background: rgba(255,255,255,0.1)"></span></div>
+<span style="font-size: 14px; line-height: 1.5; color: #98A2B3">Mark lessons complete as you go. Your next lesson: <a href="Architectures.dc.html">Monolithic</a></span>
+</div>
+</div>
+</section>
+<section style="max-width: 1000px; margin: 0 auto; padding: 72px 24px 112px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; color: #070B14; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">Start</span>
+<span style="width: 2px; flex-grow: 1; background: rgba(255,255,255,0.12); min-height: 32px"></span>
+</div>
+<div style="padding: 12px 0 40px; display: flex; flex-direction: column; gap: 6px">
+<b style="font-size: 22px; color: #FFFFFF">What is software architecture?</b>
+<span style="font-size: 16px; color: #A9B2C3">The blueprint idea, quality attributes and the trade-off mindset. <a href="Main.dc.html#intro">Read the introduction →</a></span>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0E1525; border: 1.5px solid #7C9CFF; box-shadow: 0 0 24px rgba(124,156,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 16px">01</span>
+<span style="width: 2px; flex-grow: 1; background: linear-gradient(180deg, #7C9CFF, rgba(255,255,255,0.08))"></span>
+</div>
+<div class="lift" style="flex: 1 1 auto; min-width: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Foundations</h2><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #98A2B3">LEVEL 01 · 4 LESSONS</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3"><b style="color: #FFFFFF">Why here:</b> These are the shapes most software already has. “One application”, “client asks, server answers” and “separate layers” come before everything else.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Monolithic</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Client-Server</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Layered / N-Tier</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">MVC · MVP · MVVM</a></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; margin-top: 2px; fill: none; stroke: #7C9CFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5 L9 13 L14 7.5"></path></svg><span style="font-size: 15px; line-height: 1.55; color: #C2C9D6"><b style="color: #FFFFFF">Ready to move on when</b> you can draw a typical web app with its layers and explain what each layer does.</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0E1525; border: 1.5px solid #7C9CFF; box-shadow: 0 0 24px rgba(124,156,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 16px">02</span>
+<span style="width: 2px; flex-grow: 1; background: linear-gradient(180deg, #7C9CFF, rgba(255,255,255,0.08))"></span>
+</div>
+<div class="lift" style="flex: 1 1 auto; min-width: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Protecting the business core</h2><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #98A2B3">LEVEL 02 · 4 LESSONS</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3"><b style="color: #FFFFFF">Why here:</b> In Layered architecture, business rules get tied to the database. These styles put the rules at the centre and keep technology at the edges.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Hexagonal.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(124,156,255,0.5); background: rgba(124,156,255,0.14); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: #7C9CFF"></span>Hexagonal · sample lesson</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Onion</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Clean</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Vertical Slice</a></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; margin-top: 2px; fill: none; stroke: #7C9CFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5 L9 13 L14 7.5"></path></svg><span style="font-size: 15px; line-height: 1.55; color: #C2C9D6"><b style="color: #FFFFFF">Ready to move on when</b> you can explain why the business rules should not know which database you use.</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0E1525; border: 1.5px solid #9BA4E8; box-shadow: 0 0 24px rgba(124,156,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 16px">03</span>
+<span style="width: 2px; flex-grow: 1; background: linear-gradient(180deg, #9BA4E8, rgba(255,255,255,0.08))"></span>
+</div>
+<div class="lift" style="flex: 1 1 auto; min-width: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Thinking in business domains</h2><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #98A2B3">LEVEL 03 · 3 LESSONS</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3"><b style="color: #FFFFFF">Why here:</b> Before splitting a system into many services, learn to find the right boundaries — wrong boundaries are the top cause of failed microservices projects.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Domain-Driven Design</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Modular Monolith</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Microkernel / Plugin</a></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; margin-top: 2px; fill: none; stroke: #9BA4E8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5 L9 13 L14 7.5"></path></svg><span style="font-size: 15px; line-height: 1.55; color: #C2C9D6"><b style="color: #FFFFFF">Ready to move on when</b> you can split an online store into clear areas such as Sales, Inventory, Shipping and Billing.</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0E1525; border: 1.5px solid #C6A9B5; box-shadow: 0 0 24px rgba(124,156,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 16px">04</span>
+<span style="width: 2px; flex-grow: 1; background: linear-gradient(180deg, #C6A9B5, rgba(255,255,255,0.08))"></span>
+</div>
+<div class="lift" style="flex: 1 1 auto; min-width: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Distributed systems</h2><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #98A2B3">LEVEL 04 · 5 LESSONS</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3"><b style="color: #FFFFFF">Why here:</b> With good boundaries in place, learn what happens when each part runs separately over a network: independent teams and scaling, but more to operate.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">SOA</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Microservices</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Micro-frontends</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Serverless</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Broker</a></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; margin-top: 2px; fill: none; stroke: #C6A9B5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5 L9 13 L14 7.5"></path></svg><span style="font-size: 15px; line-height: 1.55; color: #C2C9D6"><b style="color: #FFFFFF">Ready to move on when</b> you can list both the benefits and the hidden costs of microservices.</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0E1525; border: 1.5px solid #E8B07A; box-shadow: 0 0 24px rgba(124,156,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 16px">05</span>
+<span style="width: 2px; flex-grow: 1; background: linear-gradient(180deg, #E8B07A, rgba(255,255,255,0.08))"></span>
+</div>
+<div class="lift" style="flex: 1 1 auto; min-width: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Events and data flow</h2><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #98A2B3">LEVEL 05 · 4 LESSONS</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3"><b style="color: #FFFFFF">Why here:</b> Distributed parts must communicate without being tightly tied. These styles handle messaging, heavy reads, audit history and data processing.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Event-Driven</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">CQRS</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Event Sourcing</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Pipe and Filter</a></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; margin-top: 2px; fill: none; stroke: #E8B07A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5 L9 13 L14 7.5"></path></svg><span style="font-size: 15px; line-height: 1.55; color: #C2C9D6"><b style="color: #FFFFFF">Ready to move on when</b> you can explain “eventual consistency” to a non-technical person.</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0E1525; border: 1.5px solid #FFB547; box-shadow: 0 0 24px rgba(124,156,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 16px">06</span>
+<span style="width: 2px; flex-grow: 1; background: linear-gradient(180deg, #FFB547, rgba(255,255,255,0.08))"></span>
+</div>
+<div class="lift" style="flex: 1 1 auto; min-width: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline"><h2 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">Specialised and extreme scale</h2><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #98A2B3">LEVEL 06 · 2 LESSONS</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3"><b style="color: #FFFFFF">Why here:</b> These solve rare, extreme problems — flash-sale traffic spikes and fully decentralised networks — once you know the mainstream options.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Space-Based</a><a href="Architectures.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #E6EAF2; text-decoration: none; font-size: 14px">Peer-to-Peer</a></div>
+
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 56px; flex: none">
+<span class="pulse" style="width: 52px; height: 52px; border-radius: 50%; background: #FFB547; color: #070B14; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">Finish</span>
+</div>
+<div class="dots" style="position: relative; overflow: hidden; flex: 1 1 auto; min-width: 0; border-radius: 20px; border: 1px solid rgba(255,181,71,0.35); padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; color: #FFB547">FINAL STEP</span>
+<h2 style="margin: 0; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; color: #FFFFFF">The Decision Guide</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B2C3">Ask the right business questions, match answers to architectures, combine styles, and explain your recommendation to a client.</p>
+<div><a href="DecisionGuide.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 15px">Open the decision guide</a></div>
+</div>
+</div>
+</section>
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #98A2B3">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 30 30" style="fill: none"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2.4"></path></svg>© [YEAR] [YOUR ORGANISATION] · Architecture Academy</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Main.dc.html" style="color: #C2C9D6; text-decoration: none">Home</a><a href="Roadmap.dc.html" style="color: #C2C9D6; text-decoration: none">Roadmap</a><a href="Architectures.dc.html" style="color: #C2C9D6; text-decoration: none">Architectures</a><a href="DecisionGuide.dc.html" style="color: #C2C9D6; text-decoration: none">Decision Guide</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+
+</script>
+</body>
+</html>

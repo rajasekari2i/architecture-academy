@@ -1,0 +1,193 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArchCard from '@/components/ui/ArchCard.astro';
+import ProgressController from '@/components/lesson/ProgressController.astro';
+import { getArchitectures, getLevels, TOTAL_LESSONS } from '@/lib/architectures';
+
+const all = await getArchitectures();
+const levels = await getLevels();
+
+const filters = [
+  { level: 0, label: 'All' },
+  ...levels.map((l) => ({ level: l.level, label: `L${l.level} ${l.short}` })),
+];
+---
+
+<BaseLayout
+  title="Architecture types"
+  description="All 22 architecture styles — meaning, diagrams, real-world examples, use cases and a ready client explanation in every lesson."
+  current="architectures"
+>
+  <section class="hero dots">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="shell inner">
+      <p class="eyebrow">Architecture types</p>
+      <h1>{TOTAL_LESSONS} architectures, <span class="emph">one lesson each.</span></h1>
+      <p class="lede">
+        Meaning, diagrams, a real-world example, use cases and a ready client
+        explanation — in every lesson.
+      </p>
+
+      <div class="searchbox">
+        <label class="sr-only" for="arch-search">Search architectures</label>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none"
+             stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="7" cy="7" r="5" /><path d="M11 11 L14.5 14.5" />
+        </svg>
+        <input
+          id="arch-search"
+          type="search"
+          autocomplete="off"
+          placeholder="Search — try “events”, “plugin” or “scale”"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="shell listing">
+    <div class="bar">
+      <div class="filters" role="group" aria-label="Filter by level">
+        {filters.map((f) => (
+          <button
+            type="button"
+            class="chip"
+            data-level-filter={f.level}
+            aria-pressed={f.level === 0 ? 'true' : 'false'}
+          >{f.label}</button>
+        ))}
+      </div>
+      <p class="count" aria-live="polite">
+        Showing <span data-count>{all.length}</span> of {TOTAL_LESSONS}
+      </p>
+    </div>
+
+    <div class="grid" data-grid>
+      {all.map((entry) => <ArchCard entry={entry} />)}
+    </div>
+
+    <p class="empty" data-empty hidden>
+      No architecture matches that search. Try another word or choose “All”.
+    </p>
+  </section>
+
+  <ProgressController />
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .inner { position: relative; padding-block: 72px 56px; text-align: center; }
+  .inner .eyebrow { margin: 0 0 18px; }
+  h1 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-size: clamp(2.3rem, 5.4vw, 4rem);
+    font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--text);
+  }
+  .lede { margin: 20px auto 0; max-width: 60ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .searchbox {
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+    margin: 32px auto 0; max-width: 540px;
+    padding: 0 16px;
+    min-height: var(--tap-lg);
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    color: var(--muted-2);
+  }
+  .searchbox:focus-within { border-color: var(--accent-ring); }
+  .searchbox input {
+    flex: 1; min-width: 0;
+    background: none; border: 0; outline: none;
+    color: var(--text-1); font: inherit; font-size: 15px;
+  }
+  .searchbox input::placeholder { color: var(--muted-2); }
+
+  .listing { padding-block: 40px 24px; }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 24px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 38px; padding: 0 14px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-pill);
+    background: var(--wash-1);
+    color: var(--text-2);
+    font: inherit; font-size: 13.5px; cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .chip:hover { border-color: var(--accent-ring); color: var(--text); }
+  .chip[aria-pressed='true'] {
+    background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+
+  .count {
+    margin: 0;
+    font-family: var(--font-label); font-size: 11.5px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  .empty {
+    margin: 48px 0;
+    padding: 28px;
+    text-align: center;
+    border: 1px dashed var(--hair-2);
+    border-radius: var(--r-card);
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  // Level filter + text search. Runs over the cards already in the DOM, so the
+  // page works as a plain list of links with JavaScript disabled.
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const input = document.querySelector<HTMLInputElement>('#arch-search');
+  const countEl = document.querySelector<HTMLElement>('[data-count]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-level-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-arch]')];
+
+  let level = 0;
+  let query = '';
+
+  function apply() {
+    let shown = 0;
+    for (const card of cards) {
+      const matchesLevel = level === 0 || Number(card.dataset.level) === level;
+      const matchesQuery = query === '' || (card.dataset.haystack ?? '').includes(query);
+      const show = matchesLevel && matchesQuery;
+      card.hidden = !show;
+      if (show) shown += 1;
+    }
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (grid) grid.hidden = shown === 0;
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      level = Number(chip.dataset.levelFilter);
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    });
+  });
+
+  input?.addEventListener('input', () => {
+    query = input.value.toLowerCase().trim();
+    apply();
+  });
+
+  apply();
+</script>

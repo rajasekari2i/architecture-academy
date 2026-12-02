@@ -1,0 +1,122 @@
+---
+import type { Quiz } from '@/data/quizzes';
+interface Props { quiz: Quiz }
+const { quiz } = Astro.props;
+const keys = ['A', 'B', 'C', 'D'];
+---
+<section id="check" class="lesson-section check" data-section="check" hidden>
+  <p class="lesson-section__step" aria-hidden="true">✓</p>
+  <h2 id="check-heading">Knowledge check</h2>
+
+  <div class="card">
+    <p class="q" id={`q-${quiz.slug}`}>{quiz.question}</p>
+    <div class="options" role="group" aria-labelledby={`q-${quiz.slug}`} data-quiz={quiz.answer} data-correct={quiz.correct} data-wrong={quiz.wrong}>
+      {quiz.options.map((opt, i) => (
+        <button type="button" class="opt" data-opt={i} aria-pressed="false">
+          <span class="key" aria-hidden="true">{keys[i]}</span>
+          <span class="text">{opt}</span>
+        </button>
+      ))}
+    </div>
+    <p class="feedback" role="status" data-feedback hidden></p>
+  </div>
+</section>
+
+<script>
+  // One quiz per lesson page. All state lives in data attributes on the markup
+  // above, so this runs once and needs no server-rendered variables.
+  const KEYS = ['A', 'B', 'C', 'D'];
+  const group = document.querySelector<HTMLElement>('.check .options');
+
+  if (group) {
+    // The quiz is authored content, not markdown, so it renders after the
+    // lesson body. The approved design places it between "Purpose and use
+    // cases" and "Explain it to a client", so move it there — and only then
+    // reveal it. Without JS the quiz would be dead UI, so it stays hidden and
+    // its table-of-contents entry stays hidden too.
+    const check = group.closest<HTMLElement>('.check')!;
+    const client = document.getElementById('client');
+    if (client?.parentElement) client.parentElement.insertBefore(check, client);
+    check.hidden = false;
+    document.querySelector<HTMLElement>('[data-toc-link="check"]')?.removeAttribute('hidden');
+
+    const answer = Number(group.dataset.quiz);
+    const correctText = group.dataset.correct ?? '';
+    const wrongText = group.dataset.wrong ?? '';
+    const feedback = document.querySelector<HTMLElement>('.check [data-feedback]');
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('.opt')];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.opt);
+        const right = picked === answer;
+
+        buttons.forEach((b, i) => {
+          delete b.dataset.state;
+          if (i === answer) b.dataset.state = 'right';
+          else if (i === picked) b.dataset.state = 'wrong';
+          b.setAttribute('aria-pressed', String(i === picked));
+          const key = b.querySelector('.key');
+          if (key) key.textContent = i === answer ? '\u2713' : i === picked ? '\u2715' : KEYS[i]!;
+        });
+
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.dataset.tone = right ? 'right' : 'wrong';
+          feedback.textContent = right ? correctText : wrongText;
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .check .card {
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    padding: 22px;
+  }
+  .q { margin: 0 0 18px; font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    min-height: var(--tap);
+    padding: 12px 14px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-ctl);
+    background: var(--wash-1);
+    color: var(--text-2);
+    font: inherit; font-size: 15px; line-height: 1.45;
+    cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  .opt:hover { border-color: var(--accent-ring); background: var(--surface-2); color: var(--text-1); }
+  .key {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: var(--r-xs);
+    border: 1px solid var(--hair-2);
+    font-family: var(--font-label); font-size: 12px; color: var(--muted-2);
+  }
+  .opt[data-state='right'] {
+    border-color: var(--accent); background: var(--accent-bg); color: var(--accent-pale);
+  }
+  .opt[data-state='right'] .key { border-color: var(--accent); color: var(--accent); }
+  .opt[data-state='wrong'] {
+    border-color: var(--amber-border); background: var(--amber-bg); color: var(--amber-soft);
+  }
+  .opt[data-state='wrong'] .key { border-color: var(--amber); color: var(--amber); }
+
+  .feedback {
+    margin: 16px 0 0; padding: 14px 16px;
+    border-radius: var(--r-ctl);
+    font-size: 15px; line-height: 1.55;
+  }
+  .feedback[data-tone='right'] {
+    border: 1px solid var(--accent-border); background: var(--accent-bg); color: var(--accent-pale);
+  }
+  .feedback[data-tone='wrong'] {
+    border: 1px solid var(--amber-border); background: var(--amber-bg); color: var(--amber-soft);
+  }
+  @media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+</style>

@@ -1,0 +1,68 @@
+---
+/**
+ * Wires every progress-aware element on the page to localStorage:
+ *   [data-mark-complete]  the lesson "Mark complete" button
+ *   [data-progress-label] "n / 22"
+ *   [data-progress-fill]  the bar
+ *   [data-tick="<slug>"]  a roadmap tick
+ *   [data-next-lesson]    "your next lesson" link on the roadmap
+ *   [data-lesson-done="<slug>"] a completed marker on cards
+ */
+---
+<script>
+  import {
+    readProgress, toggleLesson, PROGRESS_EVENT, TOTAL_LESSONS,
+  } from '@/lib/progress';
+
+  function paint(completed: Set<string>) {
+    const n = completed.size;
+
+    document.querySelectorAll<HTMLElement>('[data-progress-label]').forEach((el) => {
+      el.textContent = `${n} / ${TOTAL_LESSONS}`;
+    });
+    document.querySelectorAll<HTMLElement>('[data-progress-fill]').forEach((el) => {
+      el.style.width = `${Math.round((n / TOTAL_LESSONS) * 100)}%`;
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-mark-complete]').forEach((btn) => {
+      const done = completed.has(btn.dataset.slug ?? '');
+      btn.setAttribute('aria-pressed', String(done));
+      const text = btn.querySelector('[data-mark-text]');
+      if (text) text.textContent = done ? '✓ Completed — undo' : 'Mark lesson complete';
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-tick]').forEach((el) => {
+      el.toggleAttribute('data-done', completed.has(el.dataset.tick ?? ''));
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-lesson-done]').forEach((el) => {
+      el.hidden = !completed.has(el.dataset.lessonDone ?? '');
+    });
+
+    // "Your next lesson: X" — first lesson in roadmap order not yet complete.
+    document.querySelectorAll<HTMLAnchorElement>('[data-next-lesson]').forEach((el) => {
+      const ordered = JSON.parse(el.dataset.nextLesson || '[]') as Array<{ slug: string; title: string }>;
+      const next = ordered.find((l) => !completed.has(l.slug)) ?? null;
+      if (next) {
+        el.textContent = next.title;
+        el.href = `/architectures/${next.slug}`;
+        el.hidden = false;
+      } else {
+        el.textContent = 'All lessons complete 🎉';
+        el.href = '/decision-guide';
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-mark-complete]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      paint(toggleLesson(btn.dataset.slug ?? ''));
+    });
+  });
+
+  // Repaint when another tab/component changes progress.
+  window.addEventListener(PROGRESS_EVENT, () => paint(readProgress()));
+  window.addEventListener('storage', () => paint(readProgress()));
+
+  paint(readProgress());
+</script>

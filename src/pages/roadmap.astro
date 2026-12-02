@@ -1,0 +1,264 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProgressController from '@/components/lesson/ProgressController.astro';
+import { getArchitectures, getLevels, lessonHref, TOTAL_LESSONS } from '@/lib/architectures';
+import { getRoadmap, FINISH_ANCHOR } from '@/lib/roadmap';
+
+const levels = await getLevels();
+const all = await getArchitectures();
+const { levels: copy, intro } = await getRoadmap();
+
+const byLevel = new Map(copy.map((c) => [c.level, c]));
+const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
+---
+
+<BaseLayout
+  title="Learning roadmap"
+  description="Learn the 22 architectures in order. Each level fixes a limit of the one before it."
+  current="roadmap"
+>
+  <section class="hero dots">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="shell inner">
+      <div class="headline">
+        <p class="eyebrow">Learning roadmap</p>
+        <h1>From your first monolith to <span class="emph">extreme scale.</span></h1>
+        <p class="lede">{intro.lede}</p>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="eyebrow">Your progress</span>
+          <span class="count" data-progress-label>0 / {TOTAL_LESSONS}</span>
+        </div>
+        <ol class="ticks" aria-label="Lessons completed">
+          {all.map((a) => (
+            <li data-tick={a.data.slug}>
+              <span class="sr-only">{a.data.title}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="next">
+          Mark lessons complete as you go. Your next lesson:{' '}
+          <a href={lessonHref(all[0]!.data.slug)} data-next-lesson={JSON.stringify(ordered)}>
+            {all[0]!.data.title}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell rail">
+    <!-- Start node -->
+    <div class="row">
+      <div class="marker">
+        <span class="node node--start">Start</span>
+        <span class="line" aria-hidden="true"></span>
+      </div>
+      <div class="body body--plain">
+        <strong>What is software architecture?</strong>
+        <p>
+          The blueprint idea, quality attributes and the trade-off mindset.{' '}
+          <a href="/introduction">Read the introduction →</a>
+        </p>
+      </div>
+    </div>
+
+    {levels.map((lvl) => {
+      const c = byLevel.get(lvl.level);
+      return (
+        <div class="row" id={c?.anchor}>
+          <div class="marker">
+            <span class="node">{String(lvl.level).padStart(2, '0')}</span>
+            <span class="line" aria-hidden="true"></span>
+          </div>
+          <div class="body lift">
+            <div class="head">
+              <h2>{c?.title ?? lvl.name}</h2>
+              <span class="eyebrow">
+                Level {String(lvl.level).padStart(2, '0')} · {lvl.items.length}{' '}
+                {lvl.items.length === 1 ? 'lesson' : 'lessons'}
+              </span>
+            </div>
+
+            {c?.why && <p class="why"><strong>Why here:</strong> {c.why}</p>}
+
+            <div class="chips">
+              {lvl.items.map((a) => (
+                <a href={lessonHref(a.data.slug)} class="chip">
+                  <span class="chip__dot" data-tick={a.data.slug} aria-hidden="true"></span>
+                  {a.data.title}
+                </a>
+              ))}
+            </div>
+
+            {c?.ready && (
+              <p class="ready">
+                <span class="ready__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8.5 L6.5 12 L13 4.5" />
+                  </svg>
+                </span>
+                <span><strong>Ready to move on when</strong> {c.ready}</span>
+              </p>
+            )}
+          </div>
+        </div>
+      );
+    })}
+
+    <!-- Finish node -->
+    <div class="row row--last" id={FINISH_ANCHOR}>
+      <div class="marker">
+        <span class="node node--finish pulse">Finish</span>
+      </div>
+      <div class="body body--finish dots">
+        <p class="eyebrow">Final step</p>
+        <h2>The Decision Guide</h2>
+        <p>{intro.finish}</p>
+        <a href="/decision-guide" class="cta">Open the decision guide →</a>
+      </div>
+    </div>
+  </section>
+
+  <ProgressController />
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .inner {
+    position: relative;
+    padding-block: 72px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 48px;
+    align-items: end;
+  }
+  @media (max-width: 960px) { .inner { grid-template-columns: 1fr; gap: 32px; align-items: start; } }
+
+  .headline .eyebrow { margin: 0 0 18px; }
+  h1 {
+    margin: 0; max-width: 16ch;
+    font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+    font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--text);
+  }
+  .lede { margin: 20px 0 0; max-width: 56ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .progress-card {
+    padding: 20px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  .progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .progress-top .eyebrow { margin: 0; }
+  .count { font-family: var(--font-label); font-size: 13px; color: var(--text-1); }
+  .ticks {
+    list-style: none; margin: 14px 0 14px; padding: 0;
+    display: grid; grid-template-columns: repeat(22, 1fr); gap: 3px;
+  }
+  .ticks li {
+    height: 8px; border-radius: 3px;
+    background: var(--wash-2);
+    transition: background-color .25s ease;
+  }
+  .ticks li[data-done] { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .ticks li { transition: none; } }
+  .next { margin: 0; font-size: 13.5px; color: var(--muted-2); line-height: 1.5; }
+
+  /* --- the rail --- */
+  .rail { padding-block: 56px 16px; }
+  .row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 20px; scroll-margin-top: 92px; }
+  .marker { display: flex; flex-direction: column; align-items: center; }
+  .node {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 46px; height: 46px; padding: 0 12px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    color: var(--accent-pale);
+    font-family: var(--font-label); font-size: 13px;
+    flex-shrink: 0;
+  }
+  .node--start, .node--finish {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .node--finish { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+  .line { flex: 1; width: 2px; background: linear-gradient(var(--hair-2), var(--hair)); min-height: 24px; }
+
+  .body {
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  .body--plain { background: var(--wash-1); }
+  .body--plain strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+  .body--plain p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+  .head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .head h2 {
+    margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight: 600; letter-spacing: -0.025em; color: var(--text);
+  }
+  .head .eyebrow { margin: 0; }
+
+  .why { margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+  .why strong { color: var(--text-1); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 38px; padding: 0 14px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-pill);
+    background: var(--wash-1);
+    color: var(--text-2);
+    text-decoration: none; font-size: 14px;
+  }
+  .chip:hover { border-color: var(--accent-ring); background: var(--surface-2); color: var(--text); }
+  .chip__dot {
+    width: 7px; height: 7px; border-radius: var(--r-pill);
+    background: var(--hair-3); flex-shrink: 0;
+  }
+  .chip__dot[data-done] { background: var(--accent); }
+
+  .ready {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 0; padding: 14px 16px;
+    border: 1px solid var(--accent-border);
+    border-radius: var(--r-ctl);
+    background: var(--accent-bg);
+    font-size: 14.5px; line-height: 1.55; color: var(--text-2);
+  }
+  .ready strong { color: var(--accent-pale); }
+  .ready__icon { color: var(--accent); display: inline-flex; flex-shrink: 0; margin-top: 2px; }
+
+  .body--finish { text-align: left; border-color: var(--accent-border); }
+  .body--finish .eyebrow { margin: 0 0 10px; color: var(--accent); }
+  .body--finish h2 {
+    margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 600; letter-spacing: -0.03em; color: var(--text);
+  }
+  .body--finish p { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+  .cta {
+    display: inline-flex; align-items: center;
+    min-height: var(--tap); padding: 0 20px;
+    border-radius: var(--r-pill);
+    background: var(--text); color: var(--bg);
+    text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .cta:hover { color: var(--bg); opacity: .9; }
+
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
+    .body { padding: 18px; }
+    .ticks { grid-template-columns: repeat(11, 1fr); }
+  }
+</style>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture Academy — Architecture types</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#070B14}
+a{color:#9DB4FF}a:hover{color:#C7D4FF}
+.dots{background-color:#070B14;background-image:radial-gradient(rgba(148,163,184,0.18) 1px,transparent 1px);background-size:24px 24px}
+.glow{background-image:radial-gradient(55% 60% at 50% 0%,rgba(91,124,255,0.28),rgba(7,11,20,0) 70%)}
+.lift{transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.lift:hover{transform:translateY(-3px);border-color:rgba(157,180,255,0.5)!important;background-color:#131C30!important}
+.flow > path{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,156,255,0.5)}50%{box-shadow:0 0 0 10px rgba(124,156,255,0)}}
+.marq{display:flex;gap:12px;width:max-content;animation:marq 48s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.bento > *{grid-column:auto!important;grid-row:auto!important}}
+@media (prefers-reduced-motion: reduce){.flow > path,.pulse,.marq{animation:none}.lift{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Geist, Inter, system-ui, sans-serif; color: #E6EAF2; background: #070B14; min-height: 100vh">
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(7,11,20,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-height: 44px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" style="fill: none; stroke-linejoin: round"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2"></path><path d="M15 9.5 L20 12.5 L20 17.5 L15 20.5 L10 17.5 L10 12.5 Z" style="fill: #7C9CFF; stroke: none"></path></svg>
+<span style="font-weight: 600; font-size: 16px; letter-spacing: -0.01em">Architecture Academy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<a href="Main.dc.html#intro" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Introduction</a>
+<a href="Roadmap.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Roadmap</a>
+<a href="Architectures.dc.html" aria-current="page" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.08); font-weight: 500; font-size: 14px">Architectures</a>
+<a href="DecisionGuide.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Decision Guide</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<a href="Architectures.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #98A2B3; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="fill: none; stroke: #98A2B3; stroke-width: 1.6; stroke-linecap: round"><circle cx="7" cy="7" r="5"></circle><path d="M11 11 L14.5 14.5"></path></svg>Search lessons<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #C2C9D6">⌘K</span></a>
+<a href="Roadmap.dc.html" style="display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 14px">Start learning</a>
+</div></div></header>
+
+<section class="dots" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div class="glow" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 24px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #9DB4FF">ARCHITECTURE TYPES</span>
+<h1 style="margin: 0; max-width: 860px; font-weight: 600; font-size: clamp(2.4rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF">22 architectures, <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #9DB4FF">one lesson each.</span></h1>
+<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #A9B2C3">Meaning, diagrams, a real-world example, use cases and a ready client explanation — in every lesson.</p>
+<div style="width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 8px; text-align: left; padding-top: 8px">
+<label for="arch-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search architectures</label>
+<div style="position: relative">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" style="position: absolute; left: 18px; top: 19px; fill: none; stroke: #98A2B3; stroke-width: 1.6; stroke-linecap: round"><circle cx="7" cy="7" r="5"></circle><path d="M11 11 L14.5 14.5"></path></svg>
+<input id="arch-search" type="search" placeholder="Search — try “events”, “plugin” or “scale”" value="{{ query }}" onInput="{{ onSearch }}" style="width: 100%; height: 56px; box-sizing: border-box; padding: 0 70px 0 48px; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: rgba(14,21,37,0.85); outline-color: #7C9CFF">
+<span style="position: absolute; right: 16px; top: 17px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); color: #C2C9D6">⌘K</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 112px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div role="group" aria-label="Filter by level" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: #0E1525; border: 1px solid rgba(255,255,255,0.08)">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
+<sc-if value="{{ f.selected }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="true" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #FFFFFF; color: #070B14; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ f.label }}</button>
+</sc-if>
+<sc-if value="{{ f.unselected }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-pressed="false" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: transparent; color: #C2C9D6; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ f.label }}</button>
+</sc-if>
+</sc-for>
+</div>
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #98A2B3">SHOWING {{ count }} OF 22</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px">
+<sc-for list="{{ items }}" as="a" hint-placeholder-count="9">
+<a href="Hexagonal.dc.html" class="lift" style="text-decoration: none; color: #E6EAF2; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #0E1525">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #9DB4FF"><span style="width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(124,156,255,0.45); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF">{{ a.lvl }}</span>{{ a.levelName }}</span>
+<span style="font-size: 12px; color: #C2C9D6; background: rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 999px">{{ a.category }}</span>
+</span>
+<span style="font-size: 23px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #FFFFFF">{{ a.title }}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">{{ a.oneLiner }}</span>
+<span style="display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #C2C9D6"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; line-height: 0.8; color: #FFB547">“</span>{{ a.analogy }}</span>
+<span style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px"><span style="font-size: 13px; color: #98A2B3">6 sections · diagrams · quiz</span><span style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.06); display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" style="fill: none; stroke: #FFFFFF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M3 8 H13 M9 4 L13 8 L9 12"></path></svg></span></span>
+</a>
+</sc-for>
+</div>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed rgba(255,255,255,0.16); border-radius: 20px; padding: 48px; text-align: center; color: #A9B2C3; font-size: 16px">No architecture matches that search. Try another word or choose “All”.</div>
+</sc-if>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #98A2B3">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 30 30" style="fill: none"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2.4"></path></svg>© [YEAR] [YOUR ORGANISATION] · Architecture Academy</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Main.dc.html" style="color: #C2C9D6; text-decoration: none">Home</a><a href="Roadmap.dc.html" style="color: #C2C9D6; text-decoration: none">Roadmap</a><a href="Architectures.dc.html" style="color: #C2C9D6; text-decoration: none">Architectures</a><a href="DecisionGuide.dc.html" style="color: #C2C9D6; text-decoration: none">Decision Guide</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { level: 0, query: '' };
+  }
+  renderVals() {
+    const names = ['All', 'Foundations', 'Core', 'Domains', 'Distributed', 'Events and data', 'Extreme scale'];
+    const all = [
+      [1, 'Monolithic', 'Deployment', 'The whole application is built, deployed and run as one single unit.', 'A big department store — everything under one roof.'],
+      [1, 'Client-Server', 'Communication', 'Clients ask for things; a central server does the work and answers.', 'Ordering at a restaurant counter; the kitchen prepares and serves.'],
+      [1, 'Layered (N-Tier)', 'Code organisation', 'Screens, business rules, data access and database stacked in layers.', 'Waiter, chef, storekeeper, storeroom — each talks only to the next.'],
+      [1, 'MVC / MVP / MVVM', 'User interface', 'Separate the data, the screen, and the logic that connects them.', 'A TV news show — facts, screen and producer.'],
+      [2, 'Hexagonal', 'Code organisation', 'Business logic in the centre, connected through ports and swappable adapters.', 'A laptop with standard ports for any device.'],
+      [2, 'Onion', 'Code organisation', 'Rings around the business model; every dependency points inward.', 'A castle — the treasure is guarded by rings of walls.'],
+      [2, 'Clean', 'Code organisation', 'Entities, Use Cases, Adapters, Frameworks — dependencies point to the centre.', 'A company — policies, managers, translators, vendors.'],
+      [2, 'Vertical Slice', 'Code organisation', 'Organise code by feature; each feature contains everything it needs.', 'A slice of layered cake contains every layer.'],
+      [3, 'Domain-Driven Design', 'Design approach', 'Shape the software around the business, its language and departments.', 'A hospital — each department has its own experts and records.'],
+      [3, 'Modular Monolith', 'Deployment', 'One deployable app, divided into strongly separated business modules.', 'An apartment building with separate locked flats.'],
+      [3, 'Microkernel / Plugin', 'Code organisation', 'A small core system with features added as independent plugins.', 'A smartphone and the apps you install.'],
+      [4, 'Service-Oriented (SOA)', 'Integration', 'Reusable enterprise services connected through a central service bus.', 'A company switchboard that routes and translates calls.'],
+      [4, 'Microservices', 'Deployment', 'Many small services, each owning one business capability and its data.', 'A food court of independent stalls.'],
+      [4, 'Micro-frontends', 'Deployment', 'Different teams own and release different parts of the web page.', 'A shopping mall where each shop runs its own space.'],
+      [4, 'Serverless', 'Deployment', 'Small functions run on events; the cloud manages servers and scaling.', 'Taking a taxi instead of owning a car.'],
+      [4, 'Broker', 'Communication', 'A middle component connects clients and servers that do not know each other.', 'A real-estate agent matching buyers and sellers.'],
+      [5, 'Event-Driven', 'Communication', 'Parts announce what happened; interested parts react on their own.', 'A railway platform announcement.'],
+      [5, 'CQRS', 'Data', 'Separate models for changing data and for reading data.', 'A library returns desk versus its search catalogue.'],
+      [5, 'Event Sourcing', 'Data', 'Store every change as an event; replay them to get the current state.', 'A bank passbook.'],
+      [5, 'Pipe and Filter', 'Data processing', 'Data flows through a chain of independent steps.', 'A water purifier with stage after stage.'],
+      [6, 'Space-Based', 'Scalability', 'In-memory data across many units so the database stops being the bottleneck.', 'Many ticket counters sharing a live seat chart.'],
+      [6, 'Peer-to-Peer', 'Communication', 'Every computer is both client and server; peers share directly.', 'Classmates sharing notes with each other.']
+    ];
+    const q = (this.state.query || '').toLowerCase().trim();
+    const items = all
+      .map((r) => ({ lvl: 'L' + r[0], level: r[0], levelName: names[r[0]].toUpperCase(), title: r[1], category: r[2], oneLiner: r[3], analogy: r[4] }))
+      .filter((a) => this.state.level === 0 || a.level === this.state.level)
+      .filter((a) => !q || (a.title + ' ' + a.category + ' ' + a.oneLiner + ' ' + a.analogy).toLowerCase().indexOf(q) !== -1);
+    const filters = names.map((label, i) => ({
+      label: i === 0 ? label : 'L' + i + ' ' + label,
+      selected: this.state.level === i,
+      unselected: this.state.level !== i,
+      pick: () => this.setState({ level: i })
+    }));
+    return {
+      filters,
+      items,
+      count: items.length,
+      empty: items.length === 0,
+      query: this.state.query,
+      onSearch: (e) => this.setState({ query: e && e.target ? e.target.value : '' })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

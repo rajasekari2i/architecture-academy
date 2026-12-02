@@ -1,0 +1,16 @@
+/*
+ * Build-time twin of diagram-font.css, loaded by mermaid-isomorphic into the
+ * headless render browser (see astro.config.mjs). The url() is relative to
+ * THIS file so the project can be moved or cloned anywhere.
+ *
+ * Keep the family name and the file identical to diagram-font.css — if they
+ * drift, Mermaid measures with one font and the page displays another, and
+ * diagram labels get clipped.
+ */
+@font-face {
+  font-family: 'GeistDiagram';
+  src: url('../../public/fonts/geist-diagram.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}

@@ -1,0 +1,57 @@
+---
+import { Font } from 'astro:assets';
+import SiteHeader from '@/components/nav/SiteHeader.astro';
+import SiteFooter from '@/components/nav/SiteFooter.astro';
+import CommandPalette from '@/components/nav/CommandPalette.astro';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'introduction' | 'roadmap' | 'architectures' | 'decision-guide' | null;
+}
+const { title, description, current = null } = Astro.props;
+// og:image wants an absolute URL. `site` is still unset — see TODO(deploy) in
+// astro.config.mjs — so until it is set we emit a root-relative path, which every
+// major crawler resolves. Setting `site` upgrades this to absolute automatically.
+const ogImage = Astro.site ? new URL('og-image.png', Astro.site).href : '/og-image.png';
+const fullTitle = title === 'Architecture Academy'
+  ? title
+  : `${title} — Architecture Academy`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070B14" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+    <Font cssVariable="--font-serif" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <CommandPalette />
+  </body>
+</html>

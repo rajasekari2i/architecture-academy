@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LessonHero from '@/components/lesson/LessonHero.astro';
+import OnThisPage from '@/components/lesson/OnThisPage.astro';
+import KnowledgeCheck from '@/components/lesson/KnowledgeCheck.astro';
+import PrevNext from '@/components/lesson/PrevNext.astro';
+import ProgressController from '@/components/lesson/ProgressController.astro';
+import { getArchitectures, neighboursOf } from '@/lib/architectures';
+import { buildToc } from '@/lib/toc';
+import { quizFor } from '@/data/quizzes';
+import '@/styles/prose.css';
+import '@/styles/lesson.css';
+
+export async function getStaticPaths() {
+  const all = await getArchitectures();
+  return all.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, all },
+  }));
+}
+
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const { prev, next, position } = neighboursOf(all, entry.data.slug);
+const quiz = quizFor(entry.data.slug);
+const toc = buildToc(headings, { withCheck: quiz !== null });
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.one_liner}
+  current="architectures"
+>
+  <LessonHero entry={entry} position={position} />
+
+  <div class="shell lesson-body">
+    <OnThisPage items={toc} />
+
+    <article class="prose lesson-article">
+      <Content />
+      {quiz && <KnowledgeCheck quiz={quiz} />}
+      <PrevNext prev={prev} next={next} />
+    </article>
+  </div>
+
+  <ProgressController />
+</BaseLayout>

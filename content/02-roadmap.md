@@ -1,0 +1,69 @@
+---
+title: Architecture Learning Roadmap
+slug: roadmap
+---
+
+# Architecture Learning Roadmap
+
+Learn architectures in this order. Each level builds on the previous one, just like learning to drive a car before driving a truck.
+
+```mermaid
+flowchart TD
+    START(["Start here: What is Architecture?"]) --> L1
+    subgraph L1["Level 1 — Foundations"]
+        A1["Monolithic"] --> A2["Client-Server"] --> A3["Layered / N-Tier"] --> A4["MVC / MVP / MVVM"]
+    end
+    L1 --> L2
+    subgraph L2["Level 2 — Protecting the business core"]
+        B1["Hexagonal"] --> B2["Onion"] --> B3["Clean"] --> B4["Vertical Slice"]
+    end
+    L2 --> L3
+    subgraph L3["Level 3 — Thinking in business domains"]
+        C1["Domain-Driven Design"] --> C2["Modular Monolith"] --> C3["Microkernel / Plugin"]
+    end
+    L3 --> L4
+    subgraph L4["Level 4 — Distributed systems"]
+        D1["Service-Oriented Architecture"] --> D2["Microservices"] --> D3["Micro-frontends"] --> D4["Serverless"] --> D5["Broker"]
+    end
+    L4 --> L5
+    subgraph L5["Level 5 — Events and data flow"]
+        E1["Event-Driven"] --> E2["CQRS"] --> E3["Event Sourcing"] --> E4["Pipe and Filter"]
+    end
+    L5 --> L6
+    subgraph L6["Level 6 — Specialised and extreme scale"]
+        F1["Space-Based"] --> F2["Peer-to-Peer"]
+    end
+    L6 --> FINISH(["Finish: Decision Guide — choose and explain"])
+```
+
+## Level 1 — Foundations
+**Monolithic, Client-Server, Layered, MVC/MVP/MVVM**
+Why first: these are the shapes most software already has. You must understand "one application", "client asks, server answers" and "separate layers" before anything else makes sense.
+**Ready to move on when:** you can draw a typical web app with its layers and explain what each layer does.
+
+## Level 2 — Protecting the business core
+**Hexagonal, Onion, Clean, Vertical Slice**
+Why next: Layered architecture has a weakness — business rules get tied to the database and frameworks. These styles fix that by putting business logic at the centre and keeping technology at the edges.
+**Ready to move on when:** you can explain why "the business rules should not know which database we use".
+
+## Level 3 — Thinking in business domains
+**Domain-Driven Design, Modular Monolith, Microkernel**
+Why next: before splitting a system into many services, you must learn to find the **right boundaries** based on the business. Getting boundaries wrong is the number-one cause of failed microservices projects.
+**Ready to move on when:** you can split a business (e.g., an online store) into clear areas such as Sales, Inventory, Shipping and Billing.
+
+## Level 4 — Distributed systems
+**SOA, Microservices, Micro-frontends, Serverless, Broker**
+Why next: now that you know how to draw boundaries, you learn what happens when each part runs separately over a network: independent scaling and teams, but also network failures and more operational work.
+**Ready to move on when:** you can list both the benefits and the hidden costs of microservices.
+
+## Level 5 — Events and data flow
+**Event-Driven, CQRS, Event Sourcing, Pipe and Filter**
+Why next: distributed parts need to communicate without being tightly tied together. These styles handle communication, high read/write loads, audit history and data processing.
+**Ready to move on when:** you can explain "eventual consistency" to a non-technical person.
+
+## Level 6 — Specialised and extreme scale
+**Space-Based, Peer-to-Peer**
+Why last: these solve rare, extreme problems (flash-sale traffic spikes, fully decentralised networks). They only make sense once you know the mainstream options.
+
+## Finish — The Decision Guide
+Bring everything together: ask the right business questions, match the answers to architectures, combine styles, and explain your recommendation to a client.

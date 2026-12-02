@@ -1,0 +1,82 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DecisionWizard from '@/components/decision/DecisionWizard.astro';
+import '@/styles/prose.css';
+import '@/styles/lesson.css';
+
+const entry = await getEntry('pages', 'decision-guide');
+if (!entry) throw new Error('content/03-decision-guide.md is missing');
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title="Decision guide"
+  description="Answer five questions about a client's business. Get a recommended combination, the trade-off to mention, and a ready explanation for the client."
+  current="decision-guide"
+>
+  <section class="hero dots">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="shell inner">
+      <p class="eyebrow">Decision guide</p>
+      <h1>Start with the business, <span class="emph">not the technology.</span></h1>
+      <p class="lede">
+        Answer five questions about a client’s business. Get a recommended
+        combination, the trade-off to mention, and a ready explanation for the client.
+      </p>
+    </div>
+  </section>
+
+  <div class="shell wizard-wrap">
+    <DecisionWizard />
+  </div>
+
+  <div class="shell reference">
+    <div class="reference__head">
+      <p class="eyebrow">The full guide</p>
+      <h2>Questions, flow and <span class="emph">common businesses.</span></h2>
+      <p>
+        The wizard above is a shortcut. These are the questions behind it, the
+        decision flow, and the combinations that fit common businesses.
+      </p>
+    </div>
+    <article class="prose guide-article">
+      <Content />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .inner { position: relative; padding-block: 72px 56px; }
+  .inner .eyebrow { margin: 0 0 18px; }
+  h1 {
+    margin: 0; max-width: 18ch;
+    font-size: clamp(2.3rem, 5.4vw, 4rem);
+    font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--text);
+  }
+  .lede { margin: 20px 0 0; max-width: 62ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .wizard-wrap { padding-block: 48px 0; }
+
+  .reference { padding-block: 72px 0; }
+  .reference__head { margin-bottom: 32px; padding-top: 48px; border-top: 1px solid var(--hair); }
+  .reference__head .eyebrow { margin: 0 0 12px; }
+  .reference__head h2 {
+    margin: 0; font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+    font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; color: var(--text);
+  }
+  .reference__head p { margin: 16px 0 0; max-width: 62ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
+
+  /* See the note in introduction.astro: grid/flex children need min-width:0
+     or wide prose tables push the layout past the viewport. */
+  .guide-article { min-width: 0; }
+
+  /* The markdown opens with an <h1> the hero already shows. */
+  .guide-article :global(> h1:first-child) { display: none; }
+  .guide-article :global(h2) { scroll-margin-top: 92px; }
+
+  /* Diagrams here are framed by rehype-diagram-frames, same as the lessons;
+     the .diagram styles come from lesson.css. */
+</style>

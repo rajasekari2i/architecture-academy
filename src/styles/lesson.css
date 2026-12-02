@@ -1,0 +1,226 @@
+/*
+ * Lesson page chrome: numbered sections, diagram frames, fit callouts and the
+ * client-explanation quote card. Matches design-reference/Hexagonal.dc.html.
+ */
+
+.lesson-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  padding-block: 48px 24px;
+  align-items: start;
+}
+@media (max-width: 1080px) {
+  .lesson-body { grid-template-columns: 1fr; gap: 0; }
+}
+
+.lesson-article { min-width: 0; }
+
+/* --- numbered sections --- */
+.lesson-section {
+  position: relative;
+  padding-top: 40px;
+  margin-top: 40px;
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: 88px;
+}
+.lesson-section:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
+
+.lesson-section__step {
+  margin: 0 0 6px;
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.lesson-section > h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  scroll-margin-top: 88px;
+}
+
+/* --- diagram frame --- */
+.diagram { margin: 0 0 26px; }
+
+.diagram__figure {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--hair-2);
+  border-radius: var(--r-card);
+  background-color: var(--panel);
+}
+
+/* Scrolls inside its own box rather than shrinking into illegibility
+   or pushing the page sideways. */
+.diagram__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.diagram__scroll > svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+/* Only force a floor on narrow screens. On desktop a small diagram should
+   render at its natural size rather than being stretched up to the floor. */
+@media (max-width: 760px) {
+  .diagram__scroll > svg {
+    /* Below this the labels stop being readable, so scroll instead. */
+    min-width: 480px;
+  }
+}
+@media (max-width: 600px) {
+  .diagram__figure { padding: 12px; }
+}
+
+.diagram__explain {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--hair);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--r-ctl) var(--r-ctl) 0;
+  background: var(--wash-1);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+.diagram__explain > :first-child { margin-top: 0; }
+.diagram__explain > :last-child { margin-bottom: 0; }
+.diagram__explain strong:first-child { color: var(--accent-pale); }
+
+/* --- Good fit / Not a good fit callouts ---
+   Blue = good, amber = not good. design-reference/README.md overrides the
+   green/red suggested in README-FOR-CLAUDE-CODE.md. */
+.fit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0 0 22px;
+  /* Each card hugs its own content rather than stretching to the taller one. */
+  align-items: start;
+}
+@media (max-width: 780px) { .fit-grid { grid-template-columns: 1fr; } }
+
+.fit {
+  padding: 18px 20px;
+  border: 1px solid var(--hair-2);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.fit__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.fit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+.fit ul { margin: 0; padding-left: 20px; }
+.fit li { margin: 8px 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+.fit--good { border-color: var(--accent-border); background: rgba(124, 156, 255, 0.05); }
+.fit--good .fit__title { color: var(--accent-pale); }
+.fit--good .fit__icon { background: var(--accent-bg); color: var(--accent); }
+.fit--good li::marker { color: var(--accent); }
+
+.fit--bad { border-color: var(--amber-border); background: rgba(255, 181, 71, 0.05); }
+.fit--bad .fit__title { color: var(--amber-soft); }
+.fit--bad .fit__icon { background: var(--amber-bg); color: var(--amber); }
+.fit--bad li::marker { color: var(--amber); }
+
+/* --- the client-explanation quote card (amber, per the design) --- */
+#client blockquote {
+  position: relative;
+  margin: 0;
+  padding: 30px 32px;
+  border: 1px solid var(--amber-border);
+  border-left: 1px solid var(--amber-border);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(60% 80% at 10% 0%, rgba(255, 181, 71, 0.1), rgba(7, 11, 20, 0) 70%),
+    var(--surface);
+}
+#client blockquote::before {
+  content: '“';
+  position: absolute;
+  top: 2px;
+  left: 18px;
+  font-family: var(--font-emph);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--amber);
+  opacity: 0.5;
+}
+#client blockquote p {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--text);
+  font-weight: 500;
+}
+#client blockquote p + p { margin-top: 14px; }
+
+#client .practise {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+#client .practise .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--amber);
+}
+
+/* The knowledge check reuses .lesson-section spacing. */
+.check .lesson-section__step { color: var(--amber); }
+
+/* --- hand-authored concentric diagrams (Onion, Clean) ---
+   Mermaid has no concentric shapes, so these two lessons use inline SVG that
+   rehype-inline-svg turns into real elements and rehype-diagram-frames frames
+   like any other diagram. Because the SVG is inline in the page it can read
+   the design tokens directly, so no colour is hardcoded here. */
+.rings { display: block; margin: 0 auto; height: auto; max-width: 760px; }
+.rings text { font-family: var(--font-ui); }
+
+.rings__band {
+  fill: color-mix(in srgb, var(--accent) 5%, transparent);
+  stroke: var(--accent-border);
+}
+.rings__band[data-depth='1'] { fill: color-mix(in srgb, var(--accent) 7%, transparent); }
+.rings__band[data-depth='2'] { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+.rings__centre {
+  fill: var(--surface-accent);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.rings__core { fill: var(--text); font-size: 15px; font-weight: 600; }
+/* The centre circle is the narrowest place a label has to fit. */
+.rings__coresub { fill: var(--muted); font-size: 10.5px; }
+.rings__ring { fill: var(--accent-pale); font-size: 13.5px; font-weight: 600; }
+.rings__sub  { fill: var(--muted); font-size: 11.5px; }
+
+.rings__arrow { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.rings__head  { fill: var(--accent-soft); stroke: none; }

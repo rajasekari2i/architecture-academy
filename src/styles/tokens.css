@@ -1,0 +1,74 @@
+/*
+ * Design tokens — extracted verbatim from design-reference/*.dc.html.
+ * The site is DARK ONLY by decision; there is no light palette and no toggle.
+ * See design-reference/README.md for the approved colour list.
+ */
+:root {
+  /* --- ground and surfaces --- */
+  --bg: #070B14;
+  --panel: #0B1120;        /* hero preview card interior */
+  --surface: #0E1525;      /* default card */
+  --surface-2: #131C30;    /* card hover / raised */
+  --surface-3: #111A2E;    /* inset wells */
+  --surface-accent: #131F45;
+
+  /* --- text --- */
+  --text: #FFFFFF;
+  --text-1: #E6EAF2;
+  --text-2: #C2C9D6;
+  --muted: #A9B2C3;
+  --muted-2: #98A2B3;
+
+  /* --- accent (blue) = "Good fit", links, highlights --- */
+  --accent: #7C9CFF;
+  --accent-soft: #9DB4FF;
+  --accent-pale: #C7D4FF;
+  --accent-deep: #9BA4E8;
+  --accent-glow: rgba(124, 156, 255, 0.5);
+  --accent-wash: rgba(124, 156, 255, 0.18);
+  --accent-wash-soft: rgba(124, 156, 255, 0.14);
+  --accent-ring: rgba(157, 180, 255, 0.5);
+  --accent-border: rgba(157, 180, 255, 0.3);
+  --accent-bg: rgba(91, 124, 255, 0.1);
+
+  /* --- amber = "Not a good fit" + the client-explanation card --- */
+  --amber: #FFB547;
+  --amber-soft: #FFD08A;
+  --amber-deep: #E8B07A;
+  --amber-border: rgba(255, 181, 71, 0.35);
+  --amber-bg: rgba(255, 181, 71, 0.1);
+
+  /* --- hairlines and washes --- */
+  --hair: rgba(255, 255, 255, 0.08);
+  --hair-2: rgba(255, 255, 255, 0.12);
+  --hair-3: rgba(255, 255, 255, 0.16);
+  --wash-1: rgba(255, 255, 255, 0.03);
+  --wash-2: rgba(255, 255, 255, 0.06);
+  --wash-3: rgba(255, 255, 255, 0.1);
+  /* The design uses 0.72 behind a blur. Raised to 0.9 so the sticky navbar
+     stays legible even where backdrop-filter is unsupported or not
+     composited (some mobile browsers, headless/GPU-less rendering). */
+  --glass: rgba(7, 11, 20, 0.9);
+
+  /* --- type --- */
+  /* Each --font-* var already ends in the right generic (see astro.config.mjs). */
+  --font-ui: var(--font-sans);
+  --font-label: var(--font-mono);
+  --font-emph: var(--font-serif);
+
+  /* --- geometry --- */
+  --container: 1240px;
+  --gutter: 24px;
+  --r-pill: 999px;
+  --r-card: 20px;
+  --r-card-lg: 24px;
+  --r-ctl: 10px;
+  --r-sm: 8px;
+  --r-xs: 6px;
+  --r-md: 14px;
+  --r-lg: 16px;
+
+  /* --- control sizing (touch targets from the design) --- */
+  --tap: 44px;
+  --tap-lg: 48px;
+}

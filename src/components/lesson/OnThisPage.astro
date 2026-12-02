@@ -1,0 +1,91 @@
+---
+import type { TocItem } from '@/lib/toc';
+interface Props { items: TocItem[] }
+const { items } = Astro.props;
+---
+<aside class="toc" aria-labelledby="toc-title">
+  <p class="eyebrow" id="toc-title">On this page</p>
+  <nav aria-labelledby="toc-title">
+    {items.map((i) => (
+      <a href={`#${i.id}`} data-toc-link={i.id} hidden={i.isCheck}>
+        <span class="marker" aria-hidden="true">{i.marker}</span>
+        <span class="text">{i.label}</span>
+      </a>
+    ))}
+  </nav>
+</aside>
+
+<style>
+  .toc { position: sticky; top: 92px; align-self: start; }
+  .toc .eyebrow { margin: 0 0 14px; }
+  nav { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--hair); }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--muted-2);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.35;
+    min-height: 36px;
+  }
+  a:hover { color: var(--text-1); background: var(--wash-1); }
+  a[aria-current='true'] {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: var(--wash-1);
+  }
+  .marker {
+    font-family: var(--font-label);
+    font-size: 11px;
+    color: var(--muted-2);
+    min-width: 16px;
+  }
+  a[aria-current='true'] .marker { color: var(--accent); }
+
+  @media (max-width: 1080px) {
+    .toc { position: static; margin-bottom: 32px; }
+    nav { flex-direction: row; flex-wrap: wrap; border-left: 0; gap: 6px; }
+    a { border: 1px solid var(--hair); border-radius: var(--r-pill); margin-left: 0; }
+    a[aria-current='true'] { border-color: var(--accent-ring); border-left-color: var(--accent-ring); }
+  }
+</style>
+
+<script>
+  // Highlights the section currently in view.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((a) => {
+    links.set(a.dataset.tocLink!, a);
+  });
+
+  const targets = [...links.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length > 0) {
+    let activeId = '';
+    const setActive = (id: string) => {
+      if (id === activeId) return;
+      activeId = id;
+      links.forEach((a, key) => {
+        if (key === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-96px 0px -60% 0px', threshold: 0 },
+    );
+
+    targets.forEach((t) => observer.observe(t));
+  }
+</script>

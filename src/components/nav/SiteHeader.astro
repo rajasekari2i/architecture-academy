@@ -1,0 +1,178 @@
+---
+/** Sticky glass navbar — ported from the <header> shared by every design-reference page. */
+interface Props {
+  /** Which nav item gets aria-current="page". */
+  current?: 'introduction' | 'roadmap' | 'architectures' | 'decision-guide' | null;
+}
+const { current = null } = Astro.props;
+
+const links = [
+  { href: '/introduction', label: 'Introduction', key: 'introduction' },
+  { href: '/roadmap', label: 'Roadmap', key: 'roadmap' },
+  { href: '/architectures', label: 'Architectures', key: 'architectures' },
+  { href: '/decision-guide', label: 'Decision Guide', key: 'decision-guide' },
+] as const;
+---
+
+<header class="site-header">
+  <div class="bar shell">
+    <a href="/" class="brand">
+      {/* Brand mark: an "A" knocked out of a flat-top hexagon. The counter is a real
+          hole (fill-rule evenodd), so the navbar glass shows through it — which is why
+          the mark reads on the dark page, on a light browser tab bar and on grey chrome
+          alike. Keep it in sync with public/favicon.svg, which is the same path. */}
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32">
+        <path
+          fill-rule="evenodd"
+          fill="var(--accent)"
+          d="M29.4 16 L22.7 27.6 L9.3 27.6 L2.6 16 L9.3 4.4 L22.7 4.4 Z
+             M16 7.6 L23.0 24.1 L19.2 24.1 L17.9 20.9 L14.1 20.9 L12.8 24.1 L9.0 24.1 Z
+             M16 13.2 L14.55 17.6 L17.45 17.6 Z"
+        />
+      </svg>
+      <span>Architecture Academy</span>
+    </a>
+
+    <nav aria-label="Main" class="nav">
+      {links.map((l) => (
+        <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="actions">
+      <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"
+             stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="7" cy="7" r="5" /><path d="M11 11 L14.5 14.5" />
+        </svg>
+        <span class="search-label">Search lessons</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <a href="/roadmap" class="cta">Start learning</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    /* Both properties are declared plainly rather than inside @supports:
+       wrapping them made the CSS minifier emit ONLY the -webkit- form, which
+       modern Chromium ignores, silently killing the blur. The background
+       alpha alone keeps the bar legible if a browser has no backdrop-filter. */
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .bar {
+    padding-block: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    min-height: var(--tap);
+  }
+  .brand span { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .nav a { white-space: nowrap; }
+  .nav a {
+    padding: 10px 14px;
+    border-radius: var(--r-pill);
+    text-decoration: none;
+    color: var(--text-2);
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .nav a:hover { color: var(--text); background: var(--wash-2); }
+  .nav a[aria-current='page'] { color: var(--text); background: var(--wash-3); }
+
+  .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .search-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--tap);
+    padding: 0 12px;
+    border-radius: var(--r-ctl);
+    border: 1px solid var(--hair-2);
+    background: var(--wash-1);
+    color: var(--muted-2);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .search-trigger:hover { color: var(--text-2); border-color: var(--hair-3); }
+  .search-trigger kbd {
+    font-family: var(--font-label);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    border: 1px solid var(--hair-3);
+    color: var(--text-2);
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 18px;
+    border-radius: var(--r-pill);
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .cta:hover { color: var(--bg); opacity: 0.9; }
+
+  /* Below this the three groups can no longer share one row without wrapping
+     into a very tall header, so the nav moves to its own scrolling row. */
+  @media (max-width: 860px) {
+    .bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas: 'brand search cta' 'nav nav nav';
+      row-gap: 4px;
+      padding-block: 8px;
+    }
+    .brand { grid-area: brand; min-width: 0; }
+    .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .search-trigger { grid-area: search; }
+    .cta { grid-area: cta; }
+    .actions { display: contents; }
+
+    .nav {
+      grid-area: nav;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { padding: 8px 12px; min-height: 36px; display: inline-flex; align-items: center; }
+
+    .search-label { display: none; }
+    .search-trigger kbd { display: none; }
+    .search-trigger { padding: 0 10px; min-height: 40px; }
+    .cta { padding: 0 14px; min-height: 40px; }
+  }
+
+  @media (max-width: 420px) {
+    .brand span { font-size: 15px; }
+  }
+</style>

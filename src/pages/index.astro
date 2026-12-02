@@ -1,0 +1,460 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getArchitectures, getDiagramCount, getLevels, TOTAL_LESSONS } from '@/lib/architectures';
+
+const all = await getArchitectures();
+const levels = await getLevels();
+
+const diagramCount = await getDiagramCount();
+
+const marquee = all.map((a) => a.data.title.replace(/ Architecture.*$/, '').replace(/ \(.*\)$/, ''));
+
+const steps = [
+  ['Step 01', 'What it means', 'The idea in plain words, with one everyday analogy.'],
+  ['Step 02', 'Architecture diagram', 'The big picture, with every box explained.'],
+  ['Step 03', 'Layer by layer', 'A second view of how the parts actually work.'],
+  ['Step 04', 'Real-world example', 'Where real companies and everyday products use it.'],
+  ['Step 05', 'Purpose and use cases', 'When it fits, when it does not — then a quick knowledge check.'],
+  ['Step 06', 'Explain it to a client', 'A jargon-free explanation to practise out loud.'],
+];
+
+const qualities = [
+  'Scalability', 'Performance', 'Availability', 'Maintainability',
+  'Security', 'Cost', 'Time to market', 'Testability',
+];
+---
+
+<BaseLayout
+  title="Architecture Academy"
+  description="Every major software architecture style explained in plain language — with diagrams, real-world examples and ready-to-use client explanations, arranged as one clear roadmap."
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero dots">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="shell hero__inner">
+      <a href="/roadmap" class="badge">
+        <span class="badge__new">New</span>
+        {TOTAL_LESSONS} lessons across {levels.length} levels →
+      </a>
+
+      <h1>
+        Choose the right architecture.{' '}
+        <span class="emph">Explain it</span> to any client.
+      </h1>
+
+      <p class="lede">
+        Every major software architecture style explained in plain language — with
+        diagrams, real-world examples and ready-to-use client explanations,
+        arranged as one clear roadmap.
+      </p>
+
+      <div class="ctas">
+        <a href="/roadmap" class="btn btn--solid">
+          Start the roadmap
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8 H13 M9 4 L13 8 L9 12" />
+          </svg>
+        </a>
+        <a href="/decision-guide" class="btn btn--ghost">Help me choose</a>
+        <a href="/introduction" class="btn btn--quiet">Start learning</a>
+      </div>
+
+      <!-- live diagram preview card -->
+      <div class="preview">
+        <div class="preview__inner">
+          <div class="preview__bar">
+            <div class="preview__tabs">
+              <span class="tab tab--on">Hexagonal</span>
+              <span class="tab">Microservices</span>
+              <span class="tab">Event-Driven</span>
+            </div>
+            <span class="preview__live">
+              <span class="dot pulse" aria-hidden="true"></span>Live diagram
+            </span>
+          </div>
+          <div class="preview__body">
+            <svg viewBox="0 0 640 170" role="img" aria-label="A simplified ports-and-adapters diagram: three driving adapters call a protected core, which reaches three driven adapters through output ports." class="preview__svg">
+              <g class="flow" stroke="var(--accent-soft)" stroke-width="1.4" fill="none">
+                <path d="M118 42 C170 42 180 85 232 85" />
+                <path d="M118 85 H232" />
+                <path d="M118 128 C170 128 180 85 232 85" />
+                <path d="M408 85 C460 85 470 42 522 42" />
+                <path d="M408 85 H522" />
+                <path d="M408 85 C460 85 470 128 522 128" />
+              </g>
+              {[['REST API', 24], ['Web / mobile', 67], ['Tests', 110]].map(([t, y]) => (
+                <g>
+                  <rect x="8" y={y} width="110" height="36" rx="9" fill="var(--surface-2)" stroke="var(--hair-2)" />
+                  <text x="63" y={Number(y) + 22} text-anchor="middle" fill="var(--text-2)" font-size="12">{t}</text>
+                </g>
+              ))}
+              <rect x="232" y="34" width="176" height="102" rx="14" fill="var(--surface-accent)" stroke="var(--accent)" />
+              <text x="320" y="72" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">Business core</text>
+              <text x="320" y="94" text-anchor="middle" fill="var(--muted-2)" font-size="11">pure rules, no technology</text>
+              {[['PostgreSQL', 24], ['Payments', 67], ['Email / SMS', 110]].map(([t, y]) => (
+                <g>
+                  <rect x="522" y={y} width="110" height="36" rx="9" fill="var(--surface-2)" stroke="var(--hair-2)" />
+                  <text x="577" y={Number(y) + 22} text-anchor="middle" fill="var(--text-2)" font-size="12">{t}</text>
+                </g>
+              ))}
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="shell stats" aria-label="What the site covers">
+    <div class="stat"><span class="stat__n">{TOTAL_LESSONS}</span><span class="stat__l">architecture lessons</span></div>
+    <div class="stat"><span class="stat__n">{levels.length}</span><span class="stat__l">levels, foundations to extreme scale</span></div>
+    <div class="stat"><span class="stat__n">{diagramCount}</span><span class="stat__l">diagrams, every box explained</span></div>
+    <div class="stat"><span class="stat__n">{TOTAL_LESSONS}</span><span class="stat__l">ready client explanations</span></div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <section class="marquee" aria-label="Architectures covered">
+    <div class="marq">
+      {[0, 1].map((pass) =>
+        marquee.map((name) => (
+          <span class="marq__item" aria-hidden={pass === 1 ? 'true' : undefined}>{name}</span>
+        )),
+      )}
+    </div>
+  </section>
+
+  <!-- ============ WHAT IS ARCHITECTURE ============ -->
+  <section class="shell block" id="intro">
+    <div class="block__head">
+      <p class="eyebrow">01 — Start here</p>
+      <h2>What is software <span class="emph">architecture?</span></h2>
+    </div>
+
+    <div class="bento">
+      <article class="cell lift cell--4">
+        <h3>The blueprint of your software</h3>
+        <p>
+          Before anyone builds a house, an architect draws a blueprint. Software
+          architecture decides the main parts, what each is responsible for, how
+          they talk, and where the data lives.
+        </p>
+        <div class="layers">
+          {[
+            ['Presentation', 'screens · APIs'],
+            ['Business rules', 'the valuable part'],
+            ['Data access', 'save · load'],
+            ['Database', 'storage'],
+          ].map(([a, b], i) => (
+            <div class={`layer ${i === 1 ? 'layer--key' : ''}`}>
+              <span>{a}</span><span class="layer__sub">{b}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="cell lift cell--2">
+        <h3>Expensive to change later</h3>
+        <p>
+          Good architecture keeps changes small and safe for years. Bad
+          architecture means breaking walls to add a window.
+        </p>
+      </article>
+
+      <article class="cell lift cell--2">
+        <h3>Every choice is a trade-off</h3>
+        <div class="seesaw">
+          <span>Simplicity</span>
+          <span class="seesaw__bar" aria-hidden="true"></span>
+          <span>Scalability</span>
+        </div>
+        <p>No style wins everywhere. The architect picks the trade-offs that suit this business.</p>
+      </article>
+
+      <article class="cell lift cell--2">
+        <h3>What an architect balances</h3>
+        <div class="tags">{qualities.map((q) => <span class="tag">{q}</span>)}</div>
+      </article>
+
+      <article class="cell lift cell--2">
+        <h3>Three families of styles</h3>
+        <div class="families">
+          <div><b>Inside one app</b><span>Layered, Hexagonal, Clean</span></div>
+          <div><b>How it is split</b><span>Monolith, Microservices</span></div>
+          <div><b>How parts talk</b><span>Event-Driven, CQRS</span></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="block__more"><a href="/introduction">Read the full introduction →</a></p>
+  </section>
+
+  <!-- ============ ROADMAP STRIP ============ -->
+  <section class="shell block">
+    <div class="block__head block__head--row">
+      <div>
+        <p class="eyebrow">02 — The roadmap</p>
+        <h2>{levels.length} levels. <span class="emph">One clear path.</span></h2>
+      </div>
+      <a href="/roadmap" class="more">See the full roadmap →</a>
+    </div>
+
+    <ol class="levels">
+      {levels.map((lvl) => (
+        <li>
+          <a href="/roadmap" class="lift level">
+            <span class="level__n">{String(lvl.level).padStart(2, '0')}</span>
+            <b>{lvl.name}</b>
+            <span class="level__items">
+              {lvl.items.map((a) => a.data.title.replace(/ Architecture.*$/, '').replace(/ \(.*\)$/, '')).join(', ')}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ============ HOW EVERY LESSON WORKS ============ -->
+  <section class="shell block">
+    <div class="block__head">
+      <p class="eyebrow">03 — How every lesson works</p>
+      <h2>The same six steps, <span class="emph">every time.</span></h2>
+    </div>
+    <div class="steps">
+      {steps.map(([n, t, d]) => (
+        <article class="lift step">
+          <span class="eyebrow">{n}</span>
+          <b>{t}</b>
+          <span>{d}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ END GOAL ============ -->
+  <section class="shell block">
+    <div class="goal dots">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="goal__inner">
+        <p class="eyebrow">Your end goal</p>
+        <h2>Match the architecture to the business — then <span class="emph">explain it in two minutes.</span></h2>
+        <div class="goal__steps">
+          <span>1 · Ask the right questions</span>
+          <span>2 · Pick the fit and name the trade-off</span>
+          <span>3 · Explain with one analogy</span>
+        </div>
+        <a href="/decision-guide" class="btn btn--solid">Try the decision guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .hero__inner {
+    position: relative;
+    padding-block: 88px 64px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 26px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    color: var(--accent-pale);
+    text-decoration: none; font-size: 14px;
+  }
+  .badge__new {
+    padding: 3px 10px; border-radius: var(--r-pill);
+    background: var(--accent); color: var(--bg);
+    font-weight: 600; font-size: 12px;
+  }
+  h1 {
+    margin: 0; max-width: 16ch;
+    font-size: clamp(2.6rem, 6.4vw, 5.25rem);
+    font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; color: var(--text);
+  }
+  .lede { margin: 0; max-width: 64ch; font-size: 19px; line-height: 1.6; color: var(--muted); }
+
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: var(--tap-lg); padding: 0 24px;
+    border-radius: var(--r-pill);
+    text-decoration: none; font-weight: 600; font-size: 16px;
+  }
+  .btn--solid { background: var(--text); color: var(--bg); }
+  .btn--solid:hover { color: var(--bg); opacity: .9; }
+  .btn--ghost {
+    border: 1px solid var(--hair-3); background: var(--wash-1);
+    color: var(--text); font-weight: 500;
+  }
+  .btn--ghost:hover { color: var(--text); border-color: var(--accent-ring); }
+  .btn--quiet { color: var(--muted); font-weight: 500; padding: 0 12px; }
+
+  .preview {
+    width: 100%; max-width: 1040px; margin-top: 18px;
+    border-radius: var(--r-card-lg); padding: 1px;
+    background: linear-gradient(180deg, var(--accent-ring), var(--wash-2));
+  }
+  .preview__inner { border-radius: 23px; background: var(--panel); overflow: hidden; text-align: left; }
+  .preview__bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--hair);
+  }
+  .preview__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    padding: 5px 12px; border-radius: var(--r-pill);
+    border: 1px solid var(--hair-2); background: var(--wash-1);
+    font-size: 12.5px; color: var(--muted-2);
+  }
+  .tab--on { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent-pale); }
+  .preview__live {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-label); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2);
+  }
+  .dot { width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--accent); }
+  .preview__body { padding: 22px; overflow-x: auto; }
+  .preview__svg { display: block; width: 100%; min-width: 560px; height: auto; }
+
+  /* ---------- stats ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    padding-block: 44px;
+    border-bottom: 1px solid var(--hair);
+  }
+  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+  .stat__n {
+    font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600;
+    letter-spacing: -0.04em; color: var(--text); line-height: 1;
+  }
+  .stat__l { font-size: 14px; line-height: 1.45; color: var(--muted-2); max-width: 24ch; }
+
+  /* ---------- marquee ---------- */
+  .marquee { overflow: hidden; padding-block: 22px; border-bottom: 1px solid var(--hair); }
+  .marq__item {
+    padding: 8px 16px; border-radius: var(--r-pill);
+    border: 1px solid var(--hair); background: var(--wash-1);
+    font-size: 14px; color: var(--muted-2); white-space: nowrap;
+  }
+
+  /* ---------- blocks ---------- */
+  .block { padding-block: 72px 0; }
+  .block__head { margin-bottom: 28px; }
+  .block__head--row {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+  }
+  .block__head .eyebrow { margin: 0 0 12px; }
+  .block h2 {
+    margin: 0; font-size: clamp(1.9rem, 4.2vw, 3rem);
+    font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; color: var(--text);
+  }
+  .more, .block__more a { color: var(--accent-soft); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .block__more { margin: 22px 0 0; }
+
+  .cell {
+    grid-column: span 2;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 22px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  /* Two tidy rows of six: 4+2, then 2+2+2. */
+  .cell--4 { grid-column: span 4; }
+  .cell--2 { grid-column: span 2; }
+  .cell h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+  .cell p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+  .layers { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+  .layer {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; border-radius: var(--r-sm);
+    border: 1px solid var(--hair); background: var(--wash-1);
+    font-size: 14px; color: var(--text-2);
+  }
+  .layer--key { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent-pale); }
+  .layer__sub { font-family: var(--font-label); font-size: 11px; color: var(--muted-2); }
+  .layer--key .layer__sub { color: var(--accent); }
+
+  .seesaw { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted-2); }
+  .seesaw__bar {
+    flex: 1; height: 4px; border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--accent), var(--amber));
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 6px 12px; border-radius: var(--r-pill);
+    border: 1px solid var(--hair-2); background: var(--wash-1);
+    font-size: 13px; color: var(--text-2);
+  }
+
+  .families { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+  .families > div {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 14px; border-radius: var(--r-sm);
+    border: 1px solid var(--hair); background: var(--wash-1);
+  }
+  .families b { color: var(--text); font-size: 14px; }
+  .families span { color: var(--muted-2); font-size: 13px; }
+
+  /* ---------- level strip ---------- */
+  .levels {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  @media (max-width: 1080px) { .levels { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 620px) { .levels { grid-template-columns: 1fr; } }
+  .level {
+    display: flex; flex-direction: column; gap: 8px; height: 100%;
+    padding: 18px;
+    border: 1px solid var(--hair-2); border-radius: var(--r-card);
+    background: var(--surface); text-decoration: none;
+  }
+  .level__n {
+    font-family: var(--font-label); font-size: 12px; color: var(--accent);
+  }
+  .level b { color: var(--text); font-size: 15.5px; line-height: 1.3; }
+  .level__items { color: var(--muted-2); font-size: 13px; line-height: 1.5; }
+
+  /* ---------- six steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 920px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 580px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--hair-2); border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  .step .eyebrow { margin: 0; }
+  .step b { color: var(--text); font-size: 17px; }
+  .step > span:last-child { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+  /* ---------- end goal ---------- */
+  .goal {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--accent-border);
+    border-radius: var(--r-card-lg);
+  }
+  .goal__inner {
+    position: relative;
+    padding: 64px 32px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 22px;
+  }
+  .goal h2 { max-width: 22ch; }
+  .goal__steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .goal__steps span {
+    padding: 9px 16px; border-radius: var(--r-pill);
+    border: 1px solid var(--hair-2); background: var(--wash-1);
+    font-size: 14px; color: var(--text-2);
+  }
+</style>

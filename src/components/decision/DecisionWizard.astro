@@ -1,0 +1,320 @@
+---
+import { QUESTIONS, DEFAULT_ANSWERS, recommend } from '@/lib/recommend';
+
+// Rendered with the default answers so the panel is meaningful before any
+// interaction and without JavaScript.
+const initial = recommend(DEFAULT_ANSWERS);
+---
+
+<section class="wizard" aria-labelledby="wizard-title">
+  <h2 class="sr-only" id="wizard-title">Five questions about the business</h2>
+
+  <div class="panel">
+    <div class="panel__head">
+      <p class="eyebrow">
+        Question <span data-step-num>1</span> of {QUESTIONS.length}
+        <span class="tag" data-step-tag>{QUESTIONS[0]!.tag}</span>
+      </p>
+      <ol class="dots" aria-label="Progress through the questions">
+        {QUESTIONS.map((q, i) => (
+          <li>
+            <button
+              type="button"
+              class="dot"
+              data-goto={i}
+              aria-label={`Go to question ${i + 1}: ${q.question}`}
+              aria-current={i === 0 ? 'step' : undefined}
+            ></button>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    {QUESTIONS.map((q, i) => (
+      <div class="step" data-step={i} hidden={i !== 0}>
+        <h3>{q.question}</h3>
+        <p class="hint">{q.hint}</p>
+        <div class="options" role="radiogroup" aria-label={q.question}>
+          {q.options.map((o) => (
+            <button
+              type="button"
+              role="radio"
+              class="option"
+              data-key={q.key}
+              data-value={o.value}
+              aria-checked={DEFAULT_ANSWERS[q.key] === o.value ? 'true' : 'false'}
+            >
+              <span class="option__mark" aria-hidden="true"></span>
+              <span class="option__text">
+                <b>{o.label}</b>
+                <span>{o.desc}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <div class="nav">
+      <button type="button" class="nav__btn" data-back disabled>← Back</button>
+      <button type="button" class="nav__btn nav__btn--primary" data-next>Next question →</button>
+      <a href="#result" class="nav__btn nav__btn--primary" data-see-result hidden>See the recommendation →</a>
+    </div>
+  </div>
+
+  <aside class="result" id="result" aria-live="polite" aria-labelledby="result-title">
+    <div class="result__card">
+      <p class="eyebrow result__live">
+        <span class="dot pulse" aria-hidden="true"></span>Live recommendation
+      </p>
+      <h3 class="sr-only" id="result-title">Recommended architecture</h3>
+
+      <div class="row">
+        <span class="eyebrow">Main shape</span>
+        <b data-r-main>{initial.main}</b>
+      </div>
+      <div class="row">
+        <span class="eyebrow">Inside the code</span>
+        <b data-r-inside>{initial.inside}</b>
+      </div>
+      <div class="row">
+        <span class="eyebrow">Add for special needs</span>
+        <div class="extras" data-r-extras>
+          {initial.extras.length === 0
+            ? <span class="extra extra--none">Nothing extra — keep it simple.</span>
+            : initial.extras.map((x) => <span class="extra">+ {x}</span>)}
+        </div>
+      </div>
+      <p class="tradeoff">
+        <b>Trade-off to mention · </b><span data-r-tradeoff>{initial.tradeoff}</span>
+      </p>
+    </div>
+
+    <div class="pitch">
+      <p class="eyebrow">Say it to your client</p>
+      <blockquote><p data-r-pitch>{initial.pitch}</p></blockquote>
+    </div>
+  </aside>
+</section>
+
+<style>
+  .wizard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1040px) { .wizard { grid-template-columns: 1fr; } }
+
+  /* ---- question panel ---- */
+  .panel {
+    padding: 26px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  .panel__head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; margin-bottom: 22px;
+  }
+  .panel__head .eyebrow { margin: 0; display: inline-flex; align-items: center; gap: 10px; }
+  .tag {
+    padding: 4px 9px; border-radius: var(--r-xs);
+    border: 1px solid var(--accent-border); background: var(--accent-bg);
+    color: var(--accent-pale); letter-spacing: 0.08em;
+  }
+
+  .dots { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+  .dot {
+    width: 28px; height: 28px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; background: none; cursor: pointer;
+  }
+  .dot::before {
+    content: ''; width: 9px; height: 9px; border-radius: var(--r-pill);
+    background: var(--wash-3); transition: background-color .2s ease, transform .2s ease;
+  }
+  .dot:hover::before { background: var(--accent-soft); }
+  .dot[data-reached]::before { background: var(--accent); }
+  .dot[aria-current='step']::before { background: var(--accent); transform: scale(1.5); }
+  @media (prefers-reduced-motion: reduce) { .dot::before { transition: none; } }
+
+  .step h3 {
+    margin: 0 0 8px;
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+    font-weight: 600; letter-spacing: -0.025em; color: var(--text); line-height: 1.25;
+  }
+  .hint { margin: 0 0 20px; color: var(--muted-2); font-size: 14.5px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 14px; text-align: left;
+    padding: 15px 16px; min-height: var(--tap);
+    border: 1px solid var(--hair-2); border-radius: var(--r-ctl);
+    background: var(--wash-1); color: var(--text-2);
+    font: inherit; cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  .option:hover { border-color: var(--accent-ring); background: var(--surface-2); }
+  .option__mark {
+    flex-shrink: 0; margin-top: 2px;
+    width: 18px; height: 18px; border-radius: var(--r-pill);
+    border: 1.5px solid var(--hair-3); background: transparent;
+  }
+  .option[aria-checked='true'] { border-color: var(--accent); background: var(--accent-bg); }
+  .option[aria-checked='true'] .option__mark {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 10px var(--accent);
+  }
+  .option__text { display: flex; flex-direction: column; gap: 3px; }
+  .option__text b { color: var(--text); font-size: 15.5px; font-weight: 600; }
+  .option__text span { color: var(--muted-2); font-size: 14px; line-height: 1.45; }
+  @media (prefers-reduced-motion: reduce) { .option { transition: none; } }
+
+  .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .nav__btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--tap); padding: 0 18px;
+    border: 1px solid var(--hair-2); border-radius: var(--r-pill);
+    background: var(--wash-1); color: var(--text-1);
+    font: inherit; font-size: 14.5px; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+  }
+  .nav__btn:hover:not(:disabled) { border-color: var(--accent-ring); background: var(--surface-2); }
+  .nav__btn:disabled { opacity: .4; cursor: not-allowed; }
+  .nav__btn--primary {
+    margin-left: auto;
+    background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600;
+  }
+  .nav__btn--primary:hover { color: var(--bg); opacity: .9; }
+
+  /* ---- live recommendation ---- */
+  .result { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 92px; }
+  @media (max-width: 1040px) { .result { position: static; } }
+
+  .result__card {
+    padding: 22px;
+    border: 1px solid var(--accent-border);
+    border-radius: var(--r-card);
+    background:
+      radial-gradient(70% 60% at 50% 0%, rgba(124, 156, 255, 0.1), rgba(7, 11, 20, 0) 70%),
+      var(--surface);
+  }
+  .result__live { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--accent); }
+  .dot.pulse { width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--accent); }
+
+  .row { display: flex; flex-direction: column; gap: 5px; padding-block: 12px; border-top: 1px solid var(--hair); }
+  .row:first-of-type { border-top: 0; padding-top: 0; }
+  .row .eyebrow { margin: 0; }
+  .row b { color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.35; }
+
+  .extras { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+  .extra {
+    padding: 5px 11px; border-radius: var(--r-pill);
+    border: 1px solid var(--amber-border); background: var(--amber-bg);
+    color: var(--amber-soft); font-size: 13px;
+  }
+  .extra--none { border-color: var(--hair-2); background: var(--wash-1); color: var(--muted-2); }
+
+  .tradeoff {
+    margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--hair);
+    font-size: 14px; line-height: 1.55; color: var(--muted);
+  }
+  .tradeoff b { color: var(--text-2); }
+
+  .pitch {
+    padding: 20px;
+    border: 1px solid var(--amber-border);
+    border-radius: var(--r-card);
+    background: var(--amber-bg);
+  }
+  .pitch .eyebrow { margin: 0 0 12px; color: var(--amber); }
+  .pitch blockquote { margin: 0; }
+  .pitch blockquote p {
+    margin: 0; color: var(--text); font-size: 16px; line-height: 1.6;
+  }
+  .pitch blockquote p::before { content: '“'; }
+  .pitch blockquote p::after { content: '”'; }
+</style>
+
+<script>
+  import { QUESTIONS, DEFAULT_ANSWERS, recommend, type Answers } from '@/lib/recommend';
+
+  const answers: Answers = { ...DEFAULT_ANSWERS };
+  let step = 0;
+  let furthest = 0;
+
+  const stepEls = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-goto]')];
+  const backBtn = document.querySelector<HTMLButtonElement>('[data-back]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-next]');
+  const seeBtn = document.querySelector<HTMLElement>('[data-see-result]');
+  const numEl = document.querySelector<HTMLElement>('[data-step-num]');
+  const tagEl = document.querySelector<HTMLElement>('[data-step-tag]');
+
+  function showStep(i: number) {
+    step = Math.max(0, Math.min(QUESTIONS.length - 1, i));
+    furthest = Math.max(furthest, step);
+
+    stepEls.forEach((el, idx) => { el.hidden = idx !== step; });
+    dots.forEach((d, idx) => {
+      if (idx === step) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+      d.toggleAttribute('data-reached', idx <= furthest);
+    });
+
+    if (numEl) numEl.textContent = String(step + 1);
+    if (tagEl) tagEl.textContent = QUESTIONS[step]!.tag;
+    if (backBtn) backBtn.disabled = step === 0;
+
+    const last = step === QUESTIONS.length - 1;
+    if (nextBtn) nextBtn.hidden = last;
+    if (seeBtn) seeBtn.hidden = !last;
+  }
+
+  function paintResult() {
+    const r = recommend(answers);
+    const set = (sel: string, text: string) => {
+      const el = document.querySelector<HTMLElement>(sel);
+      if (el) el.textContent = text;
+    };
+    set('[data-r-main]', r.main);
+    set('[data-r-inside]', r.inside);
+    set('[data-r-tradeoff]', r.tradeoff);
+    set('[data-r-pitch]', r.pitch);
+
+    const extras = document.querySelector<HTMLElement>('[data-r-extras]');
+    if (extras) {
+      extras.replaceChildren(
+        ...(r.extras.length === 0
+          ? [Object.assign(document.createElement('span'), {
+              className: 'extra extra--none',
+              textContent: 'Nothing extra — keep it simple.',
+            })]
+          : r.extras.map((x) => Object.assign(document.createElement('span'), {
+              className: 'extra',
+              textContent: `+ ${x}`,
+            }))),
+      );
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.option').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.key as keyof Answers;
+      answers[key] = btn.dataset.value!;
+      // Only the siblings within this question change state.
+      btn.parentElement?.querySelectorAll<HTMLElement>('.option').forEach((sib) => {
+        sib.setAttribute('aria-checked', String(sib === btn));
+      });
+      paintResult();
+    });
+  });
+
+  dots.forEach((d) => d.addEventListener('click', () => showStep(Number(d.dataset.goto))));
+  backBtn?.addEventListener('click', () => showStep(step - 1));
+  nextBtn?.addEventListener('click', () => showStep(step + 1));
+
+  showStep(0);
+  paintResult();
+</script>

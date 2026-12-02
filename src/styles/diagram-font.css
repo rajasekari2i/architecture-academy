@@ -1,0 +1,19 @@
+/*
+ * The ONE font face used inside rendered Mermaid diagrams.
+ *
+ * Mermaid measures label widths in a headless browser at build time, then the
+ * SVG is displayed in the reader's browser. If those two steps resolve
+ * different fonts, the measured box is the wrong size and labels get clipped.
+ * So both load this exact file: the build via mermaid-isomorphic's `css`
+ * option (see astro.config.mjs), the page via the rule below.
+ *
+ * It is a separate, unhashed family name because Astro's font pipeline hashes
+ * its family names, and the build-time renderer cannot know the hash.
+ */
+@font-face {
+  font-family: 'GeistDiagram';
+  src: url('/fonts/geist-diagram.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}

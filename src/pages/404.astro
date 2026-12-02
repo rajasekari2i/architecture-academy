@@ -1,0 +1,152 @@
+---
+/**
+ * Not-found page.
+ *
+ * Astro emits this as dist/404.html, which Netlify, Vercel, Cloudflare Pages
+ * and GitHub Pages all serve automatically for an unmatched path. No host
+ * config is needed; a plain static file server may need pointing at it.
+ *
+ * A mistyped lesson slug is the likeliest way to land here, so rather than a
+ * dead end the page lists all 22 lessons grouped by level — the thing the
+ * reader was looking for is always one click away.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getLevels, lessonHref, TOTAL_LESSONS } from '@/lib/architectures';
+
+const levels = await getLevels();
+
+const routes = [
+  ['/introduction', 'Introduction', 'What architecture is, and what an architect actually decides.'],
+  ['/roadmap', 'Roadmap', `The order to learn the ${TOTAL_LESSONS} styles in, start to finish.`],
+  ['/architectures', 'All architectures', 'Every lesson as a card, filterable by level.'],
+  ['/decision-guide', 'Decision guide', 'Answer five questions, get a recommendation.'],
+] as const;
+---
+
+<BaseLayout
+  title="Page not found"
+  description="That page does not exist. Jump to the roadmap, the full list of 22 architecture lessons, or the decision guide."
+>
+  <section class="hero dots">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="shell inner">
+      <p class="eyebrow">Error 404</p>
+      <h1>That page isn't <span class="emph">here.</span></h1>
+      <p class="lede">
+        The link may be out of date, or the address may have a typo in it. Everything
+        on the site is reachable from below — or press <kbd>&#8984;K</kbd> to search
+        all {TOTAL_LESSONS} lessons by name or by anything said inside them.
+      </p>
+      <button type="button" class="search-cta" data-search-open aria-haspopup="dialog">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"
+             stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="7" cy="7" r="5" /><path d="M11 11 L14.5 14.5" />
+        </svg>
+        Search the course
+      </button>
+    </div>
+  </section>
+
+  <div class="shell stack">
+    <section aria-labelledby="routes-title">
+      <h2 id="routes-title" class="eyebrow">Main pages</h2>
+      <ul class="routes">
+        {routes.map(([href, title, blurb]) => (
+          <li>
+            <a href={href} class="route lift">
+              <span class="route__t">{title}</span>
+              <span class="route__b">{blurb}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="lessons-title">
+      <h2 id="lessons-title" class="eyebrow">All {TOTAL_LESSONS} lessons</h2>
+      {levels.map((level) => (
+        <div class="level">
+          <p class="level__n">Level {level.level} — {level.name}</p>
+          <ul class="chips">
+            {level.items.map((a) => (
+              <li><a class="chip" href={lessonHref(a.data.slug)}>{a.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hair); }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .inner { position: relative; padding-block: 72px 56px; }
+  .inner .eyebrow { margin: 0 0 18px; }
+
+  h1 {
+    margin: 0; max-width: 16ch;
+    font-size: clamp(2.3rem, 5.4vw, 4rem);
+    font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--text);
+  }
+  .emph { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent-soft); }
+
+  .lede {
+    margin: 22px 0 0; max-width: 60ch;
+    font-size: 17px; line-height: 1.65; color: var(--muted);
+  }
+  .lede kbd {
+    font-family: var(--font-mono); font-size: 12.5px;
+    border: 1px solid var(--hair-2); border-radius: 6px;
+    padding: 2px 6px; color: var(--text-2);
+  }
+
+  .search-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin-top: 26px; min-height: 44px; padding: 0 20px;
+    border: 1px solid var(--accent-border); border-radius: var(--r-pill);
+    background: var(--accent-bg); color: var(--accent-pale);
+    font: inherit; font-size: 15px; cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .search-cta:hover { background: var(--surface-2); border-color: var(--accent-ring); }
+
+  .stack { display: grid; gap: 52px; padding-block: 56px 80px; }
+  .stack .eyebrow { margin: 0 0 18px; }
+
+  .routes {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  }
+  .route {
+    display: flex; flex-direction: column; gap: 6px; height: 100%;
+    padding: 20px 22px;
+    border: 1px solid var(--hair); border-radius: var(--r-card);
+    background: var(--surface); text-decoration: none;
+  }
+  .route__t { font-size: 16.5px; font-weight: 600; color: var(--text); }
+  .route__b { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
+  .level + .level { margin-top: 26px; }
+  .level__n {
+    margin: 0 0 12px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted-2);
+  }
+
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  .chip {
+    display: inline-flex; align-items: center;
+    min-height: 38px; padding: 0 14px;
+    border: 1px solid var(--hair-2); border-radius: var(--r-pill);
+    background: var(--wash-1); color: var(--text-2);
+    text-decoration: none; font-size: 14px;
+  }
+  .chip:hover { border-color: var(--accent-ring); background: var(--surface-2); color: var(--text); }
+
+  @media (max-width: 640px) {
+    .inner { padding-block: 52px 42px; }
+    .stack { gap: 40px; padding-block: 42px 64px; }
+  }
+</style>

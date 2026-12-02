@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture Academy — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#070B14}
+a{color:#9DB4FF}a:hover{color:#C7D4FF}
+.dots{background-color:#070B14;background-image:radial-gradient(rgba(148,163,184,0.18) 1px,transparent 1px);background-size:24px 24px}
+.glow{background-image:radial-gradient(55% 60% at 50% 0%,rgba(91,124,255,0.28),rgba(7,11,20,0) 70%)}
+.lift{transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.lift:hover{transform:translateY(-3px);border-color:rgba(157,180,255,0.5)!important;background-color:#131C30!important}
+.flow > path{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,156,255,0.5)}50%{box-shadow:0 0 0 10px rgba(124,156,255,0)}}
+.marq{display:flex;gap:12px;width:max-content;animation:marq 48s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.bento > *{grid-column:auto!important;grid-row:auto!important}}
+@media (prefers-reduced-motion: reduce){.flow > path,.pulse,.marq{animation:none}.lift{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Geist, Inter, system-ui, sans-serif; color: #E6EAF2; background: #070B14; min-height: 100vh">
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(7,11,20,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-height: 44px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" style="fill: none; stroke-linejoin: round"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2"></path><path d="M15 9.5 L20 12.5 L20 17.5 L15 20.5 L10 17.5 L10 12.5 Z" style="fill: #7C9CFF; stroke: none"></path></svg>
+<span style="font-weight: 600; font-size: 16px; letter-spacing: -0.01em">Architecture Academy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<a href="Main.dc.html#intro" aria-current="page" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.08); font-weight: 500; font-size: 14px">Introduction</a>
+<a href="Roadmap.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Roadmap</a>
+<a href="Architectures.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Architectures</a>
+<a href="DecisionGuide.dc.html" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #C2C9D6; font-weight: 500; font-size: 14px">Decision Guide</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<a href="Architectures.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: #98A2B3; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="fill: none; stroke: #98A2B3; stroke-width: 1.6; stroke-linecap: round"><circle cx="7" cy="7" r="5"></circle><path d="M11 11 L14.5 14.5"></path></svg>Search lessons<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #C2C9D6">⌘K</span></a>
+<a href="Roadmap.dc.html" style="display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 14px">Start learning</a>
+</div></div></header>
+
+<section class="dots" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div class="glow" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<a href="Roadmap.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid rgba(157,180,255,0.3); background: rgba(91,124,255,0.1); color: #C7D4FF; text-decoration: none; font-size: 14px"><span style="padding: 3px 10px; border-radius: 999px; background: #7C9CFF; color: #070B14; font-weight: 600; font-size: 12px">New</span>22 lessons across 6 levels →</a>
+<h1 style="margin: 0; max-width: 980px; font-weight: 600; font-size: clamp(2.6rem, 6.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF">Choose the right architecture. <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #9DB4FF">Explain it</span> to any client.</h1>
+<p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #A9B2C3">Every major software architecture style explained in plain language — with diagrams, real-world examples and ready-to-use client explanations, arranged as one clear roadmap.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a href="Roadmap.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 16px">Start the roadmap<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="fill: none; stroke: #070B14; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M3 8 H13 M9 4 L13 8 L9 12"></path></svg></a>
+<a href="DecisionGuide.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 16px">Help me choose</a>
+</div>
+
+<div style="width: 100%; max-width: 1040px; margin-top: 24px; border-radius: 24px; padding: 1px; background: linear-gradient(180deg, rgba(157,180,255,0.45), rgba(255,255,255,0.05))">
+<div style="border-radius: 23px; background: #0B1120; overflow: hidden; text-align: left">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #FFFFFF; font-size: 13px; font-weight: 500">Hexagonal</span>
+<span style="padding: 6px 12px; border-radius: 8px; color: #98A2B3; font-size: 13px">Microservices</span>
+<span style="padding: 6px 12px; border-radius: 8px; color: #98A2B3; font-size: 13px">Event-Driven</span>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #98A2B3"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #7C9CFF"></span>LIVE DIAGRAM</span>
+</div>
+<div style="overflow-x: auto; padding: 24px">
+<svg role="img" aria-label="Hexagonal architecture: three driving adapters connect into a central business core, which connects out to three driven adapters" width="960" height="320" viewBox="0 0 960 320" style="display: block; margin: 0 auto; max-width: 100%; height: auto; font-family: Geist, Inter, sans-serif">
+<g class="flow" style="fill: none; stroke: #7C9CFF; stroke-width: 1.6"><path d="M230 70 C 300 70, 320 120, 382 125"></path></g>
+<g class="flow" style="fill: none; stroke: #7C9CFF; stroke-width: 1.6"><path d="M230 160 L 376 160"></path></g>
+<g class="flow" style="fill: none; stroke: #7C9CFF; stroke-width: 1.6"><path d="M230 250 C 300 250, 320 200, 382 195"></path></g>
+<g class="flow" style="fill: none; stroke: #FFB547; stroke-width: 1.6"><path d="M578 125 C 640 120, 660 70, 730 70"></path></g>
+<g class="flow" style="fill: none; stroke: #FFB547; stroke-width: 1.6"><path d="M584 160 L 730 160"></path></g>
+<g class="flow" style="fill: none; stroke: #FFB547; stroke-width: 1.6"><path d="M578 195 C 640 200, 660 250, 730 250"></path></g>
+<g style="fill: #111A2E; stroke: rgba(255,255,255,0.16); stroke-width: 1">
+<rect x="40" y="44" width="190" height="52" rx="12"></rect><rect x="40" y="134" width="190" height="52" rx="12"></rect><rect x="40" y="224" width="190" height="52" rx="12"></rect>
+<rect x="730" y="44" width="190" height="52" rx="12"></rect><rect x="730" y="134" width="190" height="52" rx="12"></rect><rect x="730" y="224" width="190" height="52" rx="12"></rect>
+</g>
+<path d="M480 40 L584 100 L584 220 L480 280 L376 220 L376 100 Z" style="fill: #131F45; stroke: #7C9CFF; stroke-width: 1.6"></path>
+<path d="M480 92 L539 126 L539 194 L480 228 L421 194 L421 126 Z" style="fill: rgba(124,156,255,0.14); stroke: rgba(124,156,255,0.5); stroke-width: 1"></path>
+<g style="fill: #E6EAF2; font-size: 15px; font-weight: 500" text-anchor="middle">
+<text x="135" y="75">REST API</text><text x="135" y="165">Mobile app</text><text x="135" y="255">Test suite</text>
+<text x="825" y="75">PostgreSQL</text><text x="825" y="165">Payments</text><text x="825" y="255">Notifications</text>
+</g>
+<text x="480" y="156" text-anchor="middle" style="fill: #FFFFFF; font-size: 18px; font-weight: 600">Business core</text>
+<text x="480" y="180" text-anchor="middle" style="fill: #9DB4FF; font-size: 13px">pure business rules</text>
+<g style="fill: #98A2B3; font-size: 11px; letter-spacing: 1px; font-family: 'Geist Mono', monospace" text-anchor="middle"><text x="135" y="24">DRIVING ADAPTERS</text><text x="825" y="24">DRIVEN ADAPTERS</text><text x="480" y="306">PORTS ON EVERY EDGE</text></g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+<div style="padding: 28px 24px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; color: #FFFFFF">22</span><span style="font-size: 14px; color: #98A2B3">architecture lessons</span></div>
+<div style="padding: 28px 24px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; color: #FFFFFF">6</span><span style="font-size: 14px; color: #98A2B3">levels, foundations to extreme scale</span></div>
+<div style="padding: 28px 24px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; color: #FFFFFF">46</span><span style="font-size: 14px; color: #98A2B3">diagrams, every box explained</span></div>
+<div style="padding: 28px 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 36px; font-weight: 600; letter-spacing: -0.03em; color: #FFB547">22</span><span style="font-size: 14px; color: #98A2B3">ready client explanations</span></div>
+</div>
+</section>
+
+<section aria-label="Architectures covered" style="overflow: hidden; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div class="marq">
+<span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Monolithic</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Client-Server</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Layered</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">MVC · MVVM</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(124,156,255,0.4); color: #C7D4FF; font-size: 15px; white-space: nowrap">Hexagonal</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Onion</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Clean</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Vertical Slice</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Domain-Driven Design</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Modular Monolith</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Microkernel</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">SOA</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Microservices</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Micro-frontends</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Serverless</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Event-Driven</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">CQRS</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Event Sourcing</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Space-Based</span><span style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Peer-to-Peer</span>
+<span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Monolithic</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Client-Server</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Layered</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">MVC · MVVM</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(124,156,255,0.4); color: #C7D4FF; font-size: 15px; white-space: nowrap">Hexagonal</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Onion</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Clean</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Vertical Slice</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Domain-Driven Design</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Modular Monolith</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Microkernel</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">SOA</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Microservices</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Micro-frontends</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Serverless</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Event-Driven</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">CQRS</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Event Sourcing</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Space-Based</span><span aria-hidden="true" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #C2C9D6; font-size: 15px; white-space: nowrap">Peer-to-Peer</span>
+</div>
+</section>
+
+<section id="intro" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 56px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #9DB4FF">01 — START HERE</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em; color: #FFFFFF">What is software <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #9DB4FF">architecture?</span></h2>
+</div>
+<div class="bento">
+<div class="lift" style="grid-column: span 4; grid-row: span 2; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 520px">
+<h3 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #FFFFFF">The blueprint of your software</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #A9B2C3">Before anyone builds a house, an architect draws a blueprint. Software architecture decides the main parts, what each is responsible for, how they talk, and where the data lives.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; background: rgba(124,156,255,0.16); border: 1px solid rgba(124,156,255,0.35); font-size: 15px; color: #FFFFFF"><span>Presentation</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #C7D4FF">screens · APIs</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; background: rgba(124,156,255,0.11); border: 1px solid rgba(124,156,255,0.25); font-size: 15px; color: #FFFFFF; margin: 0 16px"><span>Business rules</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #C7D4FF">the valuable part</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; background: rgba(124,156,255,0.07); border: 1px solid rgba(124,156,255,0.18); font-size: 15px; color: #FFFFFF; margin: 0 32px"><span>Data access</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #C7D4FF">save · load</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.18); font-size: 15px; color: #FFFFFF; margin: 0 48px"><span>Database</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #98A2B3">storage</span></div>
+</div>
+</div>
+<div class="lift" style="grid-column: span 2; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" style="fill: none; stroke: #7C9CFF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><circle cx="18" cy="18" r="14"></circle><path d="M18 9 V18 L25 22"></path></svg>
+<h3 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFFFFF">Expensive to change later</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B2C3">Good architecture keeps changes small and safe for years. Bad architecture means breaking walls to add a window.</p>
+</div>
+<div class="lift" style="grid-column: span 2; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFFFFF">Every choice is a trade-off</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #98A2B3"><span>SIMPLICITY</span><span>SCALABILITY</span></div>
+<div style="position: relative; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #7C9CFF, #FFB547)"><span style="position: absolute; left: 38%; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(124,156,255,0.35)"></span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B2C3">No style wins everywhere. The architect picks the trade-offs that suit this business.</p>
+</div>
+<div class="lift" style="grid-column: span 3; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFFFFF">What an architect balances</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Scalability</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Performance</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Availability</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Maintainability</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Security</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Cost</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Time to market</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #E6EAF2">Testability</span>
+</div>
+</div>
+<div class="lift" style="grid-column: span 3; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFFFFF">Three families of styles</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="border-radius: 12px; background: rgba(255,255,255,0.04); padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 14px; color: #FFFFFF">Inside one app</b><span style="font-size: 13px; color: #98A2B3">Layered, Hexagonal, Clean</span></div>
+<div style="border-radius: 12px; background: rgba(255,255,255,0.04); padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 14px; color: #FFFFFF">How it is split</b><span style="font-size: 13px; color: #98A2B3">Monolith, Microservices</span></div>
+<div style="border-radius: 12px; background: rgba(255,255,255,0.04); padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 14px; color: #FFFFFF">How parts talk</b><span style="font-size: 13px; color: #98A2B3">Event-Driven, CQRS</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #9DB4FF">02 — THE ROADMAP</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em; color: #FFFFFF">Six levels. <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #9DB4FF">One clear path.</span></h2>
+</div>
+<a href="Roadmap.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 15px; text-decoration: none">See the full roadmap →</a>
+</div>
+<div style="overflow-x: auto; padding-bottom: 8px">
+<div style="position: relative; display: grid; grid-template-columns: repeat(6, minmax(180px, 1fr)); gap: 16px; min-width: 1100px">
+<div aria-hidden="true" style="position: absolute; left: 24px; right: 24px; top: 23px; height: 2px; background: linear-gradient(90deg, #7C9CFF, #FFB547)"></div>
+<a href="Roadmap.dc.html" class="lift" style="position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 20px; border-radius: 16px; border: 1px solid transparent"><span style="width: 48px; height: 48px; border-radius: 50%; background: #070B14; border: 2px solid #7C9CFF; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 15px">01</span><b style="font-size: 18px; color: #FFFFFF">Foundations</b><span style="font-size: 14px; line-height: 1.5; color: #98A2B3">Monolithic, Client-Server, Layered, MVC</span></a>
+<a href="Roadmap.dc.html" class="lift" style="position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 20px; border-radius: 16px; border: 1px solid transparent"><span style="width: 48px; height: 48px; border-radius: 50%; background: #070B14; border: 2px solid #7C9CFF; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 15px">02</span><b style="font-size: 18px; color: #FFFFFF">Protect the core</b><span style="font-size: 14px; line-height: 1.5; color: #98A2B3">Hexagonal, Onion, Clean, Vertical Slice</span></a>
+<a href="Roadmap.dc.html" class="lift" style="position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 20px; border-radius: 16px; border: 1px solid transparent"><span style="width: 48px; height: 48px; border-radius: 50%; background: #070B14; border: 2px solid #9BA4E8; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 15px">03</span><b style="font-size: 18px; color: #FFFFFF">Business domains</b><span style="font-size: 14px; line-height: 1.5; color: #98A2B3">DDD, Modular Monolith, Microkernel</span></a>
+<a href="Roadmap.dc.html" class="lift" style="position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 20px; border-radius: 16px; border: 1px solid transparent"><span style="width: 48px; height: 48px; border-radius: 50%; background: #070B14; border: 2px solid #C6A9B5; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 15px">04</span><b style="font-size: 18px; color: #FFFFFF">Distributed</b><span style="font-size: 14px; line-height: 1.5; color: #98A2B3">SOA, Microservices, Micro-frontends, Serverless, Broker</span></a>
+<a href="Roadmap.dc.html" class="lift" style="position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 20px; border-radius: 16px; border: 1px solid transparent"><span style="width: 48px; height: 48px; border-radius: 50%; background: #070B14; border: 2px solid #E8B07A; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 15px">05</span><b style="font-size: 18px; color: #FFFFFF">Events and data</b><span style="font-size: 14px; line-height: 1.5; color: #98A2B3">Event-Driven, CQRS, Event Sourcing, Pipe and Filter</span></a>
+<a href="Roadmap.dc.html" class="lift" style="position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 20px; border-radius: 16px; border: 1px solid transparent"><span style="width: 48px; height: 48px; border-radius: 50%; background: #070B14; border: 2px solid #FFB547; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; color: #FFFFFF; font-size: 15px">06</span><b style="font-size: 18px; color: #FFFFFF">Extreme scale</b><span style="font-size: 14px; line-height: 1.5; color: #98A2B3">Space-Based, Peer-to-Peer</span></a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 700px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #9DB4FF">03 — HOW EVERY LESSON WORKS</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em; color: #FFFFFF">The same six steps, <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #9DB4FF">every time.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="lift" style="border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #9DB4FF">STEP 01</span><b style="font-size: 19px; color: #FFFFFF">What it means</b><span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">The idea in plain words, with one everyday analogy.</span></div>
+<div class="lift" style="border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #9DB4FF">STEP 02</span><b style="font-size: 19px; color: #FFFFFF">Architecture diagram</b><span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">The big picture, with every box explained.</span></div>
+<div class="lift" style="border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #9DB4FF">STEP 03</span><b style="font-size: 19px; color: #FFFFFF">Layer by layer</b><span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">A second, interactive view of how the parts work.</span></div>
+<div class="lift" style="border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #9DB4FF">STEP 04</span><b style="font-size: 19px; color: #FFFFFF">Real-world example</b><span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">Where real companies and everyday products use it.</span></div>
+<div class="lift" style="border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #0E1525; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #9DB4FF">STEP 05</span><b style="font-size: 19px; color: #FFFFFF">Purpose and use cases</b><span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">When it fits, when it does not — then a quick knowledge check.</span></div>
+<div class="lift" style="border: 1px solid rgba(255,181,71,0.3); border-radius: 20px; background: rgba(255,181,71,0.06); padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #FFB547">STEP 06</span><b style="font-size: 19px; color: #FFFFFF">Explain it to a client</b><span style="font-size: 15px; line-height: 1.6; color: #A9B2C3">A jargon-free explanation to practise out loud.</span></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 112px">
+<div class="dots" style="position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(157,180,255,0.25)">
+<div class="glow" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div style="position: relative; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #FFB547">YOUR END GOAL</span>
+<h2 style="margin: 0; max-width: 820px; font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.05; letter-spacing: -0.035em; color: #FFFFFF">Match the architecture to the business — then <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #FFB547">explain it in two minutes.</span></h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 15px; color: #C2C9D6">
+<span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06)">1 · Ask the right questions</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06)">2 · Pick the fit and name the trade-off</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06)">3 · Explain with one analogy</span>
+</div>
+<a href="DecisionGuide.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 26px; border-radius: 999px; background: #FFFFFF; color: #070B14; text-decoration: none; font-weight: 600; font-size: 16px">Try the decision guide</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #98A2B3">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 30 30" style="fill: none"><path d="M15 2 L27 9 L27 21 L15 28 L3 21 L3 9 Z" style="stroke: #7C9CFF; stroke-width: 2.4"></path></svg>© [YEAR] [YOUR ORGANISATION] · Architecture Academy</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Main.dc.html" style="color: #C2C9D6; text-decoration: none">Home</a><a href="Roadmap.dc.html" style="color: #C2C9D6; text-decoration: none">Roadmap</a><a href="Architectures.dc.html" style="color: #C2C9D6; text-decoration: none">Architectures</a><a href="DecisionGuide.dc.html" style="color: #C2C9D6; text-decoration: none">Decision Guide</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+
+</script>
+</body>
+</html>

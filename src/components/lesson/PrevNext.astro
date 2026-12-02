@@ -1,0 +1,63 @@
+---
+import type { Architecture } from '@/lib/architectures';
+import { lessonHref } from '@/lib/architectures';
+
+interface Props {
+  prev: Architecture | null;
+  next: Architecture | null;
+}
+const { prev, next } = Astro.props;
+---
+<nav aria-label="Lesson navigation" class="prevnext">
+  {prev ? (
+    <a href={lessonHref(prev.data.slug)} class="lift card card--prev" rel="prev">
+      <span class="eyebrow">← Previous · L{prev.data.level}</span>
+      <strong>{prev.data.title}</strong>
+    </a>
+  ) : (
+    <a href="/introduction" class="lift card card--prev">
+      <span class="eyebrow">← Start here</span>
+      <strong>What is Software Architecture?</strong>
+    </a>
+  )}
+
+  {next ? (
+    <a href={lessonHref(next.data.slug)} class="lift card card--next" rel="next">
+      <span class="eyebrow">Next · L{next.data.level} →</span>
+      <strong>{next.data.title}</strong>
+    </a>
+  ) : (
+    <a href="/decision-guide" class="lift card card--next">
+      <span class="eyebrow">Finish →</span>
+      <strong>Decision Guide — choose and explain</strong>
+    </a>
+  )}
+</nav>
+
+<style>
+  .prevnext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--hair);
+  }
+  @media (max-width: 700px) { .prevnext { grid-template-columns: 1fr; } }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid var(--hair-2);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    text-decoration: none;
+    min-height: var(--tap);
+  }
+  .card--next { text-align: right; align-items: flex-end; }
+  .card strong { color: var(--text); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .card .eyebrow { color: var(--muted-2); }
+  .card:hover strong { color: var(--accent-pale); }
+</style>
