@@ -31,28 +31,39 @@ That trade is the whole architecture. If you want one canonical implementation o
 ## Architecture diagram
 ```mermaid
 flowchart TB
-    CORE["<b>Core</b> — the application shell<br>composition root · routing · middleware · layout"]
-    S1["<b>Place Order</b><br><br>endpoint<br>rules<br>data access"]
-    S2["<b>Cancel Order</b><br><br>endpoint<br>rules<br>data access"]
-    S3["<b>Apply Coupon</b><br><br>endpoint<br>rules<br>data access"]
-    SHARED["<b>Shared</b> — infrastructure any slice may use<br>database context · cache · logging · message bus"]
-    CORE --> S1 & S2 & S3
-    S1 & S2 & S3 --> SHARED
-
-    classDef slice fill:#131F45,stroke:#7C9CFF,stroke-width:2px,color:#FFFFFF
-    class S1,S2,S3 slice
+    HOST["<b>Application host</b><br>routing · middleware · composition root"]
+    subgraph V1["Place Order"]
+        direction TB
+        E1["POST /orders"] --> R1["order rules"] --> D1["orders table"]
+    end
+    subgraph V2["Cancel Order"]
+        direction TB
+        E2["POST /orders/cancel"] --> R2["cancellation rules"] --> D2["orders table"]
+    end
+    subgraph V3["Apply Coupon"]
+        direction TB
+        E3["POST /coupons/apply"] --> R3["discount rules"] --> D3["coupons table"]
+    end
+    HOST --> V1 & V2 & V3
+    SHARED["<b>Shared</b><br>cross-cutting only<br>DbContext · logging · auth · message bus"]
+    D1 --> SHARED
+    D2 --> SHARED
+    D3 --> SHARED
 ```
-**Explanation:** This is a three-band structure, and the bands are not layers in the traditional sense — they are about *who may depend on whom*.
 
-- **Core** is the shell the framework needs: where the app starts up, how requests are routed, what middleware runs, what the page layout is. It knows about every slice because it has to wire them up. It holds no business rules.
-- **Slices** are the middle band and the point of the whole style. Each one is a complete feature — its own endpoint, its own rules, its own queries. A slice is allowed to be as simple or as elaborate as its own problem requires: a read-only screen can be one SQL query, while a complex workflow can have a rich domain model next door.
-- **Shared** is infrastructure that genuinely belongs to no single feature: the database context, caching, logging, the message bus.
+**Explanation:** Each bordered column is one **slice** — one feature, owning everything it needs from the web endpoint at the top to the table it reads at the bottom. In a layered application those three rows would be three separate projects shared by every feature, and adding a field would mean editing all three. Here the cut runs the other way: the slice is the unit, and the layers live *inside* it.
 
-**The two rules that make it work:**
-1. **Dependencies flow downward only** — Core may reference slices, slices may reference Shared. Never upward.
-2. **Never sideways.** There is deliberately no arrow between the slice boxes. The moment `Apply Coupon` imports a class from `Place Order`, the slices are welded together and you are back to where you started.
+- **Application host** is the shell the framework needs — where the app starts, how requests are routed, what middleware runs. It references every slice because it has to wire them up. It holds no business rules.
+- **A slice** is a complete feature. It may be as simple or as elaborate as its own problem deserves: a read-only screen can be a single SQL query, while a complex workflow can have a rich domain model next door, and neither forces the other to change.
+- **Shared** is only what genuinely belongs to no feature — database context, logging, authentication, the message bus. It is not a dumping ground for "code two slices happen to use".
 
-**A common trap:** developers arriving from Hexagonal or Clean see a folder called "Core" and fill it with domain rules, value objects and services, because that is what Core means there. Here it means the opposite — Core is framework plumbing, and business rules belong *inside the slice that needs them*. Expect to correct this in review for a while.
+**What to notice:**
+- **There is no horizontal layer spanning the slices.** The three columns never touch. That empty space between them is the architecture: it is why `Apply Coupon` can be rewritten without opening `Place Order`.
+- **Place Order and Cancel Order both end at the orders table.** Sharing *data* is normal and expected. Sharing *code* is what this style refuses — each slice writes its own query against that table.
+- **Arrows only run downward.** The host may reference a slice, a slice may reference Shared, and nothing points back up.
+- **Nothing points sideways, and that is deliberate.** The moment `Apply Coupon` imports a class from `Place Order`, the two are welded together and you have a layered application again — just with the layers hidden inside feature folders.
+
+**A common trap:** developers arriving from Hexagonal or Clean see a folder called Core or Shared and fill it with domain rules, value objects and services, because that is what those words mean there. Here they mean the opposite — the host is framework plumbing, Shared is infrastructure, and business rules belong *inside the slice that needs them*. Expect to correct this in review for a while.
 
 ## Layer-by-layer: horizontal vs vertical
 ```mermaid
