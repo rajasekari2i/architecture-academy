@@ -136,7 +136,7 @@ and a thinner lesson will read as a stub beside its neighbours.
   and by readers without JS, and no build server needs a browser. Total JS
   shipped: about 4.7 KB. Edit a diagram and you must run `npm run diagrams` and
   commit the result — the build fails loudly rather than shipping a stale one.
-- **Onion, Clean, Vertical Slice and Space-Based use hand-authored SVG.**
+- **Onion, Clean, Vertical Slice, Space-Based and Tomato use hand-authored SVG.**
   Mermaid lays nodes out rather than letting you place them, so it cannot draw
   concentric rings, one box overlapping another, or a layout that routes a path
   around the outside of the diagram.
@@ -152,7 +152,7 @@ real bugs here.
 npm run build:clean && npm run check     # expect 0 errors, 0 warnings, 0 hints
 ```
 
-Then against `npm run preview`: 54 diagrams render and are framed with 0 raw
+Then against `npm run preview`: 55 diagrams render and are framed with 0 raw
 mermaid blocks, all 23 lessons emit their sections in template order, prev/next
 walks 1 → 23 and ends at the decision guide, every internal link and anchor
 resolves, axe-core reports 0 WCAG 2.1 AA violations on every page type, and no

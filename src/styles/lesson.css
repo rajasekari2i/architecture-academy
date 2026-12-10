@@ -289,3 +289,44 @@
 
 .space__link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
 .space__head { fill: var(--accent-soft); stroke: none; }
+
+/* --- Tomato: the application box, its delivery edge, the core and the
+   external systems outside it. Hand-authored because the Shared Domain Model
+   band spans the full width beneath BOTH the component column and External
+   Service Integrations — a placement Mermaid cannot express. --- */
+.tomato { display: block; margin: 0 auto; height: auto; max-width: 780px; }
+.tomato text { font-family: var(--font-ui); }
+
+.tom__app { fill: var(--wash-1); stroke: var(--hair-3); stroke-width: 1.4; }
+.tom__group { fill: none; stroke: var(--hair-2); stroke-width: 1.2; }
+.tom__in { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.tom__inlabel { fill: var(--text-1); font-size: 12px; font-weight: 500; }
+
+.tom__core {
+  fill: color-mix(in srgb, var(--accent) 7%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.tom__coretitle { fill: var(--text); font-size: 14px; font-weight: 600; }
+.tom__comp {
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+  stroke: var(--accent-soft);
+  stroke-width: 1.2;
+}
+.tom__complabel { fill: var(--text); font-size: 12.5px; font-weight: 500; }
+
+/* Amber marks the one place that talks to the outside world. */
+.tom__ext { fill: var(--amber-bg); stroke: var(--amber); stroke-width: 1.4; }
+.tom__extlabel { fill: var(--amber-soft); font-size: 13px; font-weight: 600; }
+
+.tom__domain { fill: var(--surface-accent); stroke: var(--accent-border); stroke-width: 1.2; }
+.tom__domainlabel { fill: var(--accent-pale); font-size: 12.5px; font-weight: 500; }
+
+.tom__cyl { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.tom__cyltop { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.tom__globe { fill: none; stroke: var(--accent-soft); stroke-width: 1.2; }
+.tom__globeline { fill: none; stroke: var(--accent-soft); stroke-width: 1; }
+.tom__outlabel { fill: var(--muted); font-size: 11.5px; }
+
+.tom__link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.tom__head { fill: var(--accent-soft); stroke: none; }

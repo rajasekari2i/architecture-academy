@@ -25,51 +25,96 @@ Think of **renovating a house you own and plan to live in**. You keep the kitche
 The name is a joke: Hexagonal's six sides mean nothing, and there is already an Onion Architecture — so why not a Tomato?
 
 ## Architecture diagram
-```mermaid
-flowchart LR
-    subgraph IN["Ways in — delivery"]
-        W["Web controllers"]
-        J["Scheduled jobs"]
-        C["CLI commands"]
-    end
-    subgraph CORE["Application core — organised by feature"]
-        F1["Orders feature: service + domain + repository"]
-        F2["Payments feature: service + domain + repository"]
-        F3["Customers feature: service + domain + repository"]
-    end
-    subgraph OUT["External services"]
-        DB[("Database — used directly via the framework")]
-        EXT["Third-party APIs — wrapped in one small client"]
-    end
-    W & J & C --> CORE
-    F1 & F2 & F3 --> DB
-    F2 --> EXT
-```
+<svg viewBox="0 0 780 364" xmlns="http://www.w3.org/2000/svg" class="tomato" role="img" aria-label="An outer box holds the application. On its left, a group of delivery mechanisms: WebApp slash REST APIs, Scheduled Jobs, Message Listeners and CLI, each with an arrow into the Application Core on the right. The Application Core contains Component 1, Component 2 and Component 3 stacked in a column, an External Service Integrations box beside them, and a Shared Domain Model band spanning the full width underneath. Three arrows leave External Service Integrations, cross the application boundary, and reach a database, a message broker and third-party web APIs standing outside.">
+<rect class="tom__app" x="14" y="40" width="580" height="306" rx="10" />
+<rect class="tom__group" x="30" y="62" width="156" height="262" rx="8" />
+<rect class="tom__in" x="44" y="82" width="128" height="46" rx="6" />
+<text class="tom__inlabel" x="108" y="100" text-anchor="middle">WebApp /</text>
+<text class="tom__inlabel" x="108" y="116" text-anchor="middle">REST APIs</text>
+<rect class="tom__in" x="44" y="140" width="128" height="46" rx="6" />
+<text class="tom__inlabel" x="108" y="158" text-anchor="middle">Scheduled</text>
+<text class="tom__inlabel" x="108" y="174" text-anchor="middle">Jobs</text>
+<rect class="tom__in" x="44" y="198" width="128" height="46" rx="6" />
+<text class="tom__inlabel" x="108" y="216" text-anchor="middle">Message</text>
+<text class="tom__inlabel" x="108" y="232" text-anchor="middle">Listeners</text>
+<rect class="tom__in" x="44" y="256" width="128" height="46" rx="6" />
+<text class="tom__inlabel" x="108" y="285" text-anchor="middle">CLI</text>
+<rect class="tom__core" x="222" y="62" width="356" height="262" rx="8" />
+<text class="tom__coretitle" x="400" y="86" text-anchor="middle">Application Core</text>
+<rect class="tom__comp" x="240" y="98" width="146" height="44" rx="6" />
+<text class="tom__complabel" x="313" y="125" text-anchor="middle">Component 1</text>
+<rect class="tom__comp" x="240" y="150" width="146" height="44" rx="6" />
+<text class="tom__complabel" x="313" y="177" text-anchor="middle">Component 2</text>
+<rect class="tom__comp" x="240" y="202" width="146" height="44" rx="6" />
+<text class="tom__complabel" x="313" y="229" text-anchor="middle">Component 3</text>
+<rect class="tom__ext" x="400" y="98" width="160" height="148" rx="6" />
+<text class="tom__extlabel" x="480" y="164" text-anchor="middle">External Service</text>
+<text class="tom__extlabel" x="480" y="182" text-anchor="middle">Integrations</text>
+<rect class="tom__domain" x="240" y="260" width="320" height="44" rx="6" />
+<text class="tom__domainlabel" x="400" y="287" text-anchor="middle">Shared Domain Model</text>
+<path class="tom__link" d="M172 105 C192 105 194 148 214 150" marker-end="url(#tom-head)" />
+<path class="tom__link" d="M172 163 C192 163 196 176 214 177" marker-end="url(#tom-head)" />
+<path class="tom__link" d="M172 221 C192 221 196 204 214 203" marker-end="url(#tom-head)" />
+<path class="tom__link" d="M172 279 C192 279 194 232 214 230" marker-end="url(#tom-head)" />
+<path class="tom__link" d="M560 150 C596 150 606 100 630 92" marker-end="url(#tom-head)" />
+<path class="tom__link" d="M560 172 C596 172 606 178 630 180" marker-end="url(#tom-head)" />
+<path class="tom__link" d="M560 196 C596 196 608 252 632 262" marker-end="url(#tom-head)" />
+<path class="tom__cyl" d="M638 70 a34 9 0 0 1 68 0 v36 a34 9 0 0 1 -68 0 z" />
+<ellipse class="tom__cyltop" cx="672" cy="70" rx="34" ry="9" />
+<text class="tom__outlabel" x="672" y="134" text-anchor="middle">Database</text>
+<path class="tom__cyl" d="M652 158 h36 a9 18 0 0 1 0 36 h-36 a9 18 0 0 1 0 -36 z" />
+<ellipse class="tom__cyltop" cx="688" cy="176" rx="9" ry="18" />
+<text class="tom__outlabel" x="672" y="222" text-anchor="middle">Message broker</text>
+<circle class="tom__globe" cx="672" cy="272" r="28" />
+<ellipse class="tom__globeline" cx="672" cy="272" rx="12" ry="28" />
+<path class="tom__globeline" d="M644 272 H700" />
+<path class="tom__globeline" d="M650 256 H694" />
+<path class="tom__globeline" d="M650 288 H694" />
+<text class="tom__outlabel" x="672" y="320" text-anchor="middle">Third-party web APIs</text>
+<defs><marker id="tom-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tom__head" d="M0 0 L10 5 L0 10 z" /></marker></defs>
+</svg>
+
 **Explanation:**
-- **Ways in** (web, scheduled jobs, command-line) only receive the request and call the core. Their technical details never leak into the core.
-- **Application core** is split by **feature**, not by technical layer. Each feature folder holds its own business logic and data access.
-- **Database** is used directly through the chosen framework (for example Spring Data JPA) — no extra "repository port" interface on top.
-- **Third-party APIs** are wrapped in a small client class, so their quirks don't spread through the business logic.
+- **Ways in** — WebApp/REST APIs, Scheduled Jobs, Message Listeners and CLI. Each one unpacks the request and delegates to the Application Core. HTTP, scheduler and CLI concerns stop at this edge: *"HTTP/Scheduler/CLI logic should NOT leak into here."*
+- **Application Core** — packaged **by feature**, not by technical layer. Component 1, 2 and 3 are business capabilities (Orders, Payments, Customers), each holding its own logic. The core "should expose APIs that can be invoked from a `main()` method".
+- **Shared Domain Model** — the domain objects every component works with, spanning the whole core. State-change methods belong on these objects, not in a service layer.
+- **External Service Integrations** — **inside** the core, gathered in one place. This is the only part that talks outward: to the database, to brokers, to third-party APIs.
+- **Outside the box** — the database, the message broker and third-party web APIs sit beyond the application boundary.
+
+**What to notice:**
+- **The feature components never reach the outside themselves.** Every outbound call goes through External Service Integrations. That single fact is what keeps a database swap or a vendor change confined to one package, without an interface at every boundary.
+- **External Service Integrations lives inside the core, not outside it.** This is the detail that distinguishes Tomato from [Hexagonal](/architectures/hexagonal): there is no ring of ports and adapters around the core. Integration code is simply ordinary code, kept together, and the rule is softer — *don't let it influence the Application Core too much*.
+- **Four ways in, one core.** Because the core is callable from a `main()` method, adding a fifth delivery mechanism is a new thin box on the left and nothing else.
+- **The core is sliced vertically.** There is no system-wide `services` package and no system-wide `repositories` package, which is what makes one feature readable in one place.
 
 ## Layer-by-layer: Hexagonal vs Tomato for the same feature
+Here is one feature — placing an order — built both ways. Both keep the business logic out of the controller; they differ in how many boundaries that logic is reached through.
+
+### Hexagonal — the strict version
 ```mermaid
 flowchart TB
-    subgraph HEX["Hexagonal — strict"]
-        H1["Controller adapter"] --> H2["PlaceOrder input port interface"]
-        H2 --> H3["PlaceOrder use case"]
-        H3 --> H4["OrderRepository output port interface"]
-        H4 --> H5["JPA adapter class"]
-        H5 --> H6[("Database")]
-    end
-    subgraph TOM["Tomato — pragmatic"]
-        T1["OrderController"] --> T2["OrderService — business logic"]
-        T2 --> T3["OrderRepository — framework repository"]
-        T3 --> T4[("Database")]
-    end
+    H1["Controller adapter"] --> H2["PlaceOrder<br>input port interface"]
+    H2 --> H3["PlaceOrder use case"]
+    H3 --> H4["OrderRepository<br>output port interface"]
+    H4 --> H5["JPA adapter class"]
+    H5 --> H6[("Database")]
 ```
-**Explanation:** Both keep the business logic in one place and out of the controller. Hexagonal adds interfaces at every boundary so any technology can be swapped. Tomato removes those interfaces where a swap is unlikely, so there are fewer files to write, read and maintain.
 
-**Testing differs too:** instead of mocking every dependency, Tomato encourages **integration tests with real dependencies**, such as a real database started in a container (tools like Testcontainers). Tests take a little longer but catch the problems that mocks hide.
+**Explanation:** Six steps, two of which — the input port and the output port — are interfaces that exist so the thing on either side can be replaced. The use case can be driven by something other than a web controller, and the repository can be backed by something other than JPA. Nothing about the business rule changes when either is swapped, and that is what the extra files buy.
+
+### Tomato — the pragmatic version
+```mermaid
+flowchart TB
+    T1["OrderController"] --> T2["OrderService<br>business logic"]
+    T2 --> T3["OrderRepository<br>framework repository"]
+    T3 --> T4[("Database")]
+```
+
+**Explanation:** Four steps, and the two interfaces are gone. The controller calls the service directly; the service uses the framework's own repository directly. The business rule still sits in exactly one place and still knows nothing about HTTP — the separation is identical. What was given up is the ability to swap, which this team had no plan to use. *"Don't create interfaces with the hope that someday we might add another implementation."*
+
+**Why this matters:** the two differ by two files per feature, which sounds trivial until you multiply it. Across thirty features that is sixty extra files, sixty names to agree on, and a mapping step on every read and write. If the swap those files defend against is real, it is a bargain. If it is not, you pay the carrying cost on every change for the life of the system.
+
+**Testing differs too, and it is not a footnote.** When a repository is a port with a mock implementation, tests are fast and prove little: they confirm the service called a method a real database might reject. Tomato pushes weight onto **integration tests with real dependencies** — a real database in a container, real migrations, real constraints — to *"test not only units, but whole features"*. Slower tests that fail for real reasons, instead of fast tests that pass for fake ones.
 
 ## Real-world example (in plain words)
 A **school fee management system** built with Spring Boot and PostgreSQL. The team chose PostgreSQL deliberately and has no plan to change it.

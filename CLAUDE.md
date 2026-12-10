@@ -180,7 +180,7 @@ takes ~13-20s (Mermaid renders 50 diagrams in headless Chromium); a warm one
 
 ## Diagrams
 
-The site renders **54 diagrams** — 50 Mermaid plus 4 hand-authored SVG:
+The site renders **55 diagrams** — 50 Mermaid plus 5 hand-authored SVG:
 two per lesson, one on the decision guide,
 one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
 and N-tier (added from the AlgoMaster client-server article) and two more on
@@ -200,7 +200,7 @@ pulled out by `getRoadmapDiagram()` and run through `renderMarkdownSnippet()`
 other page — `src/lib/markdown-pipeline.ts` is imported both by that renderer
 and by `astro.config.mjs` precisely so the two cannot drift. A diagram rendered
 through a second, slightly different pipeline would be themed or framed
-differently from the other 53, and only an eye would catch it.
+differently from the other 54, and only an eye would catch it.
 
 Two consequences worth knowing:
 
@@ -213,39 +213,48 @@ Two consequences worth knowing:
   override must be `is:global`, because the diagram arrives via `set:html` and
   carries no scope attribute for Astro's scoped CSS to match.
 
-Two lessons use `###` subsections so that one comparison becomes several
-diagrams rather than one wide one: `02-client-server.md` (a panel per tier) and
-`04-mvc-mvp-mvvm.md` (a panel per pattern). Combining them is not an option —
-Mermaid ignores a subgraph's `direction` as soon as subgraphs are linked, so a
-single combined diagram renders either as reversed columns or a 1500px-tall
-sliver.
+Three lessons use `###` subsections so that one comparison becomes several
+diagrams rather than one wide one: `02-client-server.md` (a panel per tier),
+`04-mvc-mvp-mvvm.md` (a panel per pattern) and `08-tomato.md` (Hexagonal vs
+Tomato for the same feature). Combining them is not an option — Mermaid ignores
+a subgraph's `direction` as soon as subgraphs are linked, so a single combined
+diagram renders either as reversed columns or a 1500px-tall sliver.
 
-**`08-tomato.md` is the lesson that still needs this and has not had it.** Its
-*Layer-by-layer* diagram puts the Hexagonal and Tomato chains in one
-`flowchart TB` as two subgraphs, and Mermaid lays them side by side: **2883px
-wide, 0.30 scale** in the 874px column, which is the worst on the site and well
-past the point where labels are readable. Measured remedies: an invisible `~~~`
-edge to force a stack only reaches 0.51 (Mermaid still columns them); splitting
-into two `###` panels reaches 1.00. The fix is held back only because
-`content/` is the source of truth and this diagram is as supplied.
+Tomato is the worked example of why that rule exists. Its two comparison chains
+in one `flowchart TB` were laid out side by side at **2883px wide, 0.30 scale**
+in the 874px column — the worst the site has had, with unreadable labels. An
+invisible `~~~` edge to force a stack only reached 0.51; Mermaid still columned
+them. Split into two `###` panels they render at **1.00**.
 
 The decision-guide flowchart has the same shape of problem, less severely. The
 Tomato branch added a `Q5` question and an `R6` result, widening it from 1489px
 to 1683px and dropping it from **0.77 to 0.68**. `<br>` breaks in the six `R*`
 and five `X*` labels bring it back to 1502px / 0.77 without changing a word —
-again a `content/` edit, so it is noted rather than applied.
+a `content/` edit, so it is noted rather than applied.
 
-**Four diagrams are hand-authored inline SVG, not Mermaid** — Onion, Clean,
-Vertical Slice and Space-Based. Mermaid lays nodes out; it does not let you
-place them, so it cannot draw concentric rings (Onion, Clean), one box
+**Five diagrams are hand-authored inline SVG, not Mermaid** — Onion, Clean,
+Vertical Slice, Space-Based and Tomato. Mermaid lays nodes out; it does not let
+you place them, so it cannot draw concentric rings (Onion, Clean), one box
 *overlapping* four others (Vertical Slice, whose whole point is a column
-crossing the layer bands), or a layout that nests three sub-boxes inside each
+crossing the layer bands), a layout that nests three sub-boxes inside each
 of three units and routes the persistence path up the left margin
 (Space-Based — the faithful Mermaid version measured 1646px wide, 0.53 scale
-in the 874px column, with unreadable labels). Nested subgraphs render as left-aligned rectangles
+in the 874px column, with unreadable labels), or a band that spans the full
+width *beneath* two columns (Tomato: the Shared Domain Model sits under both
+the feature components and External Service Integrations, and that is a
+placement, not a relationship).
+
+Tomato's diagram is drawn from the one in Siva Prasad Reddy's original post,
+and the arrows are the point of it: **nothing in a feature component reaches
+the outside world.** Every outbound call leaves through External Service
+Integrations, which is *inside* the Application Core — not a ring of adapters
+around it. An earlier Mermaid version wired the components straight to the
+database and put the external systems in a subgraph outside the core, which
+inverted the argument the lesson makes. It also omitted Message Listeners and
+the Shared Domain Model. Nested subgraphs render as left-aligned rectangles
 with large dead space. `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>`
 block in markdown into real hast elements so `rehype-diagram-frames` frames it
-like any other diagram, and the `.rings` / `.slices` / `.space` styles in
+like any other diagram, and the `.rings` / `.slices` / `.space` / `.tomato` styles in
 `lesson.css` colour them from the design tokens (inline SVG can read CSS custom properties,
 so nothing is hardcoded). In `.slices`, paint order is document order — the
 slice rect must stay last or the bands cover it. Double-headed arrows need
@@ -358,7 +367,7 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 54 diagrams render and are framed, 0 raw mermaid
+Then against `npm run preview`: 55 diagrams render and are framed, 0 raw mermaid
 blocks, all 23 lessons emit sections in template order with ids
 `meaning/diagram/layers/example/purpose/principles/check/client` (Tomato without
 `principles` — see above), prev/next
