@@ -117,12 +117,26 @@ flowchart TB
 **Testing differs too, and it is not a footnote.** When a repository is a port with a mock implementation, tests are fast and prove little: they confirm the service called a method a real database might reject. Tomato pushes weight onto **integration tests with real dependencies** — a real database in a container, real migrations, real constraints — to *"test not only units, but whole features"*. Slower tests that fail for real reasons, instead of fast tests that pass for fake ones.
 
 ## Real-world example (in plain words)
-A **school fee management system** built with Spring Boot and PostgreSQL. The team chose PostgreSQL deliberately and has no plan to change it.
-- With strict Hexagonal, every feature (Admissions, Fees, Timetable) would need input ports, output ports and adapter classes — dozens of extra files.
-- With Tomato, each feature has a controller, a service with the fee rules, and a repository using the framework directly. The fee rules still live only in the service, so they are easy to find and test.
-- The one external integration — the payment gateway — gets a small wrapper client, because external APIs change and are worth isolating.
+A **schools trust runs its own fee management system** — Spring Boot and PostgreSQL, four developers, fourteen schools. PostgreSQL was chosen deliberately and nobody intends to leave it. Here is the whole source tree, which is the quickest way to tell whether your own project already works this way:
 
-The project's authors publish sample applications (including a Spring Boot demo and a URL-shortener) that follow this style.
+```text
+com.trust.fees
+├── admissions/      AdmissionController, AdmissionService, ApplicationRepository
+├── fees/            FeeController, FeeService, Invoice, InvoiceRepository
+├── timetable/       TimetableController, TimetableService, SlotRepository
+├── integrations/    PaymentGatewayClient, SmsClient
+└── common/          Money, AcademicTerm, exceptions
+```
+
+Four business folders, and nothing named `controllers/`, `services/` or `repositories/`. "Show me how fees work" is one directory, not a trail through four.
+
+**Follow one payment end to end.** A parent pays a term invoice. `FeeController` reads the invoice id and amount and calls `FeeService` — that is all it does. `FeeService` holds the rules worth protecting: the sibling discount, the staff-child concession, the hardship waiver needing trustee approval above a threshold, the late-payment ladder. It loads and saves through `InvoiceRepository`, a plain Spring Data interface used directly, including a projection that fetches the twelve columns the billing run needs rather than whole entities. There is no `InvoicePort`, no `JpaInvoiceAdapter`, no mapper between a domain `Invoice` and a persistence `InvoiceEntity`. Taking the money leaves through `PaymentGatewayClient` — the only class that knows the gateway's field names, retry rules and webhook signatures.
+
+**Now the same rules through a different door.** The nightly job raises next term's invoices for every pupil. It reimplements nothing: it calls the same `FeeService`. That is the "callable from a `main()` method" test passing in practice, and it is why a discount change is edited once rather than once per channel.
+
+**What strict Hexagonal would have added.** An input port and an output port per use case, plus adapters, across Admissions, Fees and Timetable — roughly forty extra files for four developers to maintain, defending a database migration nobody has planned. The trust gets the same separation without them, and keeps the one wrapper that earns its place, because the payment contract is re-tendered every three years.
+
+A Spring Boot reference implementation laid out this way is published at [tomato-architecture.github.io](https://tomato-architecture.github.io/).
 
 ## Purpose & use cases
 **Good fit**
@@ -149,4 +163,26 @@ The project's authors publish sample applications (including a Spring Boot demo 
 - **Test not only units, but whole features.** Unit-test the logic, then prove the feature works against a real database and a real broker. The idea that the core must be wholly independent of external dependencies grew up when testing against real ones was impractical; with Testcontainers it is not. Slightly slower tests buy the only thing that matters on a billing run.
 
 ## How to explain it to a client
-> "We'll keep your business rules organised in one clear place, separate from the screens and background jobs. But we won't spend your budget building flexibility you're unlikely to need — we've chosen proven technology and we'll use it fully. If something truly needs to change later, we'll change that part then."
+**The situation.** Your client is the operations director of a schools trust, and she is not technical. The outgoing contractor told her the fee system was "properly architected". He also quoted **four weeks** to change how sibling discounts are calculated — one rule, in a system the trust has already paid for twice. Those two statements are, to her, obviously in tension, and she wants to know which one to stop believing. Her constraint is a September go-live and a budget that will not move.
+
+**What to say:**
+
+> "Think about renovating a house you own and intend to live in for the next ten years.
+>
+> You would absolutely keep it well organised. The wiring goes in the walls, not across the floor. The kitchen is a kitchen. When you want to change how the heating works, you know which room to go to. That part is not optional, and we are keeping all of it: **we'll keep your business rules organised in one clear place, separate from the screens and background jobs.**
+>
+> What you would *not* do is fit universal adapters to every socket in the house, in case you one day import appliances from five different countries. That costs money today, it clutters every room, and it guards against something you have no plan to do. If that day ever came, you would change the sockets then.
+>
+> That is the decision in front of us. The previous team fitted the adapters everywhere. They weren't careless — it's a respected approach, right for some systems. But it was built as though you were about to replace your database and launch on four new platforms, and you are doing neither. That extra structure is most of what makes a one-rule change cost four weeks.
+>
+> So **we won't spend your budget building flexibility you're unlikely to need — we've chosen proven technology and we'll use it fully. If something truly needs to change later, we'll change that part then.**
+>
+> There is one place we will keep the adapter, deliberately: the payment gateway. That contract goes out to tender every three years, so that change is real and worth isolating. Everything else gets built straight.
+>
+> What this buys you is September, and a system where a rule change is a day rather than a month."
+
+**If she asks "isn't this just cutting corners to hit the date?"** — "No, and the difference is testable. Cutting corners would mean putting the fee rules into the screens, which is how you end up with three versions of the sibling discount that quietly disagree — one in the billing run, one in the admin screen, one in the parent portal. We are not doing that; the rules stay in one place and that is not negotiable. What we are removing is a layer of indirection whose only job is to make swapping your database easy. You are not swapping your database."
+
+**If she asks "what if we do need to change something later?"** — "Then we add the flexibility at that point, and it is a small job. Here is the real example: if the trust wins a council contract that mandates a different payments provider, we introduce a proper switch between providers. That change touches one component, because we already made sure one component is the only thing that knows about payments. We buy flexibility when there is a reason, not in advance of one — buying it in advance is what is costing you four weeks a rule today."
+
+**If she asks "the contractor said this was best practice — was he wrong?"** — "He wasn't wrong, he was answering a different question. That approach is genuinely best practice for a product that must run on several databases, ship through many channels, or prove to a regulator where each decision is made. Yours does none of those. Best practice is relative to what you are actually building, and the cost of applying the wrong one isn't visible in the code — it's visible in your quotes."
