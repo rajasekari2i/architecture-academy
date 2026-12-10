@@ -12,7 +12,9 @@ analogy: Renovating a house you own — keep the rooms well organised, but don't
 # Tomato Architecture
 
 ## What it means
-Tomato Architecture was proposed by Java developer Siva Prasad Reddy as a **common-sense reaction** to over-engineered Hexagonal and Clean Architecture projects. It keeps their best idea — the business logic should not be mixed up with web, scheduling or command-line code — but rejects layers of interfaces added only "in case we change technology one day".
+Tomato Architecture was proposed by Java developer Siva Prasad Reddy as a **common-sense reaction** to over-engineered [Hexagonal](/architectures/hexagonal) and [Clean](/architectures/clean) Architecture projects. It keeps their best idea — the business logic should not be mixed up with web, scheduling or command-line code — but rejects layers of interfaces added only "in case we change technology one day".
+
+Reddy is blunt that none of it is new: it is *"just a few good coding practices and architectural decisions to keep things simple and bring back some sanity to prevent over-engineering."* That is the point — there is no framework to adopt and no new vocabulary, only permission to stop doing things you were doing out of habit.
 
 Its guiding ideas, in plain words:
 - Do what is best for *your* software, not what is fashionable.
@@ -22,7 +24,13 @@ Its guiding ideas, in plain words:
 
 Think of **renovating a house you own and plan to live in**. You keep the kitchen, bedrooms and wiring well organised. But you don't fit universal adapters in every socket in case you one day import appliances from five different countries. If that day comes, you'll change the sockets then.
 
-The name is a joke: Hexagonal's six sides mean nothing, and there is already an Onion Architecture — so why not a Tomato?
+**The problem it solves.** Hexagonal and Clean earn their structure when a swap is genuinely coming. The trouble is that teams adopt the structure *first* and look for the swap afterwards. The result is a codebase where adding one field means editing an input port, a use case, an output port, an adapter and two mappers; where almost every interface has exactly one implementation and always will; and where a new joiner needs a week to find the three lines that actually calculate anything. Nobody decides to build that. It accumulates, one defensible file at a time, and each file is easy to justify in review — which is precisely why it keeps happening.
+
+**Why those abstractions got there in the first place.** The usual argument for them is testability: hide the database behind an interface and you can unit-test the core with no database at all. Reddy's answer is that this was a solution to a problem that has since been fixed. *"I wonder this whole idea of 'We should have core domain completely independent of external dependencies' philosophy came from the time when testing with real dependencies is very challenging or not possible at all. Luckily, we have better technology now (ex: Testcontainers)."* If you can start a real PostgreSQL in a container in seconds, you no longer have to distort the design to get a fast test.
+
+Two things follow. Enterprise systems run for decades with developers joining and leaving throughout, so simple, boring code is the cheaper thing to hand over. And — a caveat Reddy states himself — these guidelines target **enterprise business applications**, the systems he has spent his career on. A library, or a product that genuinely ships against several databases, is a different problem, and ports and adapters are worth their cost there.
+
+The name is a joke: Hexagonal's six sides mean nothing, and there is already an [Onion](/architectures/onion) Architecture — so why not a Tomato?
 
 ## Architecture diagram
 <svg viewBox="0 0 780 364" xmlns="http://www.w3.org/2000/svg" class="tomato" role="img" aria-label="An outer box holds the application. On its left, a group of delivery mechanisms: WebApp slash REST APIs, Scheduled Jobs, Message Listeners and CLI, each with an arrow into the Application Core on the right. The Application Core contains Component 1, Component 2 and Component 3 stacked in a column, an External Service Integrations box beside them, and a Shared Domain Model band spanning the full width underneath. Three arrows leave External Service Integrations, cross the application boundary, and reach a database, a message broker and third-party web APIs standing outside.">
@@ -141,14 +149,20 @@ A Spring Boot reference implementation laid out this way is published at [tomato
 ## Purpose & use cases
 **Good fit**
 - Most business web applications and REST APIs with a settled technology stack.
-- Monoliths and modular monoliths organised by feature.
+- Monoliths and [modular monoliths](/architectures/modular-monolith) organised by feature.
 - Teams that want clean separation without the ceremony of many interfaces.
 - Projects where fast delivery and readable code matter more than theoretical replaceability.
+- Teams willing to invest in integration tests, because that is where Tomato's safety net actually sits.
 
 **Not a good fit**
 - Systems that genuinely need to swap vendors or support several (for example multiple payment gateways or databases per client) — Hexagonal's ports and adapters earn their cost there.
 - Products that must run the same core through many very different channels or platforms.
 - Teams that would read "pragmatic" as permission to mix business logic into controllers — the separation rules still apply.
+- Libraries and frameworks, rather than applications: replaceability is the product there, so the abstraction *is* the value.
+
+**Signs it is working:** a new developer finds a feature's rules in one folder on their first day; adding a field touches two files rather than seven; the integration suite runs against a real database and fails for reasons that would also have failed in production; and nobody can point at an interface in the codebase and be unable to say what it is for.
+
+**Signs of strain:** you find yourself writing the same `if (provider == ...)` branch in three services — that is a port asking to be born, and the honest move is to create it rather than defend the absence. The opposite symptom is worse: controllers growing conditionals, services thinning into pass-throughs, and the same rule appearing in two places. The first is Tomato telling you a boundary has become real. The second is a team that kept the licence and dropped the discipline.
 
 ## Design principles
 **The business scenario.** The school fee management system is inherited from a contractor who left mid-build: three hundred files, and an `AdmissionsService` you cannot read without opening four other packages to find out what a `CustomerPort` does. The team is four people and the next billing run is six weeks away. Each of these eight guidelines answers a cost Siva Prasad Reddy's teams actually paid, and ignoring any of them shows up the same way — an estimate that keeps growing while the feature stays the same size.
