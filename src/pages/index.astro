@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getArchitectures, getDiagramCount, getLevels, TOTAL_LESSONS } from '@/lib/architectures';
+import { getArchitectures, getDiagramCount, getLevels } from '@/lib/architectures';
 
 const all = await getArchitectures();
 const levels = await getLevels();
@@ -34,7 +34,7 @@ const qualities = [
     <div class="shell hero__inner">
       <a href="/roadmap" class="badge">
         <span class="badge__new">New</span>
-        {TOTAL_LESSONS} lessons across {levels.length} levels →
+        {all.length} lessons across {levels.length} levels →
       </a>
 
       <h1>
@@ -107,10 +107,10 @@ const qualities = [
 
   <!-- ============ STATS ============ -->
   <section class="shell stats" aria-label="What the site covers">
-    <div class="stat"><span class="stat__n">{TOTAL_LESSONS}</span><span class="stat__l">architecture lessons</span></div>
+    <div class="stat"><span class="stat__n">{all.length}</span><span class="stat__l">architecture lessons</span></div>
     <div class="stat"><span class="stat__n">{levels.length}</span><span class="stat__l">levels, foundations to extreme scale</span></div>
     <div class="stat"><span class="stat__n">{diagramCount}</span><span class="stat__l">diagrams, every box explained</span></div>
-    <div class="stat"><span class="stat__n">{TOTAL_LESSONS}</span><span class="stat__l">ready client explanations</span></div>
+    <div class="stat"><span class="stat__n">{all.length}</span><span class="stat__l">ready client explanations</span></div>
   </section>
 
   <!-- ============ MARQUEE ============ -->

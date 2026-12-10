@@ -1,7 +1,7 @@
 ---
 title: Domain-Driven Design (DDD)
 slug: domain-driven-design
-order: 9
+order: 10
 level: 3
 level_name: Thinking in business domains
 category: Design approach

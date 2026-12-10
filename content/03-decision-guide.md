@@ -32,9 +32,11 @@ flowchart TD
     Q3 -- Yes --> R2["Microservices + Event-Driven, DDD for boundaries"]
     Q3 -- No --> R3["Modular Monolith first, use DDD to find boundaries"]
     Q2 -- No --> Q4{"Complex business rules?"}
-    Q4 -- Yes --> R4["Hexagonal, Onion or Clean + DDD"]
+    Q4 -- Yes --> Q5{"Expect to swap vendors or support many channels?"}
+    Q5 -- Yes --> R4["Hexagonal, Onion or Clean + DDD"]
+    Q5 -- No --> R6["Tomato + DDD"]
     Q4 -- No --> R5["Layered architecture"]
-    R1 & R2 & R3 & R4 & R5 --> ADD{"Special needs?"}
+    R1 & R2 & R3 & R4 & R5 & R6 --> ADD{"Special needs?"}
     ADD --> X1["Audit history: add Event Sourcing"]
     ADD --> X2["Heavy reads: add CQRS"]
     ADD --> X3["Spiky traffic: add Serverless or Space-Based"]
@@ -47,6 +49,7 @@ flowchart TD
 | Business scenario | Recommended combination | Why |
 |---|---|---|
 | Startup MVP (any industry) | Monolith or Modular Monolith + Layered/Clean | Fastest to launch and cheapest to run; can be split later. |
+| Business web app on a settled tech stack | Modular Monolith + Tomato | Clean separation without extra interfaces; fast to build and easy to read. |
 | Internal HR, admin or reporting tool | Layered monolith + MVC | Simple forms and reports; easy for any developer. |
 | Growing SaaS product (school, clinic, CRM) | Modular Monolith + DDD + Clean | Clear modules for growing teams without distributed complexity. |
 | Large e-commerce platform | Microservices + Event-Driven + CQRS + Micro-frontends | Independent teams, independent scaling, fast browsing. |
@@ -62,6 +65,7 @@ flowchart TD
 ## Step 4 — Avoid the classic mistakes
 - **Choosing microservices because big companies use them.** Netflix and Amazon moved to microservices *after* growing large. Start simple.
 - **Splitting the system before understanding the business.** Wrong boundaries create a "distributed monolith" — all the pain of microservices with none of the benefits. Use DDD first.
+- **Adding interfaces "just in case".** If you have chosen your database and framework deliberately, extra abstraction often costs more than it saves (see Tomato).
 - **Adding Event Sourcing or CQRS everywhere.** Use them only in the parts of the system that need them.
 - **Ignoring running costs.** Distributed systems need monitoring, automation and on-call support.
 - **Treating architecture as permanent.** Good architecture allows evolution: monolith → modular monolith → microservices, when the business really needs it.

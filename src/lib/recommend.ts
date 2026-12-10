@@ -143,8 +143,14 @@ export function recommend(a: Answers): Recommendation {
 
   return {
     main: m.main,
+    // Complex rules alone no longer imply ports and adapters. A big team or
+    // per-client features are what make a swap real enough to pay for; without
+    // either, Tomato keeps the separation and drops the speculative interfaces.
+    // Mirrors the DCLogic ternary in design-reference/DecisionGuide.dc.html.
     inside: a.rules === 'complex'
-      ? 'Hexagonal or Clean, with DDD for boundaries'
+      ? (a.custom === 'yes' || a.team === 'large'
+          ? 'Hexagonal or Clean, with DDD for boundaries'
+          : 'Tomato or Clean, with DDD for boundaries')
       : 'Layered architecture',
     extras,
     tradeoff: m.tradeoff,

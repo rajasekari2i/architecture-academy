@@ -1,7 +1,7 @@
 ---
 title: Event-Driven Architecture
 slug: event-driven
-order: 17
+order: 18
 level: 5
 level_name: Events and data flow
 category: Communication style

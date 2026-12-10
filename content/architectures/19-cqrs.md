@@ -1,7 +1,7 @@
 ---
 title: CQRS (Command Query Responsibility Segregation)
 slug: cqrs
-order: 18
+order: 19
 level: 5
 level_name: Events and data flow
 category: Data style

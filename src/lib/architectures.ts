@@ -12,12 +12,31 @@ export const LEVEL_SHORT: Record<number, string> = {
   6: 'Extreme scale',
 };
 
-export const TOTAL_LESSONS = 22;
+/**
+ * Lessons that carry the small amber "NEW" label on the roadmap
+ * (design-reference/Roadmap.dc.html).
+ *
+ * This is editorial, not structural — "new" is a decision about what to draw
+ * a reader's eye to, so it cannot be derived from the collection. Clear the
+ * slug when the lesson stops being news.
+ */
+export const NEW_SLUGS: ReadonlySet<string> = new Set(['tomato']);
 
-/** All 22 lessons in roadmap order. */
+/** Every lesson in roadmap order. */
 export async function getArchitectures(): Promise<Architecture[]> {
   const all = await getCollection('architectures');
   return all.sort((a, b) => a.data.order - b.data.order);
+}
+
+/**
+ * How many lessons the course has.
+ *
+ * This used to be a hardcoded `TOTAL_LESSONS = 22` — duplicated in
+ * `lib/progress.ts`, and the thing that had to be edited (twice) the moment a
+ * 23rd lesson appeared. Count the collection instead.
+ */
+export async function getTotalLessons(): Promise<number> {
+  return (await getCollection('architectures')).length;
 }
 
 export interface LevelGroup {
@@ -29,7 +48,7 @@ export interface LevelGroup {
   items: Architecture[];
 }
 
-/** The 22 lessons grouped into their six levels, in order. */
+/** Every lesson grouped into its level, in order. */
 export async function getLevels(): Promise<LevelGroup[]> {
   const all = await getArchitectures();
   const byLevel = new Map<number, Architecture[]>();
@@ -79,7 +98,7 @@ export function lessonHref(slug: string): string {
  * (one per tier) and MVC/MVP/MVVM four, so the home page advertised 46 when
  * the real figure was 51. Count the markdown instead of predicting it.
  *
- * Counted: the 22 lessons, the decision guide, and the roadmap. The roadmap is
+ * Counted: every lesson, the decision guide, and the roadmap. The roadmap is
  * the odd one — roadmap.astro builds that page from structured data rather than
  * from `<Content />`, so its flowchart reaches the page through
  * `getRoadmapDiagram()` instead. It is still rendered, so it still counts.

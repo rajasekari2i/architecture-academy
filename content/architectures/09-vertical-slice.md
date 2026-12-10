@@ -1,7 +1,7 @@
 ---
 title: Vertical Slice Architecture
 slug: vertical-slice
-order: 8
+order: 9
 level: 2
 level_name: Protecting the business core
 category: Code organisation

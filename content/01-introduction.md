@@ -51,7 +51,7 @@ No architecture is best at everything. **Every choice is a trade-off.** Microser
 
 ## Three groups of architecture styles
 The styles in this website fall into three groups:
-1. **Inside one application** — how code is organized (Layered, Hexagonal, Onion, Clean, Vertical Slice, MVC).
+1. **Inside one application** — how code is organized (Layered, Hexagonal, Onion, Clean, Tomato, Vertical Slice, MVC).
 2. **How the whole system is split and deployed** — one unit or many (Monolith, Modular Monolith, Microservices, Serverless, SOA).
 3. **How parts communicate and handle data** — (Event-Driven, CQRS, Event Sourcing, Pipe and Filter).
 

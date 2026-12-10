@@ -74,7 +74,7 @@ function sectionTextByHeading(body: string): Map<string, string> {
 export async function buildSearchIndex(): Promise<SearchDoc[]> {
   const out: SearchDoc[] = [];
 
-  // --- the 22 lessons, plus their sections ---
+  // --- the lessons, plus their sections ---
   const lessons = await getArchitectures();
   for (const entry of lessons) {
     const d = entry.data;

@@ -4,7 +4,7 @@
  * The approved lesson template (design-reference/Hexagonal.dc.html) includes a
  * "Quick question" between "Purpose and use cases" and "Explain it to a
  * client", but content/ carries no quiz data — only the Hexagonal question
- * exists, inside the design file. These 22 are authored from each lesson's own
+ * exists, inside the design file. These are authored from each lesson's own
  * good-fit / not-a-good-fit lists and its headline trade-off, so a learner who
  * read the page can answer, and the feedback restates the lesson's point.
  *
@@ -106,6 +106,18 @@ export const QUIZZES: Quiz[] = [
     answer: 1,
     correct: 'Correct. The Dependency Rule means source code only points inward — you could swap the web framework for a command-line tool and the use case would not notice.',
     wrong: 'Not quite. "Detail" is about direction of dependency, not importance: the choice still matters, but the inner circles must never know about it.',
+  },
+  {
+    slug: 'tomato',
+    question: 'A team has deliberately chosen PostgreSQL and has no plan to leave it. Why does Tomato Architecture skip the repository port interface that Hexagonal would add?',
+    options: [
+      'Because extra interfaces make the code slower to run',
+      'Because an abstraction guarding against a swap that will not happen costs files to write and read without buying anything',
+      'Because the business rules can then live in the controller instead',
+    ],
+    answer: 1,
+    correct: 'Correct. Tomato keeps the separation — rules stay out of controllers and jobs — and drops only the speculative indirection. The port comes back the day a second database or vendor is genuinely contracted.',
+    wrong: 'Not quite. The cost of an unused interface is files and reading time, not runtime speed — and Tomato never permits business rules in the controller. That separation is the half it keeps.',
   },
   {
     slug: 'vertical-slice',

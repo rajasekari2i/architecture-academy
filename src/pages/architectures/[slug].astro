@@ -32,7 +32,7 @@ const toc = buildToc(headings, { withCheck: quiz !== null });
   description={entry.data.one_liner}
   current="architectures"
 >
-  <LessonHero entry={entry} position={position} />
+  <LessonHero entry={entry} position={position} total={all.length} />
 
   <div class="shell lesson-body">
     <OnThisPage items={toc} />
@@ -44,5 +44,5 @@ const toc = buildToc(headings, { withCheck: quiz !== null });
     </article>
   </div>
 
-  <ProgressController />
+  <ProgressController total={all.length} />
 </BaseLayout>

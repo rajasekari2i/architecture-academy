@@ -1,13 +1,14 @@
 ---
 import type { Architecture } from '@/lib/architectures';
-import { TOTAL_LESSONS } from '@/lib/architectures';
 import { smartQuotes } from '@/lib/typography';
 
 interface Props {
   entry: Architecture;
   position: number;
+  /** Number of lessons in the course — derived, never a literal. */
+  total: number;
 }
-const { entry, position } = Astro.props;
+const { entry, position, total } = Astro.props;
 const d = entry.data;
 ---
 
@@ -27,7 +28,7 @@ const d = entry.data;
         <div class="meta">
           <span class="chip chip--level">Level {String(d.level).padStart(2, '0')}</span>
           <span class="chip">{d.category}</span>
-          <span class="chip chip--ghost">Lesson {position} of {TOTAL_LESSONS}</span>
+          <span class="chip chip--ghost">Lesson {position} of {total}</span>
         </div>
         <h1>{d.title}</h1>
         <p class="lede">{smartQuotes(d.one_liner)}</p>
@@ -36,7 +37,7 @@ const d = entry.data;
       <div class="progress-card" data-progress-card>
         <div class="progress-top">
           <span class="eyebrow">Course progress</span>
-          <span class="count" data-progress-label>0 / {TOTAL_LESSONS}</span>
+          <span class="count" data-progress-label>0 / {total}</span>
         </div>
         <div class="bar"><div class="fill" data-progress-fill style="width:0%"></div></div>
         <button type="button" class="mark" data-mark-complete data-slug={d.slug} aria-pressed="false">

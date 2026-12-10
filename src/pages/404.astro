@@ -7,17 +7,18 @@
  * config is needed; a plain static file server may need pointing at it.
  *
  * A mistyped lesson slug is the likeliest way to land here, so rather than a
- * dead end the page lists all 22 lessons grouped by level — the thing the
+ * dead end the page lists every lesson grouped by level — the thing the
  * reader was looking for is always one click away.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getLevels, lessonHref, TOTAL_LESSONS } from '@/lib/architectures';
+import { getLevels, getTotalLessons, lessonHref } from '@/lib/architectures';
 
 const levels = await getLevels();
+const total = await getTotalLessons();
 
 const routes = [
   ['/introduction', 'Introduction', 'What architecture is, and what an architect actually decides.'],
-  ['/roadmap', 'Roadmap', `The order to learn the ${TOTAL_LESSONS} styles in, start to finish.`],
+  ['/roadmap', 'Roadmap', `The order to learn the ${total} styles in, start to finish.`],
   ['/architectures', 'All architectures', 'Every lesson as a card, filterable by level.'],
   ['/decision-guide', 'Decision guide', 'Answer five questions, get a recommendation.'],
 ] as const;
@@ -25,7 +26,7 @@ const routes = [
 
 <BaseLayout
   title="Page not found"
-  description="That page does not exist. Jump to the roadmap, the full list of 22 architecture lessons, or the decision guide."
+  description={`That page does not exist. Jump to the roadmap, the full list of ${total} architecture lessons, or the decision guide.`}
 >
   <section class="hero dots">
     <div class="glow" aria-hidden="true"></div>
@@ -35,7 +36,7 @@ const routes = [
       <p class="lede">
         The link may be out of date, or the address may have a typo in it. Everything
         on the site is reachable from below — or press <kbd>&#8984;K</kbd> to search
-        all {TOTAL_LESSONS} lessons by name or by anything said inside them.
+        all {total} lessons by name or by anything said inside them.
       </p>
       <button type="button" class="search-cta" data-search-open aria-haspopup="dialog">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -63,7 +64,7 @@ const routes = [
     </section>
 
     <section aria-labelledby="lessons-title">
-      <h2 id="lessons-title" class="eyebrow">All {TOTAL_LESSONS} lessons</h2>
+      <h2 id="lessons-title" class="eyebrow">All {total} lessons</h2>
       {levels.map((level) => (
         <div class="level">
           <p class="level__n">Level {level.level} — {level.name}</p>

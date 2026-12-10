@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProgressController from '@/components/lesson/ProgressController.astro';
-import { getArchitectures, getLevels, lessonHref, TOTAL_LESSONS } from '@/lib/architectures';
+import { getArchitectures, getLevels, lessonHref, NEW_SLUGS } from '@/lib/architectures';
 import { getRoadmap, getRoadmapDiagram, FINISH_ANCHOR } from '@/lib/roadmap';
 import '@/styles/lesson.css';
 
@@ -16,7 +16,7 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
 
 <BaseLayout
   title="Learning roadmap"
-  description="Learn the 22 architectures in order. Each level fixes a limit of the one before it."
+  description={`Learn the ${all.length} architectures in order. Each level fixes a limit of the one before it.`}
   current="roadmap"
 >
   <section class="hero dots">
@@ -31,9 +31,13 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
       <div class="progress-card">
         <div class="progress-top">
           <span class="eyebrow">Your progress</span>
-          <span class="count" data-progress-label>0 / {TOTAL_LESSONS}</span>
+          <span class="count" data-progress-label>0 / {all.length}</span>
         </div>
-        <ol class="ticks" aria-label="Lessons completed">
+        <ol
+          class="ticks"
+          aria-label="Lessons completed"
+          style={`--ticks:${all.length}; --ticks-sm:${Math.ceil(all.length / 2)}`}
+        >
           {all.map((a) => (
             <li data-tick={a.data.slug}>
               <span class="sr-only">{a.data.title}</span>
@@ -92,8 +96,12 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
 
             <div class="chips">
               {lvl.items.map((a) => (
-                <a href={lessonHref(a.data.slug)} class="chip">
+                <a
+                  href={lessonHref(a.data.slug)}
+                  class:list={['chip', { 'chip--new': NEW_SLUGS.has(a.data.slug) }]}
+                >
                   <span class="chip__dot" data-tick={a.data.slug} aria-hidden="true"></span>
+                  {NEW_SLUGS.has(a.data.slug) && <span class="chip__new">New</span>}
                   {a.data.title}
                 </a>
               ))}
@@ -129,7 +137,7 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
     </div>
   </section>
 
-  <ProgressController />
+  <ProgressController total={all.length} />
 </BaseLayout>
 
 <!-- The diagram arrives via set:html, so it carries no scope attribute and
@@ -181,7 +189,7 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
   .count { font-family: var(--font-label); font-size: 13px; color: var(--text-1); }
   .ticks {
     list-style: none; margin: 14px 0 14px; padding: 0;
-    display: grid; grid-template-columns: repeat(22, 1fr); gap: 3px;
+    display: grid; grid-template-columns: repeat(var(--ticks, 22), 1fr); gap: 3px;
   }
   .ticks li {
     height: 8px; border-radius: 3px;
@@ -253,6 +261,28 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
   }
   .chip__dot[data-done] { background: var(--accent); }
 
+  /* The "NEW" chip from design-reference/Roadmap.dc.html: amber hairline and
+     wash, a mono label in --amber, and the brighter --text for the title. */
+  .chip--new {
+    border-color: var(--amber-border);
+    background: var(--amber-bg);
+    color: var(--text);
+  }
+  .chip--new:hover {
+    border-color: var(--amber);
+    background: var(--amber-bg);
+    color: var(--text);
+  }
+  .chip--new .chip__dot { background: var(--amber-border); }
+  .chip--new .chip__dot[data-done] { background: var(--amber); }
+  .chip__new {
+    font-family: var(--font-label);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
   .ready {
     display: flex; align-items: flex-start; gap: 10px;
     margin: 0; padding: 14px 16px;
@@ -283,6 +313,6 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
   @media (max-width: 640px) {
     .row { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
     .body { padding: 18px; }
-    .ticks { grid-template-columns: repeat(11, 1fr); }
+    .ticks { grid-template-columns: repeat(var(--ticks-sm, 11), 1fr); }
   }
 </style>

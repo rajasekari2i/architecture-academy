@@ -1,7 +1,7 @@
 ---
 title: Modular Monolith
 slug: modular-monolith
-order: 10
+order: 11
 level: 3
 level_name: Thinking in business domains
 category: Deployment style

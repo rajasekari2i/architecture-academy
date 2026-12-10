@@ -1,7 +1,7 @@
 ---
 title: Pipe and Filter Architecture
 slug: pipe-and-filter
-order: 20
+order: 21
 level: 5
 level_name: Events and data flow
 category: Data processing style

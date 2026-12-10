@@ -1,7 +1,7 @@
 ---
 title: Microservices Architecture
 slug: microservices
-order: 13
+order: 14
 level: 4
 level_name: Distributed systems
 category: Deployment style

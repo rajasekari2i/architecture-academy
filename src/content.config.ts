@@ -19,7 +19,7 @@ const pages = defineCollection({
 });
 
 /**
- * The 22 architecture lessons. Every field below is present in all 22 files;
+ * The architecture lessons. Every field below is present in every file;
  * the schema is strict so that a typo or a missing field fails the build
  * loudly rather than rendering a broken card.
  */
@@ -28,7 +28,9 @@ const architectures = defineCollection({
   schema: z.object({
     title: z.string(),
     slug: z.string(),
-    order: z.number().int().min(1).max(22),
+    // No upper bound: an upper bound has to be edited every time a lesson is
+    // added, which is exactly how `max(22)` blocked the 23rd one.
+    order: z.number().int().min(1),
     level: z.number().int().min(1).max(6),
     level_name: z.string(),
     category: z.string(),

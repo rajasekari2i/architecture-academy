@@ -1,7 +1,7 @@
 ---
 title: Micro-frontends
 slug: micro-frontends
-order: 14
+order: 15
 level: 4
 level_name: Distributed systems
 category: Deployment style (front end)

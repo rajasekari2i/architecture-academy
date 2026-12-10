@@ -1,7 +1,7 @@
 ---
 title: Broker Architecture
 slug: broker
-order: 16
+order: 17
 level: 4
 level_name: Distributed systems
 category: Communication style

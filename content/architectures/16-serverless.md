@@ -1,7 +1,7 @@
 ---
 title: Serverless Architecture
 slug: serverless
-order: 15
+order: 16
 level: 4
 level_name: Distributed systems
 category: Deployment style

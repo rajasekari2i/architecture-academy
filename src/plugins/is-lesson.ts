@@ -1,7 +1,7 @@
 import type { VFile } from 'vfile';
 
 /**
- * True only for the 22 files in content/architectures/.
+ * True only for the files in content/architectures/.
  *
  * The lesson-shaped transforms (numbered sections, diagram frames, fit
  * callouts) are specific to the lesson template. Without this guard they also

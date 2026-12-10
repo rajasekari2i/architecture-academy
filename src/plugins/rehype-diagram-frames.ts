@@ -9,7 +9,7 @@ import { visit } from 'unist-util-visit';
  * In content/, each ```mermaid block is followed by a paragraph beginning
  * "**Explanation:**". The design (Hexagonal.dc.html) shows that prose in a
  * panel beneath the diagram behind "explain a part of the diagram" tabs.
- * Rather than author bespoke tab data for 22 lessons, we reuse the explanation
+ * Rather than author bespoke tab data for every lesson, we reuse the explanation
  * the markdown already carries, so every diagram gets the panel for free.
  *
  * This runs on ALL markdown, not just lessons: content/02-roadmap.md and

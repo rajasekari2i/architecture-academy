@@ -1,7 +1,7 @@
 ---
 title: Microkernel (Plugin) Architecture
 slug: microkernel
-order: 11
+order: 12
 level: 3
 level_name: Thinking in business domains
 category: Code organisation

@@ -1,7 +1,7 @@
 ---
 title: Space-Based Architecture
 slug: space-based
-order: 21
+order: 22
 level: 6
 level_name: Specialised and extreme scale
 category: Scalability style

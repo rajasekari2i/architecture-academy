@@ -1,7 +1,7 @@
 ---
 title: Service-Oriented Architecture (SOA)
 slug: soa
-order: 12
+order: 13
 level: 4
 level_name: Distributed systems
 category: Deployment and integration style

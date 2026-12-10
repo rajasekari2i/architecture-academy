@@ -11,9 +11,9 @@ interface Props {
   current?: 'introduction' | 'roadmap' | 'architectures' | 'decision-guide' | null;
 }
 const { title, description, current = null } = Astro.props;
-// og:image wants an absolute URL. `site` is still unset — see TODO(deploy) in
-// astro.config.mjs — so until it is set we emit a root-relative path, which every
-// major crawler resolves. Setting `site` upgrades this to absolute automatically.
+// og:image wants an absolute URL. `site` is set in astro.config.mjs, so this
+// resolves to an absolute one; the root-relative branch is the fallback for a
+// config without `site`, which every major crawler still resolves.
 const ogImage = Astro.site ? new URL('og-image.png', Astro.site).href : '/og-image.png';
 const fullTitle = title === 'Architecture Academy'
   ? title

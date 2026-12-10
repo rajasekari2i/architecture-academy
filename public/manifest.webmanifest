@@ -1,7 +1,7 @@
 {
   "name": "Architecture Academy",
   "short_name": "Arch Academy",
-  "description": "22 software architecture styles, explained plainly.",
+  "description": "23 software architecture styles, explained plainly.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070B14",

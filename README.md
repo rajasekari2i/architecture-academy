@@ -2,7 +2,7 @@
 
 ![Architecture Academy](public/og-image.png)
 
-**A static course on the 22 major software architecture styles — written so a learner can pick the right one for a business, then explain that choice to a client who is not technical.**
+**A static course on the 23 major software architecture styles — written so a learner can pick the right one for a business, then explain that choice to a client who is not technical.**
 
 </div>
 
@@ -33,7 +33,7 @@ recommends a style from five answers.
 | Level | Theme | Lessons |
 |---|---|---|
 | **1** | Foundations | Monolithic · Client-Server · Layered (N-Tier) · MVC, MVP and MVVM |
-| **2** | Protecting the business core | Hexagonal (Ports and Adapters) · Onion · Clean · Vertical Slice |
+| **2** | Protecting the business core | Hexagonal (Ports and Adapters) · Onion · Clean · Tomato · Vertical Slice |
 | **3** | Thinking in business domains | Domain-Driven Design · Modular Monolith · Microkernel (Plugin) |
 | **4** | Distributed systems | SOA · Microservices · Micro-frontends · Serverless · Broker |
 | **5** | Events and data flow | Event-Driven · CQRS · Event Sourcing · Pipe and Filter |
@@ -68,7 +68,7 @@ npm run dev     # http://localhost:4321
 > `npm run clean` first — otherwise the cached HTML is reused and your change
 > appears to do nothing. This affects `astro dev` too, so restart it afterwards.
 > A cold build takes about 4s. `npm run diagrams` takes ~30s, because that is
-> the one command that renders all 50 diagrams in headless Chromium.
+> the one command that renders all 50 Mermaid diagrams in headless Chromium.
 
 ## How it is put together
 
@@ -77,7 +77,7 @@ collections in `src/content.config.ts` read it in place through glob loaders.
 Editing a `.md` file updates the site; nothing is copied into `src/`. The same
 goes for `design-reference/` — reference only.
 
-**The lesson layout is derived, not hand-written.** All 22 lessons share an
+**The lesson layout is derived, not hand-written.** All 23 lessons share an
 identical H2 order, and five rehype plugins turn that into the approved design
 at build time, so no lesson prose is ever duplicated into a component:
 
@@ -102,7 +102,7 @@ src/
   layouts/          BaseLayout, LessonLayout
   lib/              collection access, TOC, search index, wizard rules
   plugins/          the five rehype plugins above
-  pages/            7 pages + search.json.ts; [slug].astro emits all 22 lessons
+  pages/            7 pages + search.json.ts; [slug].astro emits all 23 lessons
   styles/           tokens.css is the whole palette
 public/             fonts, icons, the social card
 ```
@@ -116,10 +116,13 @@ public/             fonts, icons, the social card
 2. Keep the seven H2s in template order. Extra H2s are fine; section numbering
    and ids are computed, not hardcoded.
 3. Add a matching entry to `src/data/quizzes.ts`, keyed by the same `slug`.
-4. Run `npm run build:clean`.
+4. Run `npm run diagrams`, then `npm run build:clean`.
 
-There is nothing else to update. Depth matters more than the checklist, though —
-`CLAUDE.md` documents the per-section standard the existing 22 are written to,
+There is nothing else to update — every count on the site is derived from the
+collection, so inserting a lesson mid-course needs no code change. If you do
+insert one, renumber the files after it and bump their `order`, but never
+change a slug: saved progress is a set of slugs. Depth matters more than the checklist, though —
+`CLAUDE.md` documents the per-section standard the existing 23 are written to,
 and a thinner lesson will read as a stub beside its neighbours.
 
 ## Decisions worth knowing before you change something
@@ -149,9 +152,9 @@ real bugs here.
 npm run build:clean && npm run check     # expect 0 errors, 0 warnings, 0 hints
 ```
 
-Then against `npm run preview`: 52 diagrams render and are framed with 0 raw
-mermaid blocks, all 22 lessons emit their sections in template order, prev/next
-walks 1 → 22 and ends at the decision guide, every internal link and anchor
+Then against `npm run preview`: 54 diagrams render and are framed with 0 raw
+mermaid blocks, all 23 lessons emit their sections in template order, prev/next
+walks 1 → 23 and ends at the decision guide, every internal link and anchor
 resolves, axe-core reports 0 WCAG 2.1 AA violations on every page type, and no
 page scrolls sideways at 390 / 820 / 1440 px.
 

@@ -2,26 +2,39 @@
 /**
  * Wires every progress-aware element on the page to localStorage:
  *   [data-mark-complete]  the lesson "Mark complete" button
- *   [data-progress-label] "n / 22"
+ *   [data-progress-label] "n / total"
  *   [data-progress-fill]  the bar
  *   [data-tick="<slug>"]  a roadmap tick
  *   [data-next-lesson]    "your next lesson" link on the roadmap
  *   [data-lesson-done="<slug>"] a completed marker on cards
+ *
+ * The denominator is the one thing this script cannot work out for itself —
+ * it runs on the client and cannot read the content collection — so the page
+ * hands it down through [data-progress-total] rather than a hardcoded
+ * constant that has to be edited every time a lesson is added.
  */
+interface Props {
+  /** Number of lessons in the course — `all.length`, never a literal. */
+  total: number;
+}
+const { total } = Astro.props;
 ---
+<div hidden data-progress-total={total}></div>
 <script>
-  import {
-    readProgress, toggleLesson, PROGRESS_EVENT, TOTAL_LESSONS,
-  } from '@/lib/progress';
+  import { readProgress, toggleLesson, PROGRESS_EVENT } from '@/lib/progress';
+
+  const TOTAL = Number(
+    document.querySelector('[data-progress-total]')?.getAttribute('data-progress-total'),
+  ) || 0;
 
   function paint(completed: Set<string>) {
     const n = completed.size;
 
     document.querySelectorAll<HTMLElement>('[data-progress-label]').forEach((el) => {
-      el.textContent = `${n} / ${TOTAL_LESSONS}`;
+      el.textContent = `${n} / ${TOTAL}`;
     });
     document.querySelectorAll<HTMLElement>('[data-progress-fill]').forEach((el) => {
-      el.style.width = `${Math.round((n / TOTAL_LESSONS) * 100)}%`;
+      el.style.width = `${TOTAL ? Math.round((n / TOTAL) * 100) : 0}%`;
     });
 
     document.querySelectorAll<HTMLButtonElement>('[data-mark-complete]').forEach((btn) => {

@@ -1,7 +1,7 @@
 ---
 title: Event Sourcing
 slug: event-sourcing
-order: 19
+order: 20
 level: 5
 level_name: Events and data flow
 category: Data style

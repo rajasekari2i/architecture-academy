@@ -1,7 +1,7 @@
 ---
 title: Peer-to-Peer (P2P) Architecture
 slug: peer-to-peer
-order: 22
+order: 23
 level: 6
 level_name: Specialised and extreme scale
 category: Communication style

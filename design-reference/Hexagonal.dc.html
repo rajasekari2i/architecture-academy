@@ -53,7 +53,7 @@ a{color:#9DB4FF}a:hover{color:#C7D4FF}
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #070B14; background: #7C9CFF; padding: 6px 10px; border-radius: 8px">LEVEL 02</span>
 <span style="font-size: 13px; color: #E6EAF2; border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 8px">Code organisation</span>
-<span style="font-size: 13px; color: #E6EAF2; border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 8px">Lesson 5 of 22</span>
+<span style="font-size: 13px; color: #E6EAF2; border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 8px">Lesson 5 of 23</span>
 </div>
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(2.6rem, 5.8vw, 4.75rem); line-height: 1; letter-spacing: -0.045em; color: #FFFFFF">Hexagonal Architecture <span style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #9DB4FF">Ports &amp; Adapters</span></h1>
 <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #A9B2C3">Business logic sits in the centre and connects to the outside world only through “ports” and swappable “adapters”.</p>
@@ -233,8 +233,8 @@ class Component extends DCLogic {
     return {
       done,
       notDone: !done,
-      progressLabel: (done ? 5 : 4) + ' / 22',
-      progressWidth: (done ? 22.7 : 18.2) + '%',
+      progressLabel: (done ? 5 : 4) + ' / 23',
+      progressWidth: (done ? 21.7 : 17.4) + '%',
       toggleDone: () => this.setState({ done: !s.done }),
       sides: sideDefs.map((d) => ({ label: d[1], selected: s.side === d[0], unselected: s.side !== d[0], pick: () => this.setState({ side: d[0] }) })),
       sideTitle: cur[2],

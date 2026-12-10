@@ -15,7 +15,7 @@ flowchart TD
     end
     L1 --> L2
     subgraph L2["Level 2 — Protecting the business core"]
-        B1["Hexagonal"] --> B2["Onion"] --> B3["Clean"] --> B4["Vertical Slice"]
+        B1["Hexagonal"] --> B2["Onion"] --> B3["Clean"] --> B5["Tomato"] --> B4["Vertical Slice"]
     end
     L2 --> L3
     subgraph L3["Level 3 — Thinking in business domains"]
@@ -44,9 +44,9 @@ Why first: these are the shapes most software already has. You must understand "
 **Ready to move on when:** you can draw a typical web app with its layers and explain what each layer does.
 
 ## Level 2 — Protecting the business core
-**Hexagonal, Onion, Clean, Vertical Slice**
-Why next: Layered architecture has a weakness — business rules get tied to the database and frameworks. These styles fix that by putting business logic at the centre and keeping technology at the edges.
-**Ready to move on when:** you can explain why "the business rules should not know which database we use".
+**Hexagonal, Onion, Clean, Tomato, Vertical Slice**
+Why next: Layered architecture has a weakness — business rules get tied to the database and frameworks. These styles fix that by putting business logic at the centre and keeping technology at the edges. Tomato then shows the other side of the debate: how much of that abstraction you actually need.
+**Ready to move on when:** you can explain why "the business rules should not know which database we use" — and when adding interfaces for that is not worth the cost.
 
 ## Level 3 — Thinking in business domains
 **Domain-Driven Design, Modular Monolith, Microkernel**

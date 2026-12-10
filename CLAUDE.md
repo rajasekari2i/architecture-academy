@@ -1,6 +1,6 @@
 # Architecture Academy
 
-A static Astro site teaching the 22 major software architecture styles, built
+A static Astro site teaching the 23 major software architecture styles, built
 from the brief in `README-FOR-CLAUDE-CODE.md` and the approved page designs in
 `design-reference/`.
 
@@ -19,21 +19,28 @@ The two collections in `src/content.config.ts` read `content/` in place via
 glob loaders. Editing a `.md` file updates the site; nothing is copied into
 `src/`. The same applies to `design-reference/` — reference only.
 
-**The lesson structure is derived, not hand-written.** All 22 lessons share an
+**The lesson structure is derived, not hand-written.** Lessons share an
 identical H2 order (`What it means` → `Architecture diagram` → `Layer-by-layer`
 → `Real-world example` → `Purpose & use cases` → `Design principles` → `How to
 explain it to a client`). Four rehype plugins in `src/plugins/` turn that into
 the approved design at build time. Never duplicate lesson prose into a
 component.
 
+Nothing enforces that order, or that all seven are present — numbering and ids
+are computed from whatever H2s a file actually has. 22 lessons carry all seven.
+**`08-tomato.md` carries six: it has no `## Design principles`**, so it renders
+07 sections instead of 08 and its rail has no *Design principles* entry. That is
+the file as supplied; `content/` is the source of truth and site code does not
+edit it.
+
 `Design principles` was added after the original build, on request, sourced
 from the GeeksforGeeks monolithic-architecture article and then written
-per-architecture. The other five sections were then deepened across all 22
-lessons (roughly 2.5x), using a consistent shape per section type — "The
+per-architecture. The other five sections were then deepened across all 23
+lessons except Tomato (roughly 2.5x), using a consistent shape per section type — "The
 problem it solves" in *What it means*, "What to notice" under the diagram,
 "Why this matters" under *Layer-by-layer*, a second worked example, and
 "Signs it is working / signs of strain" closing *Purpose & use cases*. Keep
-that shape when adding a lesson, so the 22 pages stay recognisably one course. Canonical section ids live in **two** places that must agree:
+that shape when adding a lesson, so the 23 pages stay recognisably one course. Canonical section ids live in **two** places that must agree:
 `CANONICAL` in `src/lib/toc.ts` (rail label) and in
 `src/plugins/rehype-lesson-sections.ts` (the `id` and anchor). Add a heading to
 one without the other and it silently falls back to a slugified id.
@@ -60,18 +67,36 @@ still no sitemap or `robots.txt`.
    The zod schema is strict — a missing or out-of-range field fails the build
    with a clear message rather than rendering a broken card.
 2. Keep the seven H2s in template order. Extra H2s are fine: section numbering
-   and ids are computed, not hardcoded (`06-onion.md` and `12-soa.md` each
-   carry an eighth comparison section).
+   and ids are computed, not hardcoded (`13-soa.md` carries an eighth
+   comparison section, `## SOA vs Microservices`, and numbers through to 08).
 3. Add a matching entry to `src/data/quizzes.ts`, keyed by the same `slug`.
-4. Run `npm run build:clean`. Cards, roadmap chips, prev/next, the ⌘K index and
-   the level filter all derive from frontmatter — nothing else to update.
+   This is the one hand-maintained list. `quizFor()` returns `null` on a miss
+   and the lesson renders with no knowledge check and no rail item — it fails
+   soft, so nothing warns you.
+4. If the lesson is inserted rather than appended, renumber the files after it
+   and bump their `order` by one. **Slugs must not change** — saved progress
+   (`aa:completed:v1`) is a set of slug strings, so renumbering is invisible to
+   learners, but a renamed slug silently loses their tick.
+5. Run `npm run diagrams` (it renders the new fences into `diagrams/`), then
+   `npm run build:clean`. Cards, roadmap chips, prev/next, the ⌘K index, the
+   level filter and **every count on the site** derive from the collection —
+   nothing else to update.
+
+**No count is hardcoded anywhere.** There used to be a `TOTAL_LESSONS = 22`
+constant — in *two* files, `lib/architectures.ts` and `lib/progress.ts` — plus
+`repeat(22, 1fr)` in the roadmap tick grid and `order: …max(22)` in the zod
+schema, which is what actually blocked the 23rd lesson from building. All four
+are gone. Lesson pages take a `total` prop (`all.length`); `ProgressController`
+cannot read the collection because it runs on the client, so the page hands the
+number down through `[data-progress-total]`; the tick grid gets `--ticks` /
+`--ticks-sm` inline. `getTotalLessons()` exists for pages that have no `all`.
 
 ## What a lesson has to contain
 
-All 22 lessons were rewritten against primary sources (the HTML/PDF articles in
+All 23 lessons were rewritten against primary sources (the HTML/PDF articles in
 `../` plus the linked web references) to a common depth standard. A new or
 edited lesson should match it, or it will read as a stub next to its neighbours.
-Rough per-section character counts across the 22:
+Rough per-section character counts across the 23:
 
 | Section | Target | What it has to do |
 |---|---|---|
@@ -129,7 +154,16 @@ Two things to know before redrawing it:
 `og-image.png` is a static render, not a build step. It was composed in a
 throwaway HTML file and screenshotted at 1200x630 with the real `Geist` and
 `Instrument Serif` faces loaded from `dist/_astro/fonts/`. If the wording or
-palette changes, re-render it — nothing regenerates it automatically.
+palette changes, re-render it — nothing regenerates it automatically; it last
+said "22 architecture styles / 51 diagrams" for a while after neither was true.
+
+Two things bite when re-rendering it. The throwaway page must be served over
+HTTP from inside `dist/` (a `file://` page will not load the hashed woff2
+files), and **`var(--font-sans)` does not work there** — the `@font-face` rules
+live in `dist/_astro/BaseLayout.*.css` but the variables are defined inline in
+`dist/index.html`, so linking the stylesheet alone leaves the variable
+undefined and the whole page silently falls back to Times. Copy the resolved
+family strings (`Geist-<hash>, …`) out of `dist/index.html` instead.
 `BaseLayout` emits `og:image` as a root-relative path until `site` is set in
 `astro.config.mjs`, at which point it becomes absolute on its own.
 
@@ -141,12 +175,12 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 49 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 50 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **52 diagrams** — 48 Mermaid plus 4 hand-authored SVG:
+The site renders **54 diagrams** — 50 Mermaid plus 4 hand-authored SVG:
 two per lesson, one on the decision guide,
 one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
 and N-tier (added from the AlgoMaster client-server article) and two more on
@@ -166,7 +200,7 @@ pulled out by `getRoadmapDiagram()` and run through `renderMarkdownSnippet()`
 other page — `src/lib/markdown-pipeline.ts` is imported both by that renderer
 and by `astro.config.mjs` precisely so the two cannot drift. A diagram rendered
 through a second, slightly different pipeline would be themed or framed
-differently from the other 51, and only an eye would catch it.
+differently from the other 53, and only an eye would catch it.
 
 Two consequences worth knowing:
 
@@ -179,11 +213,27 @@ Two consequences worth knowing:
   override must be `is:global`, because the diagram arrives via `set:html` and
   carries no scope attribute for Astro's scoped CSS to match.
 
-That page is the one lesson that uses `###`
-subsections — each tier gets its own diagram and explanation panel, because
+Two lessons use `###` subsections so that one comparison becomes several
+diagrams rather than one wide one: `02-client-server.md` (a panel per tier) and
+`04-mvc-mvp-mvvm.md` (a panel per pattern). Combining them is not an option —
 Mermaid ignores a subgraph's `direction` as soon as subgraphs are linked, so a
 single combined diagram renders either as reversed columns or a 1500px-tall
 sliver.
+
+**`08-tomato.md` is the lesson that still needs this and has not had it.** Its
+*Layer-by-layer* diagram puts the Hexagonal and Tomato chains in one
+`flowchart TB` as two subgraphs, and Mermaid lays them side by side: **2883px
+wide, 0.30 scale** in the 874px column, which is the worst on the site and well
+past the point where labels are readable. Measured remedies: an invisible `~~~`
+edge to force a stack only reaches 0.51 (Mermaid still columns them); splitting
+into two `###` panels reaches 1.00. The fix is held back only because
+`content/` is the source of truth and this diagram is as supplied.
+
+The decision-guide flowchart has the same shape of problem, less severely. The
+Tomato branch added a `Q5` question and an `R6` result, widening it from 1489px
+to 1683px and dropping it from **0.77 to 0.68**. `<br>` breaks in the six `R*`
+and five `X*` labels bring it back to 1502px / 0.77 without changing a word —
+again a `content/` edit, so it is noted rather than applied.
 
 **Four diagrams are hand-authored inline SVG, not Mermaid** — Onion, Clean,
 Vertical Slice and Space-Based. Mermaid lays nodes out; it does not let you
@@ -218,7 +268,7 @@ palette changes, those two `classDef` lines change with it.
 **The lesson article column is only ~874px wide** (1240 shell − 48 gutters −
 220 TOC − 56 gap). A Mermaid SVG wider than that is scaled down to fit, and
 past roughly 1200px natural width the labels stop being readable. An audit of
-all 51 lesson diagrams once found 14 rendering below 0.75 scale, the worst at 0.41.
+all lesson diagrams once found 14 rendering below 0.75 scale, the worst at 0.41.
 
 Rules that keep diagrams readable:
 - **`flowchart LR` only for chains of about four boxes.** Longer pipelines go
@@ -308,10 +358,11 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 52 diagrams render and are framed, 0 raw mermaid
-blocks, all 22 lessons emit sections in template order with ids
-`meaning/diagram/layers/example/purpose/principles/check/client`, prev/next
-walks 1→22 and ends at the Decision Guide, 752 internal links and all 202
+Then against `npm run preview`: 54 diagrams render and are framed, 0 raw mermaid
+blocks, all 23 lessons emit sections in template order with ids
+`meaning/diagram/layers/example/purpose/principles/check/client` (Tomato without
+`principles` — see above), prev/next
+walks 1→23 and ends at the Decision Guide, 741 internal links and all 209
 search entries resolve, axe reports 0 WCAG 2.1 AA violations on every page type
 (including the open palette and the answered quiz), and no page overflows
 horizontally at 390/820/1440px.
@@ -321,7 +372,7 @@ analogies and headings it carries each section's prose (first 1200 chars),
 attached to that section's entry so a hit on "idempotent" lands on the section
 discussing it, with a highlighted snippet. `src/lib/markdown-text.ts` strips
 markdown and drops ```mermaid fences — indexing diagram source would surface
-matches on node ids like `OP1`. The index is ~449KB (~92KB gzipped) and is
+matches on node ids like `OP1`. The index is ~460KB (~94KB gzipped) and is
 fetched lazily on first open; `MAX_TEXT` in that file caps how much of each
 section is carried. Title and heading hits always outrank body hits,
 and at most 3 results come from any one page.

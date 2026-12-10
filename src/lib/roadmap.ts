@@ -56,8 +56,8 @@ export interface RoadmapIntro {
 export async function getRoadmapDiagram(): Promise<string> {
   const entry = await getEntry('pages', 'roadmap');
   // The fence plus its **Explanation:** paragraph — rehype-diagram-frames
-  // absorbs that paragraph into the diagram frame, which is how the other 50
-  // diagrams on the site are presented.
+  // absorbs that paragraph into the diagram frame, which is how every other
+  // diagram on the site is presented.
   const fence = (entry?.body ?? '').match(/^```mermaid\n[\s\S]+?\n```\n\n\*\*Explanation:\*\*[\s\S]+?(?=\n\n)/m);
   if (!fence) {
     throw new Error(

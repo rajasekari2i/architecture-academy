@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArchCard from '@/components/ui/ArchCard.astro';
 import ProgressController from '@/components/lesson/ProgressController.astro';
-import { getArchitectures, getLevels, TOTAL_LESSONS } from '@/lib/architectures';
+import { getArchitectures, getLevels } from '@/lib/architectures';
 
 const all = await getArchitectures();
 const levels = await getLevels();
@@ -15,14 +15,14 @@ const filters = [
 
 <BaseLayout
   title="Architecture types"
-  description="All 22 architecture styles — meaning, diagrams, real-world examples, use cases and a ready client explanation in every lesson."
+  description={`All ${all.length} architecture styles — meaning, diagrams, real-world examples, use cases and a ready client explanation in every lesson.`}
   current="architectures"
 >
   <section class="hero dots">
     <div class="glow" aria-hidden="true"></div>
     <div class="shell inner">
       <p class="eyebrow">Architecture types</p>
-      <h1>{TOTAL_LESSONS} architectures, <span class="emph">one lesson each.</span></h1>
+      <h1>{all.length} architectures, <span class="emph">one lesson each.</span></h1>
       <p class="lede">
         Meaning, diagrams, a real-world example, use cases and a ready client
         explanation — in every lesson.
@@ -57,7 +57,7 @@ const filters = [
         ))}
       </div>
       <p class="count" aria-live="polite">
-        Showing <span data-count>{all.length}</span> of {TOTAL_LESSONS}
+        Showing <span data-count>{all.length}</span> of {all.length}
       </p>
     </div>
 
@@ -70,7 +70,7 @@ const filters = [
     </p>
   </section>
 
-  <ProgressController />
+  <ProgressController total={all.length} />
 </BaseLayout>
 
 <style>
