@@ -73,8 +73,17 @@ const qualities = [
               <span class="dot pulse" aria-hidden="true"></span>Live diagram
             </span>
           </div>
-          <div class="preview__body">
-            <svg viewBox="0 0 640 170" role="img" aria-label="A simplified ports-and-adapters diagram: three driving adapters call a protected core, which reaches three driven adapters through output ports." class="preview__svg">
+          <!-- overflow-x: auto with a 560px-min SVG makes this a scrollable
+               region below ~600px. Same treatment as .diagram__scroll and
+               .table-scroll: the container carries the role, name and tab stop,
+               and the SVG inside becomes presentational. -->
+          <div
+            class="preview__body"
+            role="img"
+            tabindex="0"
+            aria-label="A simplified ports-and-adapters diagram: three driving adapters call a protected core, which reaches three driven adapters through output ports."
+          >
+            <svg viewBox="0 0 640 170" aria-hidden="true" class="preview__svg">
               <g class="flow" stroke="var(--accent-soft)" stroke-width="1.4" fill="none">
                 <path d="M118 42 C170 42 180 85 232 85" />
                 <path d="M118 85 H232" />

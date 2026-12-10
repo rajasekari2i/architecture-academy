@@ -166,7 +166,20 @@ const links = [
     .nav::-webkit-scrollbar { display: none; }
     .nav a { padding: 8px 12px; min-height: 36px; display: inline-flex; align-items: center; }
 
-    .search-label { display: none; }
+    /* Hide the label visually, not from assistive tech: `display: none` left
+       the button with only an aria-hidden icon and so no accessible name at
+       all (axe button-name, critical). An aria-label is the wrong fix here —
+       it would stop containing the wider viewport's visible "Search lessons
+       ⌘K" and trip label-content-name-mismatch instead. */
+    .search-label {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .search-trigger kbd { display: none; }
     .search-trigger { padding: 0 10px; min-height: 40px; }
     .cta { padding: 0 14px; min-height: 40px; }
