@@ -27,16 +27,14 @@ the approved design at build time. Never duplicate lesson prose into a
 component.
 
 Nothing enforces that order, or that all seven are present — numbering and ids
-are computed from whatever H2s a file actually has. 22 lessons carry all seven.
-**`08-tomato.md` carries six: it has no `## Design principles`**, so it renders
-07 sections instead of 08 and its rail has no *Design principles* entry. That is
-the file as supplied; `content/` is the source of truth and site code does not
-edit it.
+are computed from whatever H2s a file actually has. All 23 carry all seven;
+`08-tomato.md` arrived with six and had its *Design principles* written from the
+eight implementation guidelines in the source article.
 
 `Design principles` was added after the original build, on request, sourced
 from the GeeksforGeeks monolithic-architecture article and then written
 per-architecture. The other five sections were then deepened across all 23
-lessons except Tomato (roughly 2.5x), using a consistent shape per section type — "The
+lessons (roughly 2.5x), using a consistent shape per section type — "The
 problem it solves" in *What it means*, "What to notice" under the diagram,
 "Why this matters" under *Layer-by-layer*, a second worked example, and
 "Signs it is working / signs of strain" closing *Purpose & use cases*. Keep
@@ -369,8 +367,7 @@ npm run build:clean && npx astro check   # 0 errors
 ```
 Then against `npm run preview`: 55 diagrams render and are framed, 0 raw mermaid
 blocks, all 23 lessons emit sections in template order with ids
-`meaning/diagram/layers/example/purpose/principles/check/client` (Tomato without
-`principles` — see above), prev/next
+`meaning/diagram/layers/example/purpose/principles/check/client`, prev/next
 walks 1→23 and ends at the Decision Guide, 741 internal links and all 209
 search entries resolve, axe reports 0 WCAG 2.1 AA violations on every page type
 (including the open palette and the answered quiz), and no page overflows

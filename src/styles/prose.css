@@ -49,6 +49,11 @@
   border: 1px solid var(--hair-2);
   background: var(--wash-1);
   color: var(--accent-pale);
+  /* An identifier like `cartService.calculateCartTotal(cart)` is one
+     unbreakable word to the line-breaker: at 360px it measured 338px in a
+     312px column and scrolled the whole page sideways. Break inside it only
+     when there is no other option — short names still wrap normally. */
+  overflow-wrap: anywhere;
 }
 
 /* --- fenced code (non-mermaid) --- */
