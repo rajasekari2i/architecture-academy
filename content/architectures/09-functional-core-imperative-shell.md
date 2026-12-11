@@ -21,25 +21,41 @@ Think of a **restaurant kitchen**. The chef (core) looks at the ingredients on t
 It is a close cousin of Hexagonal: both keep the business logic away from technology. Functional Core goes one step further and keeps the logic away from **side effects** altogether.
 
 ## Architecture diagram
-```mermaid
-flowchart TB
-    subgraph SHELL["Imperative shell — does things"]
-        IN["Web request / scheduled job"]
-        LOAD["Load data: database, APIs, current time"]
-        DO["Carry out the decision: save, send email, charge card"]
-    end
-    subgraph CORE["Functional core — decides"]
-        F1["calculatePrice(cart, offers, date)"]
-        F2["checkEligibility(customer, rules)"]
-        F3["decideNextSteps(order) → list of actions"]
-    end
-    IN --> LOAD --> CORE
-    CORE -- "a decision, as plain data" --> DO
-```
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" class="rings" role="img" aria-label="Two concentric circles. The outer ring is the imperative shell; the inner circle is the functional core, holding pricing and discount rules, eligibility checks and what to do next. A double-headed arrow between them is labelled plain data in, decision out. Four arrows leave the shell outward to the database, web and APIs, the clock and random numbers, and email and payments.">
+<circle class="rings__band" data-depth="1" cx="250" cy="235" r="205" />
+<circle class="rings__centre" cx="250" cy="235" r="128" />
+<text class="rings__ring" x="250" y="60" text-anchor="middle">Imperative shell</text>
+<text class="rings__sub" x="250" y="79" text-anchor="middle">does things — no decisions</text>
+<text class="rings__core" x="250" y="196" text-anchor="middle">Functional core</text>
+<text class="rings__coresub" x="250" y="224" text-anchor="middle">Pricing &amp; discount rules</text>
+<text class="rings__coresub" x="250" y="244" text-anchor="middle">Eligibility checks</text>
+<text class="rings__coresub" x="250" y="264" text-anchor="middle">What to do next</text>
+<text class="rings__coresub" x="250" y="292" text-anchor="middle">pure — decides, never acts</text>
+<path class="rings__arrow" d="M392 196 L336 216" marker-end="url(#fcis-head)" />
+<path class="rings__arrow" d="M336 268 L392 248" marker-end="url(#fcis-head)" />
+<text class="rings__sub" x="404" y="196" text-anchor="start">plain data in</text>
+<text class="rings__sub" x="404" y="262" text-anchor="start">decision out, as data</text>
+<path class="rings__arrow" d="M441 142 L556 104" marker-end="url(#fcis-head)" />
+<text class="rings__sub" x="566" y="108" text-anchor="start">Database</text>
+<path class="rings__arrow" d="M455 185 L556 166" marker-end="url(#fcis-head)" />
+<text class="rings__sub" x="566" y="170" text-anchor="start">Web &amp; third-party APIs</text>
+<path class="rings__arrow" d="M455 285 L556 304" marker-end="url(#fcis-head)" />
+<text class="rings__sub" x="566" y="308" text-anchor="start">Clock &amp; random numbers</text>
+<path class="rings__arrow" d="M441 328 L556 366" marker-end="url(#fcis-head)" />
+<text class="rings__sub" x="566" y="370" text-anchor="start">Email, SMS, payments</text>
+<defs><marker id="fcis-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="rings__head" d="M0 0 L10 5 L0 10 z" /></marker></defs>
+</svg>
+
 **Explanation:**
-- The **shell** gathers everything the core needs, including things that change, like "today's date".
-- The **core** receives plain values, applies the business rules, and returns a **decision as data** — for example "charge ₹1,240, send a confirmation email, reserve 2 items".
-- The shell then **executes** that decision. The core never touches the outside world, so it can't fail because a server is slow.
+- The **functional core** is the centre. It holds the rules — pricing, discounts, eligibility, what to do next — as pure calculations. Same inputs, same answer, every time.
+- The **imperative shell** is the ring around it. Everything that touches the outside world lives here, and only here: the database, other services, the clock, random numbers, email, payments.
+- The two arrows between them are the whole contract: **plain data goes in, a decision comes out as data**. For example "charge ₹1,240, apply WELCOME10, reserve 2 items".
+- The arrows leaving the ring all point **outward**. Nothing outside ever reaches in. The core cannot fail because a server was slow, because it never calls one.
+
+**What to notice:**
+- **It is a ring, not a pipeline.** The core is not step 2 of 3 — it is a region of your codebase surrounded by another region. Any shell code may call the core; no core code may call the shell.
+- **The clock and random numbers sit outside with the database.** That surprises people. `now()` and `random()` make a function impure for exactly the same reason a network call does: it can return a different answer each time. The shell reads them and passes them in as ordinary values.
+- **The core produces a decision, not an effect.** It returns "charge this much" — it does not charge. That is what makes it testable without mocks, and what makes the decision reviewable before anything irreversible happens.
 
 ## Layer-by-layer: one checkout, step by step
 ```mermaid
@@ -55,7 +71,17 @@ sequenceDiagram
     S->>P: Charge 1240
     S->>DB: Save order and reservations
 ```
-**Explanation:** Every business rule — discounts, limits, eligibility — lives in `decideCheckout`. Testing it needs no database, mocks or network: pass in a cart and a date, check the answer. Thousands of rule tests can run in seconds. Only a handful of slower tests are needed for the shell.
+**Explanation:** Read it as three phases, always in this order.
+
+**1. Gather (shell).** The checkout handler loads everything the decision could possibly need: the cart, the customer, today's offers, and — easy to forget — **today's date**. The core cannot look the date up for itself, so the shell reads the clock and passes it in as just another value. Nothing has been decided yet.
+
+**2. Decide (core).** `decideCheckout(cart, offers, customer, today)` runs every business rule: which discounts apply and in what order, whether the customer is eligible, whether stock can be reserved, what the total comes to. It returns a **decision as plain data** — `{ total: 1240, applied: ["WELCOME10"], reserve: [2 items], email: "confirmation" }`. It has charged nothing, saved nothing and sent nothing.
+
+**3. Carry out (shell).** The shell takes that decision and executes it: charge the card, save the order, reserve the stock, queue the email. It makes no judgements of its own — if it ever has to decide something, that rule belongs back in the core.
+
+**Why this matters:** the split is what makes the hard part cheap to test. Every pricing rule, every edge case — expired offer, ineligible customer, stock just run out — is a function call with a plain argument and a plain answer. No database, no mocks, no network, no waiting. Thousands of those run in seconds, so you can afford to test combinations you would otherwise never cover. The shell still needs tests, but far fewer: it has no rules to get wrong, only wiring.
+
+**The honest catch:** step 2 must be able to decide everything in one pass. If the rules need to go back out mid-decision — "ask the credit bureau, then decide, then check stock, then decide again" — the shell starts to grow its own logic, and the boundary blurs. Where that happens, split into two decide-and-act rounds rather than letting the core reach out.
 
 ## Real-world example (in plain words)
 The pattern is built into popular tools many developers already use:
@@ -77,4 +103,24 @@ The pattern is built into popular tools many developers already use:
 - Teams unfamiliar with the idea of pure functions, without time to learn it.
 
 ## How to explain it to a client
-> "We keep every business decision — prices, discounts, eligibility — as pure calculations that never touch databases or outside services. That makes your rules very easy to test and change safely: when a rule changes, we update one place and re-check every scenario in seconds."
+**The situation.** Your client runs a motor insurance business. Pricing changes often — a new regulation, a new no-claims band, a city-level loading — and every change is slow and frightening, because nobody can say with confidence what else it affects. The last rate change took three weeks and still produced two wrong quotes in the first week.
+
+**What to say:**
+
+> "Think about how a quote actually gets produced in your office today. Someone pulls the customer's file, looks up the current rate table, checks the date, and then — the part that matters — **works out the premium**. Only after that do they save the quote and email it.
+>
+> We build the software the same way, and we keep those two jobs strictly apart.
+>
+> In the middle sits the **calculation**: age bands, vehicle class, claims history, city loading, the new regulation. It is pure arithmetic and rules. It does not know what a database is, it cannot send an email, and it cannot look up today's date — it is simply handed the date along with everything else.
+>
+> Around it sits the **plumbing**: fetching the customer record, reading the rate table, saving the quote, sending the email, taking the payment. That part does no thinking at all.
+>
+> Here is why that matters to you. Because the calculation is separate and self-contained, we can run it through **every scenario you have ever seen — thousands of them — in a few seconds**, on a laptop, before anything is released. When the regulator changes a band next quarter, we change it in one place and immediately show you what happens to a 23-year-old in Pune with one claim, and to every other combination you care about. You see the effect before a single customer does.
+>
+> That is what turns a three-week rate change into a two-day one, and it is what stops the wrong quote going out."
+
+**If she asks "why can't we do that already?"** — "Because today the calculation and the plumbing are tangled together. To test a pricing rule you have to stand up a database, create a fake customer, and run the whole quote journey. That is slow, so it gets done for a handful of cases rather than thousands — and the cases nobody tested are exactly where the wrong quotes come from."
+
+**If she asks "is this a rewrite?"** — "No. We pull the calculation out of one journey at a time, starting with the one that changes most — motor pricing. The screens and the database stay exactly as they are. After the first one you will already see the difference in how fast we can answer 'what would this rule change do?'"
+
+**If she asks "what does it cost us?"** — "A little more structure up front, and it is genuinely the wrong trade for simple screens that only save a form. It pays for itself wherever there is something to *decide*. For a pricing engine that regulators keep moving, it pays for itself on the first rate change."

@@ -185,12 +185,12 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 62 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 61 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **62 diagrams**, all Mermaid — two per lesson, one on the
+The site renders **62 diagrams** — 61 Mermaid plus 1 hand-authored SVG — two per lesson, one on the
 roadmap and two on the decision guide, plus the extra `###` panels on
 MVC/MVP/MVVM (3) and Tomato (2):
 two per lesson, one on the decision guide,
@@ -262,24 +262,31 @@ than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
 size. That is the pre-existing mobile trade-off and is deliberate: raising it
 buys readability at the cost of much more scrolling.
 
-**No diagram is hand-authored inline SVG any more.** An earlier revision had
-five — Onion, Clean, Vertical Slice, Space-Based and Tomato — because Mermaid
-lays nodes out but does not let you place them, so it cannot draw concentric
-rings, one box *overlapping* four others, or a band spanning the full width
-beneath two columns. The content pack replaced all five with Mermaid.
+**One diagram is hand-authored inline SVG: Functional Core, Imperative Shell.**
+It is two concentric circles — the functional core inside the imperative shell,
+with arrows leaving the ring outward to the database, APIs, the clock and
+email. Mermaid lays nodes out but does not let you place them, so it cannot
+draw concentric rings at all; the Mermaid version was a `flowchart TB` that
+read as a pipeline (step 1 → step 2 → step 3), which is exactly what the
+*Architecture diagram* section is not supposed to be. Drawn from the diagram in
+Javier Gonzalez's write-up of the pattern.
 
-The machinery is still in place and still works, because it is general and
-costs nothing idle: `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block
-in markdown into real hast elements so `rehype-diagram-frames` frames it like
-any other diagram, and `.rings` / `.slices` / `.space` / `.tomato` in
-`lesson.css` colour them from the design tokens. Those class blocks are
-currently unused — leave them or delete them together, but do not delete the
-plugin: a future structural diagram will need it. Two markdown rules apply when
-writing one: **no blank line inside the SVG** (a blank line ends the HTML block
-and the rest becomes stray paragraphs) and **a blank line after `</svg>`**
-(without it the following `**Explanation:**` is swallowed and the plugin
-throws). In `.slices`, paint order is document order. Double-headed arrows need
-`orient="auto-start-reverse"`.
+Four others were inline SVG before the 28-lesson pack — Onion, Clean, Vertical
+Slice and Space-Based — for the same reason: concentric rings, one box
+*overlapping* four others, or three sub-boxes nested inside each of three
+units. The pack replaced those four with Mermaid. If one of them ever reads as
+a flow rather than a structure, that is the fix to reach for.
+
+`src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block in markdown into
+real hast elements so `rehype-diagram-frames` frames it like any other diagram,
+and `.rings` / `.slices` / `.space` / `.tomato` in `lesson.css` colour them from
+the design tokens, so no colour is hardcoded. Only `.rings` is in use today;
+the other three class blocks are dormant — leave them, they cost nothing and
+document the shapes. Two markdown rules apply: **no blank line inside the SVG**
+(a blank line ends the HTML block and the rest becomes stray paragraphs) and
+**a blank line after `</svg>`** (without it the following `**Explanation:**` is
+swallowed and the plugin throws). In `.slices`, paint order is document order.
+Double-headed arrows need `orient="auto-start-reverse"`.
 
 `05-hexagonal.md` is the only lesson using a Mermaid `classDef`. Its core is a
 hexagon node (`{{ }}`) with the palette's accent values written out literally,
