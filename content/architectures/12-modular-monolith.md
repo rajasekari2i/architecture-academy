@@ -20,8 +20,7 @@ Think of an **apartment building**: one building, one address, shared lifts and 
 ```mermaid
 flowchart TB
     U["Users"] --> API
-    subgraph API["Single application — one deployment"]
-        direction LR
+    subgraph API["Single application<br>one deployment"]
         subgraph M1["Catalog module"]
             P1["Public API"] --- I1["Internal code"]
         end

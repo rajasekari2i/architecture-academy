@@ -20,7 +20,7 @@ Think of a **library**: the returns-and-issues desk carefully updates who has wh
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     U["User / UI"] -- "Commands: place order" --> CH["Command handlers — business rules"]
     CH --> WDB[("Write database — normalised, consistent")]
     WDB -- "changes / events" --> PROJ["Projector — builds read views"]

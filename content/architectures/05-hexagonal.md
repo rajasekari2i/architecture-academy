@@ -20,7 +20,7 @@ Think of a **laptop**: it has USB-C ports. It doesn't care whether you plug in a
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph DRIVING["Driving side — who uses the app"]
         A1["REST API adapter"]
         A2["Mobile / web UI adapter"]

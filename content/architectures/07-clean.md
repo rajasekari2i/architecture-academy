@@ -41,13 +41,13 @@ flowchart TB
 ## Layer-by-layer: one request crossing the circles
 ```mermaid
 sequenceDiagram
-    participant W as Web framework
-    participant C as Controller - adapter
-    participant U as PlaceOrder use case
-    participant E as Order entity
-    participant G as Gateway interface
-    participant DB as Database implementation
-    participant P as Presenter - adapter
+    participant W as Web
+    participant C as Controller
+    participant U as Use case
+    participant E as Entity
+    participant G as Gateway
+    participant DB as Database
+    participant P as Presenter
     W->>C: HTTP POST /orders
     C->>U: PlaceOrderInput
     U->>E: Create order, validate rules

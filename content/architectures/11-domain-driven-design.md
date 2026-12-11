@@ -18,7 +18,7 @@ A key insight is that the same word means different things in different parts of
 
 ## Architecture diagram — context map
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SALES["Sales context"]
         S1["Order, Cart, Price"]
     end

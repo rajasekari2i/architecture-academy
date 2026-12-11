@@ -33,26 +33,34 @@ flowchart LR
 **Explanation:** The user's click goes to the **Controller**, which updates the **Model** (adds the item to the cart) and selects the **View** to display. The View reads the Model and shows the updated cart.
 
 ## Layer-by-layer: MVC vs MVP vs MVVM
+
+### MVC — Model View Controller
 ```mermaid
 flowchart TB
-    subgraph MVC["MVC — Model View Controller"]
-        C1["Controller"] --> M1["Model"]
-        C1 --> V1["View"]
-        V1 -.reads.-> M1
-    end
-    subgraph MVP["MVP — Model View Presenter"]
-        V2["View: passive"] <--> P2["Presenter"]
-        P2 <--> M2["Model"]
-    end
-    subgraph MVVM["MVVM — Model View ViewModel"]
-        V3["View"] <-- "automatic data binding" --> VM3["ViewModel"]
-        VM3 <--> M3["Model"]
-    end
+    C1["Controller"] --> M1["Model"]
+    C1 --> V1["View"]
+    V1 -.reads.-> M1
 ```
-**Explanation:**
-- **MVC** — common in server-side web frameworks: Ruby on Rails, Django, Spring MVC, ASP.NET MVC.
-- **MVP** — the View is "dumb"; the Presenter tells it exactly what to display. Easy to test. Used in older Android and WinForms apps.
-- **MVVM** — the View is *bound* to the ViewModel: when data changes, the screen updates automatically. Used in Angular, Vue, WPF, and modern Android (Jetpack ViewModel) and iOS (SwiftUI) apps.
+
+**Explanation:** Common in server-side web frameworks: Ruby on Rails, Django, Spring MVC, ASP.NET MVC.
+
+### MVP — Model View Presenter
+```mermaid
+flowchart TB
+    V2["View: passive"] <--> P2["Presenter"]
+    P2 <--> M2["Model"]
+```
+
+**Explanation:** The View is "dumb"; the Presenter tells it exactly what to display. Easy to test. Used in older Android and WinForms apps.
+
+### MVVM — Model View ViewModel
+```mermaid
+flowchart TB
+    V3["View"] <-- "automatic data binding" --> VM3["ViewModel"]
+    VM3 <--> M3["Model"]
+```
+
+**Explanation:** The View is *bound* to the ViewModel: when data changes, the screen updates automatically. Used in Angular, Vue, WPF, and modern Android (Jetpack ViewModel) and iOS (SwiftUI) apps.
 
 ## Real-world example (in plain words)
 On a **shopping website**, when you change the quantity of an item in your cart, the ViewModel recalculates the total and the screen updates instantly — without the page reloading. The Model holds the cart data; the View is the cart page you see.

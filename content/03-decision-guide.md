@@ -28,28 +28,34 @@ There is no "best" architecture — only the **best fit for a particular busines
 ## Step 2 — Use the decision flow
 ```mermaid
 flowchart TD
-    Q1{"New product or MVP, small team?"} -- Yes --> R1["Monolith or Modular Monolith, Layered or Clean inside"]
-    Q1 -- No --> Q2{"Many teams needing independent releases?"}
-    Q2 -- Yes --> Q6{"A handful of business areas, each with its own screens?"}
-    Q6 -- Yes --> R7["Self-Contained Systems + DDD"]
-    Q6 -- No --> Q3{"Clear business boundaries and strong DevOps?"}
-    Q3 -- Yes --> R2["Microservices + Event-Driven, DDD for boundaries"]
-    Q3 -- No --> R3["Modular Monolith first, use DDD to find boundaries"]
+    Q1{"New product or MVP, small team?"} -- Yes --> R1["Monolith or<br>Modular Monolith,<br>Layered or Clean inside"]
+    Q1 -- No --> Q2{"Many teams needing<br>independent releases?"}
+    Q2 -- Yes --> Q6{"A handful of business areas,<br>each with its own screens?"}
+    Q6 -- Yes --> R7["Self-Contained<br>Systems + DDD"]
+    Q6 -- No --> Q3{"Clear business boundaries<br>and strong DevOps?"}
+    Q3 -- Yes --> R2["Microservices +<br>Event-Driven,<br>DDD for boundaries"]
+    Q3 -- No --> R3["Modular Monolith first,<br>use DDD to<br>find boundaries"]
     Q2 -- No --> Q4{"Complex business rules?"}
-    Q4 -- Yes --> Q5{"Expect to swap vendors or support many channels?"}
-    Q5 -- Yes --> R4["Hexagonal, Onion or Clean + DDD"]
-    Q5 -- No --> R6["Tomato + Functional Core + DDD"]
+    Q4 -- Yes --> Q5{"Expect to swap vendors<br>or support many channels?"}
+    Q5 -- Yes --> R4["Hexagonal, Onion<br>or Clean + DDD"]
+    Q5 -- No --> R6["Tomato +<br>Functional Core + DDD"]
     Q4 -- No --> R5["Layered architecture"]
-    R1 & R2 & R3 & R4 & R5 & R6 & R7 --> ADD{"Special needs?"}
-    ADD --> X1["Audit history: add Event Sourcing"]
-    ADD --> X2["Heavy reads: add CQRS"]
-    ADD --> X3["Spiky traffic: add Serverless or Space-Based"]
-    ADD --> X4["Custom features per client: add Microkernel"]
-    ADD --> X5["Data processing: add Pipe and Filter"]
-    ADD --> X6["Outages must not hit all users: add Cell-Based"]
-    ADD --> X7["AI answers from company documents: add RAG"]
-    ADD --> X8["AI carrying out multi-step tasks: add Agentic AI"]
 ```
+**Then add for special needs:**
+```mermaid
+flowchart LR
+    ADD{"Special needs?"} --> X1["Audit history:<br>add Event Sourcing"]
+    ADD --> X2["Heavy reads:<br>add CQRS"]
+    ADD --> X3["Spiky traffic: add<br>Serverless or Space-Based"]
+    ADD --> X4["Custom features per client:<br>add Microkernel"]
+    ADD --> X5["Data processing:<br>add Pipe and Filter"]
+    ADD --> X6["Outages must not hit<br>all users: add Cell-Based"]
+    ADD --> X7["AI answers from company<br>documents: add RAG"]
+    ADD --> X8["AI carrying out multi-step<br>tasks: add Agentic AI"]
+```
+
+**Explanation:** Any of the seven main shapes above can take one or more of these additions. They are not alternatives to it — they are layered on top where the business has that specific need.
+
 **How to read it:** first choose the **main shape** of the system (top half), then **add specialised styles** where the business has a specific need (bottom half). Real systems combine several styles.
 
 ## Step 3 — Match common businesses to architectures

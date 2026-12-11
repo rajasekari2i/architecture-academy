@@ -9,21 +9,21 @@ Learn architectures in this order. Each level builds on the previous one, just l
 
 ```mermaid
 flowchart TD
-    START(["Start here: What is Architecture?"]) --> L1
+    START(["Start here:<br>What is Architecture?"]) --> L1
     subgraph L1["Level 1 — Foundations"]
-        A1["Monolithic"] --> A2["Client-Server"] --> A3["Layered / N-Tier"] --> A4["MVC / MVP / MVVM"]
+        A1["Monolithic"] --> A2["Client-Server"] --> A3["Layered /<br>N-Tier"] --> A4["MVC / MVP<br>MVVM"]
     end
     L1 --> L2
     subgraph L2["Level 2 — Protecting the business core"]
-        B1["Hexagonal"] --> B2["Onion"] --> B3["Clean"] --> B5["Tomato"] --> B6["Functional Core, Imperative Shell"] --> B4["Vertical Slice"]
+        B1["Hexagonal"] --> B2["Onion"] --> B3["Clean"] --> B5["Tomato"] --> B6["Functional Core,<br>Imperative Shell"] --> B4["Vertical Slice"]
     end
     L2 --> L3
     subgraph L3["Level 3 — Thinking in business domains"]
-        C1["Domain-Driven Design"] --> C2["Modular Monolith"] --> C3["Microkernel / Plugin"]
+        C1["Domain-Driven<br>Design"] --> C2["Modular Monolith"] --> C3["Microkernel / Plugin"]
     end
     L3 --> L4
     subgraph L4["Level 4 — Distributed systems"]
-        D1["Service-Oriented Architecture"] --> D2["Microservices"] --> D6["Self-Contained Systems"] --> D3["Micro-frontends"] --> D4["Serverless"] --> D5["Broker"]
+        D1["Service-Oriented<br>Architecture"] --> D2["Microservices"] --> D6["Self-Contained<br>Systems"] --> D3["Micro-frontends"] --> D4["Serverless"] --> D5["Broker"]
     end
     L4 --> L5
     subgraph L5["Level 5 — Events and data flow"]
@@ -37,7 +37,7 @@ flowchart TD
     subgraph L7["Level 7 — AI-era architectures"]
         G1["RAG"] --> G2["Agentic AI"]
     end
-    L7 --> FINISH(["Finish: Decision Guide — choose and explain"])
+    L7 --> FINISH(["Finish: Decision Guide<br>choose and explain"])
 ```
 
 **Explanation:** Read it top to bottom. Each box is one lesson and each level is a group of lessons that answer the same question; the arrow out of a level means its limit is what the next level exists to fix. Level 1 gives you the shapes most software already has, Level 2 protects the business rules from the technology around them — and asks how much of that protection is worth paying for, Level 3 splits a system along business lines, Level 4 splits it across machines, Level 5 changes how it moves data, Level 6 handles the loads and failures the earlier levels cannot, and Level 7 adds the AI features clients now ask for on top of all of it. You finish at the Decision Guide, where you choose between them for a real business.

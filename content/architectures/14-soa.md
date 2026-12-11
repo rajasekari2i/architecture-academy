@@ -39,7 +39,7 @@ flowchart TB
 
 ## Layer-by-layer: what the ESB does
 ```mermaid
-flowchart LR
+flowchart TB
     IN["Incoming request: XML / SOAP"] --> R["1. Route to the right service"]
     R --> T["2. Transform data format"]
     T --> P["3. Convert protocol: HTTP to MQ"]

@@ -18,7 +18,7 @@ Think of a **water purifier**: water passes through a sediment filter, then a ca
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     SRC["Source: raw data"] -- pipe --> F1["Filter 1: validate"]
     F1 -- pipe --> F2["Filter 2: clean"]
     F2 -- pipe --> F3["Filter 3: transform"]
@@ -33,7 +33,7 @@ flowchart LR
 
 ## Layer-by-layer: a video upload pipeline
 ```mermaid
-flowchart LR
+flowchart TB
     UP["Creator uploads video"] --> V["Check format and size"]
     V --> T["Transcode to 1080p, 720p, 480p"]
     T --> TH["Generate thumbnails"]

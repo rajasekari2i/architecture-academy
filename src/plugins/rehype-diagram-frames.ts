@@ -112,6 +112,17 @@ export function rehypeDiagramFrames() {
           ? `Diagram: ${heading}. The explanation below describes it in words.`
           : 'Diagram. The explanation below describes it in words.';
 
+        // The diagram's natural width, handed to CSS as --dw so a wide diagram
+        // can scroll inside its frame rather than being squeezed into the
+        // ~874px article column until its labels stop being readable. Narrow
+        // diagrams are unaffected: --dw is their own width, so the floor is a
+        // no-op. See `.diagram__scroll > svg` in lesson.css.
+        const viewBox = String(svg.properties?.viewBox ?? '');
+        const naturalWidth = Number(viewBox.split(/\s+/)[2]);
+        const widthVar = Number.isFinite(naturalWidth) && naturalWidth > 0
+          ? `--dw:${Math.round(naturalWidth)}px`
+          : undefined;
+
         const frame: ElementContent[] = [
           {
             type: 'element',
@@ -126,6 +137,7 @@ export function rehypeDiagramFrames() {
                   role: 'img',
                   'aria-label': label,
                   tabindex: '0',
+                  ...(widthVar ? { style: widthVar } : {}),
                 },
                 children: [svg],
               },

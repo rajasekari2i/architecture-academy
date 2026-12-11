@@ -21,8 +21,8 @@ Think of a **ship's watertight compartments** (the "bulkhead" idea). If one comp
 ## Architecture diagram
 ```mermaid
 flowchart TB
-    U["Users"] --> R["Cell router — thin, very reliable"]
-    CP["Control plane — creates cells, assigns users"] -.-> R
+    U["Users"] --> R["Cell router<br>thin, very reliable"]
+    CP["Control plane<br>creates cells,<br>assigns users"] -.-> R
     R --> C1
     R --> C2
     R --> C3

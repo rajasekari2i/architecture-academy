@@ -69,7 +69,7 @@ npm run dev     # http://localhost:4321
 > `npm run clean` first — otherwise the cached HTML is reused and your change
 > appears to do nothing. This affects `astro dev` too, so restart it afterwards.
 > A cold build takes about 4s. `npm run diagrams` takes ~30s, because that is
-> the one command that renders all 58 Mermaid diagrams in headless Chromium.
+> the one command that renders all 62 Mermaid diagrams in headless Chromium.
 
 ## How it is put together
 
@@ -137,7 +137,7 @@ and a thinner lesson will read as a stub beside its neighbours.
   and by readers without JS, and no build server needs a browser. Total JS
   shipped: about 4.7 KB. Edit a diagram and you must run `npm run diagrams` and
   commit the result — the build fails loudly rather than shipping a stale one.
-- **All 58 diagrams are Mermaid.** (Five were hand-authored SVG before the 28-lesson pack.)
+- **All 62 diagrams are Mermaid.** (Five were hand-authored SVG before the 28-lesson pack.)
   Mermaid lays nodes out rather than letting you place them, so it cannot draw
   concentric rings, one box overlapping another, or a layout that routes a path
   around the outside of the diagram.
@@ -153,7 +153,7 @@ real bugs here.
 npm run build:clean && npm run check     # expect 0 errors, 0 warnings, 0 hints
 ```
 
-Then against `npm run preview`: 58 diagrams render and are framed with 0 raw
+Then against `npm run preview`: 62 diagrams render and are framed with 0 raw
 mermaid blocks, all 28 lessons emit their sections in template order, prev/next
 walks 1 → 28 and ends at the decision guide, every internal link and anchor
 resolves, axe-core reports 0 WCAG 2.1 AA violations on every page type, and no

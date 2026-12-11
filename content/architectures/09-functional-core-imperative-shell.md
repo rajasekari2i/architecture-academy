@@ -22,7 +22,7 @@ It is a close cousin of Hexagonal: both keep the business logic away from techno
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SHELL["Imperative shell — does things"]
         IN["Web request / scheduled job"]
         LOAD["Load data: database, APIs, current time"]

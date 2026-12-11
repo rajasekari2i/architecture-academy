@@ -18,7 +18,7 @@ Think of a **bank passbook** or a **cricket scorecard**: the score isn't just "2
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     CMD["Command: Withdraw 1000"] --> AGG["Account aggregate — checks rules"]
     ES[("Event store — append-only")] -- "replay past events" --> AGG
     AGG -- "append new event: MoneyWithdrawn" --> ES
@@ -40,7 +40,7 @@ flowchart LR
 | 4 | MoneyWithdrawn | −₹1,000 | ₹7,000 |
 
 ```mermaid
-flowchart LR
+flowchart TB
     E1["AccountOpened"] --> E2["Deposited 10000"] --> E3["Withdrew 2000"] --> E4["Withdrew 1000"] --> S["Current balance: 7000"]
     E2 -.->|time travel: state on any past date| T["Balance on 3 March: 10000"]
 ```

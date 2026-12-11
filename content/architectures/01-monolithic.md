@@ -18,7 +18,7 @@ Think of a **department store**: clothes, electronics, groceries and a pharmacy 
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     U["Users: browser / mobile"] --> APP
     subgraph APP["One Application — deployed as a single unit"]
         UI["Web pages / API"]

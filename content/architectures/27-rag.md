@@ -21,7 +21,7 @@ Think of an **open-book exam**. A student who guesses from memory may be wrong. 
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph ING["1. Ingestion — runs in the background"]
         DOCS["Company documents: PDFs, wiki, tickets, policies"] --> CH["Split into small chunks"] --> EM["Convert to embeddings: meaning as numbers"] --> VDB[("Vector database / search index")]
     end

@@ -25,18 +25,18 @@ Think of a **capable new assistant with a company card**. You say "sort out my t
 ## Architecture diagram
 ```mermaid
 flowchart TB
-    G["Goal from user or system"] --> AG
+    G["Goal from<br>user or system"] --> AG
     subgraph AG["Agent"]
-        PL["Plan next step — language model"] --> AC["Act: call a tool"]
+        PL["Plan next step<br>language<br>model"] --> AC["Act: call a tool"]
         AC --> OB["Observe result"] --> PL
     end
-    AC --> T1["Tools: search, APIs, database, email"]
-    AG <--> MEM[("Memory: task history, notes")]
-    GR["Guardrails: allowed tools, limits, permissions"] -.-> AG
-    AG -- "risky step" --> HU["Human approval"]
+    AC --> T1["Tools: search, APIs,<br>database, email"]
+    AG <--> MEM[("Memory:<br>task history, notes")]
+    GR["Guardrails:<br>allowed tools,<br>limits, permissions"] -.-> AG
+    AG -- "risky step" --> HU["Human<br>approval"]
     HU -- "approved / rejected" --> AG
-    AG --> LOG[("Audit log of every action")]
-    AG --> OUT["Result, or hand-off to a person"]
+    AG --> LOG[("Audit log of<br>every action")]
+    AG --> OUT["Result, or<br>hand-off to a person"]
 ```
 **Explanation:**
 - The **language model** decides what to do next; **tools** are how it affects the world. An agent can only do what its tools allow.

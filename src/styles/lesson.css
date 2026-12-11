@@ -74,6 +74,23 @@
     min-width: 480px;
   }
 }
+
+/* A diagram wider than the ~874px article column used to be scaled down to
+   fit, and past roughly 1200px natural width that makes the labels unreadable
+   — an audit once found 21 below 0.75 scale, the worst at 0.30. Most were
+   fixed at source (TB instead of long LR chains, <br> in labels, comparison
+   subgraphs split into ### panels). This is the backstop for the rest, and for
+   whatever a future lesson adds: --dw is the diagram's own width, set by
+   rehype-diagram-frames, so a narrow diagram floors at its natural size and is
+   unaffected, while a wide one renders up to 1400px and scrolls inside its
+   frame instead of shrinking. The frame already has overflow-x: auto and
+   tabindex="0", so the scroll is keyboard-reachable and the page itself never
+   scrolls sideways. */
+@media (min-width: 761px) {
+  .diagram__scroll > svg {
+    min-width: min(var(--dw, 0px), 1400px);
+  }
+}
 @media (max-width: 600px) {
   .diagram__figure { padding: 12px; }
 }

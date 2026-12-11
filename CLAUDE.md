@@ -185,13 +185,14 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 50 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 62 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **58 diagrams**, all Mermaid — two per lesson, one on the
-decision guide and one on the roadmap:
+The site renders **62 diagrams**, all Mermaid — two per lesson, one on the
+roadmap and two on the decision guide, plus the extra `###` panels on
+MVC/MVP/MVVM (3) and Tomato (2):
 two per lesson, one on the decision guide,
 one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
 and N-tier (added from the AlgoMaster client-server article) and two more on
@@ -211,7 +212,7 @@ pulled out by `getRoadmapDiagram()` and run through `renderMarkdownSnippet()`
 other page — `src/lib/markdown-pipeline.ts` is imported both by that renderer
 and by `astro.config.mjs` precisely so the two cannot drift. A diagram rendered
 through a second, slightly different pipeline would be themed or framed
-differently from the other 54, and only an eye would catch it.
+differently from the other 61, and only an eye would catch it.
 
 Two consequences worth knowing:
 
@@ -233,11 +234,33 @@ out side by side. One such diagram once measured **2883px wide, 0.30 scale** in
 the 874px column; an invisible `~~~` edge to force a stack only reached 0.51.
 Split into `###` panels it rendered at 1.00.
 
-The decision-guide flowchart is the widest Mermaid diagram on the site and the
-one to re-measure after any change to its fence — it grew again with the
-Self-Contained Systems branch and the three AI special-needs nodes. `<br>`
-breaks in the `R*` and `X*` labels are the lever; see the measurement in the
-Verification section.
+**Diagram width has a backstop, but fix it at source first.** An audit of the
+28-lesson pack found **21 of 58 diagrams over 1200px**, the worst at 0.30 scale
+in the ~874px article column, with unreadable labels. Three levers, in order of
+preference, all of which leave the wording untouched:
+
+1. **`TB` instead of a long `LR` chain.** This alone took 21 over-wide diagrams
+   down to 9 and changes nothing but the layout axis.
+2. **`<br>` in long node labels.** Label width drives node width, which drives
+   the diagram.
+3. **Split side-by-side comparison subgraphs into `###` panels**, one diagram
+   and one `**Explanation:**` each. MVC/MVP/MVVM (3 panels) and Tomato (2) are
+   the worked examples; the decision guide splits its special-needs fan-out the
+   same way. This is what raises the diagram count above two per lesson.
+
+The backstop is `--dw`: `rehype-diagram-frames` reads each SVG's viewBox and
+sets the natural width as a custom property on `.diagram__scroll`, and
+`lesson.css` floors the rendered width at `min(var(--dw), 1400px)` above 760px.
+A narrow diagram floors at its own width and is unaffected; a wide one renders
+near natural size and scrolls inside its frame instead of shrinking. The frame
+already has `overflow-x: auto` and `tabindex="0"`, so that scroll is
+keyboard-reachable and the page never scrolls sideways. After the source fixes,
+**nothing renders below 0.75 at 1440px** and the worst is 0.95.
+
+On screens below 760px the floor is a flat 480px, so diagrams scroll rather
+than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
+size. That is the pre-existing mobile trade-off and is deliberate: raising it
+buys readability at the cost of much more scrolling.
 
 **No diagram is hand-authored inline SVG any more.** An earlier revision had
 five — Onion, Clean, Vertical Slice, Space-Based and Tomato — because Mermaid
@@ -291,7 +314,7 @@ screens while narrow screens still scroll rather than shrink.
 no diagram JavaScript and the diagrams exist for search engines and no-JS
 readers. Total JS shipped: ~5KB.
 
-**Builds do not render Mermaid — `npm run diagrams` does.** The 50 rendered
+**Builds do not render Mermaid — `npm run diagrams` does.** The 62 rendered
 SVGs live in `diagrams/`, keyed by a hash of the fence text, and are committed.
 `src/plugins/rehype-mermaid-cached.ts` reads them; it only launches a browser
 under `DIAGRAMS_WRITE=1`, which is what `npm run diagrams` sets.
@@ -311,7 +334,7 @@ What this buys and what it costs:
   silently ship the old picture, because the cache is keyed by content.
 - `npm run diagrams` runs `npm run clean` first. It must: without it Astro
   reuses cached markdown and only the changed page re-renders, so the cache
-  comes out with a handful of entries instead of 50. This bit once already.
+  comes out with a handful of entries instead of 62. This bit once already.
 - Mermaid builds element ids as `${prefix}-${index}` and each SVG carries a
   `<style>` scoped to that id. The prefix is derived from the content hash, not
   the position in a render batch, so ids stay unique per page and stable
@@ -356,7 +379,7 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 58 diagrams render and are framed, 0 raw mermaid
+Then against `npm run preview`: 62 diagrams render and are framed, 0 raw mermaid
 blocks, all 28 lessons emit sections in template order with ids
 `meaning/diagram/layers/example/purpose/check/client` (onion and soa add a
 comparison section), prev/next walks 1→28 and ends at the Decision Guide, 825

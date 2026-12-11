@@ -23,7 +23,7 @@ Think of a **market street**. The bakery, the pharmacy and the bookshop each hav
 
 ## Architecture diagram
 ```mermaid
-flowchart LR
+flowchart TB
     U(["Customer's browser"])
     subgraph S1["Catalog SCS — Team A"]
         UI1["Web UI"] --> L1["Logic"] --> D1[("Catalog DB")]

@@ -52,22 +52,29 @@ flowchart LR
 - **Third-party APIs** are wrapped in a small client class, so their quirks don't spread through the business logic.
 
 ## Layer-by-layer: Hexagonal vs Tomato for the same feature
+Both keep the business logic in one place and out of the controller.
+
+### Hexagonal — strict
 ```mermaid
 flowchart TB
-    subgraph HEX["Hexagonal — strict"]
-        H1["Controller adapter"] --> H2["PlaceOrder input port interface"]
-        H2 --> H3["PlaceOrder use case"]
-        H3 --> H4["OrderRepository output port interface"]
-        H4 --> H5["JPA adapter class"]
-        H5 --> H6[("Database")]
-    end
-    subgraph TOM["Tomato — pragmatic"]
-        T1["OrderController"] --> T2["OrderService — business logic"]
-        T2 --> T3["OrderRepository — framework repository"]
-        T3 --> T4[("Database")]
-    end
+    H1["Controller adapter"] --> H2["PlaceOrder<br>input port interface"]
+    H2 --> H3["PlaceOrder use case"]
+    H3 --> H4["OrderRepository<br>output port interface"]
+    H4 --> H5["JPA adapter class"]
+    H5 --> H6[("Database")]
 ```
-**Explanation:** Both keep the business logic in one place and out of the controller. Hexagonal adds interfaces at every boundary so any technology can be swapped. Tomato removes those interfaces where a swap is unlikely, so there are fewer files to write, read and maintain.
+
+**Explanation:** Hexagonal adds interfaces at every boundary so any technology can be swapped.
+
+### Tomato — pragmatic
+```mermaid
+flowchart TB
+    T1["OrderController"] --> T2["OrderService<br>business logic"]
+    T2 --> T3["OrderRepository<br>framework repository"]
+    T3 --> T4[("Database")]
+```
+
+**Explanation:** Tomato removes those interfaces where a swap is unlikely, so there are fewer files to write, read and maintain.
 
 **Testing differs too:** instead of mocking every dependency, Tomato encourages **integration tests with real dependencies**, such as a real database started in a container (tools like Testcontainers). Tests take a little longer but catch the problems that mocks hide.
 

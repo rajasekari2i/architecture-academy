@@ -23,8 +23,8 @@ Think of a **smartphone**. The phone itself does the basics: calls, settings, th
 flowchart TB
     subgraph CORE["Core system"]
         K["Core features"]
-        REG["Plugin registry — knows installed plugins"]
-        CON["Plugin contract — the rules every plugin follows"]
+        REG["Plugin registry<br>knows installed plugins"]
+        CON["Plugin contract<br>the rules every plugin follows"]
     end
     P1["Plugin: GST tax rules"] --> CON
     P2["Plugin: VAT tax rules"] --> CON
