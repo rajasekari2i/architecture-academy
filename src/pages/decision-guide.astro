@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import DecisionWizard from '@/components/decision/DecisionWizard.astro';
+import { QUESTIONS } from '@/lib/recommend';
 import '@/styles/prose.css';
 import '@/styles/lesson.css';
 
@@ -12,7 +13,7 @@ const { Content } = await render(entry);
 
 <BaseLayout
   title="Decision guide"
-  description="Answer five questions about a client's business. Get a recommended combination, the trade-off to mention, and a ready explanation for the client."
+  description={`Answer ${QUESTIONS.length} questions about a client's business. Get a recommended combination, the trade-off to mention, and a ready explanation for the client.`}
   current="decision-guide"
 >
   <section class="hero dots">
@@ -21,7 +22,7 @@ const { Content } = await render(entry);
       <p class="eyebrow">Decision guide</p>
       <h1>Start with the business, <span class="emph">not the technology.</span></h1>
       <p class="lede">
-        Answer five questions about a client’s business. Get a recommended
+        Answer {QUESTIONS.length} questions about a client’s business. Get a recommended
         combination, the trade-off to mention, and a ready explanation for the client.
       </p>
     </div>

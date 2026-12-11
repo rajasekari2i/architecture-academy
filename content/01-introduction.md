@@ -49,16 +49,17 @@ No architecture is best at everything. **Every choice is a trade-off.** Microser
 - **Design** — how individual parts are built inside (the furniture and room layout).
 - **Patterns** — proven, reusable solutions to common problems (standard door or staircase designs).
 
-## Three groups of architecture styles
-The styles in this website fall into three groups:
-1. **Inside one application** — how code is organized (Layered, Hexagonal, Onion, Clean, Tomato, Vertical Slice, MVC).
-2. **How the whole system is split and deployed** — one unit or many (Monolith, Modular Monolith, Microservices, Serverless, SOA).
+## Four groups of architecture styles
+The styles in this website fall into four groups:
+1. **Inside one application** — how code is organized (Layered, Hexagonal, Onion, Clean, Tomato, Functional Core / Imperative Shell, Vertical Slice, MVC).
+2. **How the whole system is split and deployed** — one unit or many (Monolith, Modular Monolith, Self-Contained Systems, Microservices, Serverless, SOA, Cell-Based).
 3. **How parts communicate and handle data** — (Event-Driven, CQRS, Event Sourcing, Pipe and Filter).
+4. **How AI fits into a system** — (RAG, Agentic AI).
 
 Real systems **combine** styles. For example, an online store may use Microservices (deployment), Clean Architecture inside each service (code), and Event-Driven messaging between services (communication).
 
 ## How to use this website
 1. Read this introduction.
-2. Follow the **Roadmap** from Level 1 to Level 6.
+2. Follow the **Roadmap** from Level 1 to Level 7.
 3. For each architecture, read the meaning, study the diagrams, and practise the "How to explain it to a client" section out loud.
 4. Finish with the **Decision Guide** to learn how to match architectures to businesses.

@@ -2,7 +2,7 @@
 
 ![Architecture Academy](public/og-image.png)
 
-**A static course on the 23 major software architecture styles — written so a learner can pick the right one for a business, then explain that choice to a client who is not technical.**
+**A static course on the 28 major software architecture styles — written so a learner can pick the right one for a business, then explain that choice to a client who is not technical.**
 
 </div>
 
@@ -33,11 +33,12 @@ recommends a style from five answers.
 | Level | Theme | Lessons |
 |---|---|---|
 | **1** | Foundations | Monolithic · Client-Server · Layered (N-Tier) · MVC, MVP and MVVM |
-| **2** | Protecting the business core | Hexagonal (Ports and Adapters) · Onion · Clean · Tomato · Vertical Slice |
+| **2** | Protecting the business core | Hexagonal (Ports and Adapters) · Onion · Clean · Tomato · Functional Core / Imperative Shell · Vertical Slice |
 | **3** | Thinking in business domains | Domain-Driven Design · Modular Monolith · Microkernel (Plugin) |
-| **4** | Distributed systems | SOA · Microservices · Micro-frontends · Serverless · Broker |
+| **4** | Distributed systems | SOA · Microservices · Self-Contained Systems · Micro-frontends · Serverless · Broker |
 | **5** | Events and data flow | Event-Driven · CQRS · Event Sourcing · Pipe and Filter |
-| **6** | Specialised and extreme scale | Space-Based · Peer-to-Peer (P2P) |
+| **6** | Specialised and extreme scale | Space-Based · Cell-Based · Peer-to-Peer (P2P) |
+| **7** | AI-era architectures | RAG · Agentic AI |
 
 ## Running it
 
@@ -68,7 +69,7 @@ npm run dev     # http://localhost:4321
 > `npm run clean` first — otherwise the cached HTML is reused and your change
 > appears to do nothing. This affects `astro dev` too, so restart it afterwards.
 > A cold build takes about 4s. `npm run diagrams` takes ~30s, because that is
-> the one command that renders all 50 Mermaid diagrams in headless Chromium.
+> the one command that renders all 58 Mermaid diagrams in headless Chromium.
 
 ## How it is put together
 
@@ -77,7 +78,7 @@ collections in `src/content.config.ts` read it in place through glob loaders.
 Editing a `.md` file updates the site; nothing is copied into `src/`. The same
 goes for `design-reference/` — reference only.
 
-**The lesson layout is derived, not hand-written.** All 23 lessons share an
+**The lesson layout is derived, not hand-written.** All 28 lessons share an
 identical H2 order, and five rehype plugins turn that into the approved design
 at build time, so no lesson prose is ever duplicated into a component:
 
@@ -102,7 +103,7 @@ src/
   layouts/          BaseLayout, LessonLayout
   lib/              collection access, TOC, search index, wizard rules
   plugins/          the five rehype plugins above
-  pages/            7 pages + search.json.ts; [slug].astro emits all 23 lessons
+  pages/            7 pages + search.json.ts; [slug].astro emits all 28 lessons
   styles/           tokens.css is the whole palette
 public/             fonts, icons, the social card
 ```
@@ -122,7 +123,7 @@ There is nothing else to update — every count on the site is derived from the
 collection, so inserting a lesson mid-course needs no code change. If you do
 insert one, renumber the files after it and bump their `order`, but never
 change a slug: saved progress is a set of slugs. Depth matters more than the checklist, though —
-`CLAUDE.md` documents the per-section standard the existing 23 are written to,
+`CLAUDE.md` documents the per-section standard the existing 28 are written to,
 and a thinner lesson will read as a stub beside its neighbours.
 
 ## Decisions worth knowing before you change something
@@ -136,7 +137,7 @@ and a thinner lesson will read as a stub beside its neighbours.
   and by readers without JS, and no build server needs a browser. Total JS
   shipped: about 4.7 KB. Edit a diagram and you must run `npm run diagrams` and
   commit the result — the build fails loudly rather than shipping a stale one.
-- **Onion, Clean, Vertical Slice, Space-Based and Tomato use hand-authored SVG.**
+- **All 58 diagrams are Mermaid.** (Five were hand-authored SVG before the 28-lesson pack.)
   Mermaid lays nodes out rather than letting you place them, so it cannot draw
   concentric rings, one box overlapping another, or a layout that routes a path
   around the outside of the diagram.
@@ -152,9 +153,9 @@ real bugs here.
 npm run build:clean && npm run check     # expect 0 errors, 0 warnings, 0 hints
 ```
 
-Then against `npm run preview`: 55 diagrams render and are framed with 0 raw
-mermaid blocks, all 23 lessons emit their sections in template order, prev/next
-walks 1 → 23 and ends at the decision guide, every internal link and anchor
+Then against `npm run preview`: 58 diagrams render and are framed with 0 raw
+mermaid blocks, all 28 lessons emit their sections in template order, prev/next
+walks 1 → 28 and ends at the decision guide, every internal link and anchor
 resolves, axe-core reports 0 WCAG 2.1 AA violations on every page type, and no
 page scrolls sideways at 390 / 820 / 1440 px.
 

@@ -29,7 +29,13 @@ export interface SearchDoc {
   text?: string;
 }
 
-const STANDALONE: Array<{ slug: string; url: string; title: string; detail: string }> = [
+/** `detail` may be a function so a count can be derived rather than written out. */
+const STANDALONE: Array<{
+  slug: string;
+  url: string;
+  title: string;
+  detail: string | ((ctx: { levels: number }) => string);
+}> = [
   {
     slug: 'introduction',
     url: '/introduction',
@@ -40,7 +46,7 @@ const STANDALONE: Array<{ slug: string; url: string; title: string; detail: stri
     slug: 'roadmap',
     url: '/roadmap',
     title: 'Architecture Learning Roadmap',
-    detail: 'Six levels, in the order that makes each new idea make sense.',
+    detail: ({ levels }) => `${levels} levels, in the order that makes each new idea make sense.`,
   },
   {
     slug: 'decision-guide',
@@ -115,12 +121,14 @@ export async function buildSearchIndex(): Promise<SearchDoc[]> {
 
   // --- the three standalone pages, plus their sections ---
   const pages = await getCollection('pages');
+  const levelCount = new Set(lessons.map((l) => l.data.level)).size;
   for (const meta of STANDALONE) {
+    const detail = typeof meta.detail === 'function' ? meta.detail({ levels: levelCount }) : meta.detail;
     const entry = pages.find((p) => p.data.slug === meta.slug) as
       | CollectionEntry<'pages'>
       | undefined;
 
-    out.push(doc({ kind: 'page', title: meta.title, detail: meta.detail, url: meta.url, badge: 'Page' }));
+    out.push(doc({ kind: 'page', title: meta.title, detail, url: meta.url, badge: 'Page' }));
     if (!entry) continue;
 
     const sections = sectionTextByHeading(entry.body ?? '');

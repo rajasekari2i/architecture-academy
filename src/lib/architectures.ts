@@ -2,15 +2,38 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Architecture = CollectionEntry<'architectures'>;
 
-/** Short labels used by the Architectures page filter chips (from Architectures.dc.html). */
-export const LEVEL_SHORT: Record<number, string> = {
-  1: 'Foundations',
-  2: 'Core',
-  3: 'Domains',
-  4: 'Distributed',
-  5: 'Events and data',
-  6: 'Extreme scale',
+/**
+ * The level table — the single place level metadata is defined.
+ *
+ * `short` is the filter-chip / badge label (from Architectures.dc.html);
+ * `isNew` flags a level new enough to carry the amber "NEW LEVEL" badge on the
+ * roadmap and an amber step on the home preview (Roadmap.dc.html, Main.dc.html).
+ *
+ * The long name is NOT duplicated here: it is `level_name` in each lesson's
+ * frontmatter, so `content/` stays the source of truth for anything a reader
+ * sees as prose. `getLevels()` reads it from there and falls back to it if a
+ * level is missing from this table, so adding Level 8 renders correctly even
+ * before anyone touches this file.
+ */
+export const LEVELS: Record<number, { short: string; isNew?: boolean }> = {
+  1: { short: 'Foundations' },
+  2: { short: 'Core' },
+  3: { short: 'Domains' },
+  4: { short: 'Distributed' },
+  5: { short: 'Events and data' },
+  6: { short: 'Extreme scale' },
+  7: { short: 'AI era', isNew: true },
 };
+
+/** Back-compat shim for call sites that only want the short label. */
+export const LEVEL_SHORT: Record<number, string> = Object.fromEntries(
+  Object.entries(LEVELS).map(([k, v]) => [Number(k), v.short]),
+);
+
+/** True for a level that should carry the amber "NEW LEVEL" treatment. */
+export function isNewLevel(level: number): boolean {
+  return LEVELS[level]?.isNew === true;
+}
 
 /**
  * Lessons that carry the small amber "NEW" label on the roadmap
@@ -20,7 +43,15 @@ export const LEVEL_SHORT: Record<number, string> = {
  * a reader's eye to, so it cannot be derived from the collection. Clear the
  * slug when the lesson stops being news.
  */
-export const NEW_SLUGS: ReadonlySet<string> = new Set(['tomato']);
+export const NEW_SLUGS: ReadonlySet<string> = new Set([
+  'tomato',
+  'functional-core-imperative-shell',
+  'self-contained-systems',
+  'cell-based',
+  'rag',
+  'agentic-ai',
+]);
+
 
 /** Every lesson in roadmap order. */
 export async function getArchitectures(): Promise<Architecture[]> {
@@ -31,9 +62,9 @@ export async function getArchitectures(): Promise<Architecture[]> {
 /**
  * How many lessons the course has.
  *
- * This used to be a hardcoded `TOTAL_LESSONS = 22` — duplicated in
+ * This used to be a hardcoded `TOTAL_LESSONS` constant — duplicated in
  * `lib/progress.ts`, and the thing that had to be edited (twice) the moment a
- * 23rd lesson appeared. Count the collection instead.
+ * lesson count changed. Count the collection instead.
  */
 export async function getTotalLessons(): Promise<number> {
   return (await getCollection('architectures')).length;

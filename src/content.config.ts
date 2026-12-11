@@ -31,7 +31,10 @@ const architectures = defineCollection({
     // No upper bound: an upper bound has to be edited every time a lesson is
     // added, which is exactly how `max(22)` blocked the 23rd one.
     order: z.number().int().min(1),
-    level: z.number().int().min(1).max(6),
+    // No upper bound, for the same reason `order` has none: a cap has to be
+    // edited every time a level is added, which is exactly how max(6) blocked
+    // Level 7 ("AI-era architectures").
+    level: z.number().int().min(1),
     level_name: z.string(),
     category: z.string(),
     one_liner: z.string(),

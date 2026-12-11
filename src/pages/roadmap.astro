@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProgressController from '@/components/lesson/ProgressController.astro';
-import { getArchitectures, getLevels, lessonHref, NEW_SLUGS } from '@/lib/architectures';
+import { getArchitectures, getLevels, lessonHref, isNewLevel, NEW_SLUGS } from '@/lib/architectures';
 import { getRoadmap, getRoadmapDiagram, FINISH_ANCHOR } from '@/lib/roadmap';
 import '@/styles/lesson.css';
 
@@ -78,14 +78,20 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
     {levels.map((lvl) => {
       const c = byLevel.get(lvl.level);
       return (
-        <div class="row" id={c?.anchor}>
+        <div
+          class:list={['row', { 'row--new': isNewLevel(lvl.level) }]}
+          id={c?.anchor}
+        >
           <div class="marker">
             <span class="node">{String(lvl.level).padStart(2, '0')}</span>
             <span class="line" aria-hidden="true"></span>
           </div>
           <div class="body lift">
             <div class="head">
-              <h2>{c?.title ?? lvl.name}</h2>
+              <h2>
+                {c?.title ?? lvl.name}
+                {isNewLevel(lvl.level) && <span class="badge-new">New level</span>}
+              </h2>
               <span class="eyebrow">
                 Level {String(lvl.level).padStart(2, '0')} · {lvl.items.length}{' '}
                 {lvl.items.length === 1 ? 'lesson' : 'lessons'}
@@ -189,7 +195,7 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
   .count { font-family: var(--font-label); font-size: 13px; color: var(--text-1); }
   .ticks {
     list-style: none; margin: 14px 0 14px; padding: 0;
-    display: grid; grid-template-columns: repeat(var(--ticks, 22), 1fr); gap: 3px;
+    display: grid; grid-template-columns: repeat(var(--ticks), 1fr); gap: 3px;
   }
   .ticks li {
     height: 8px; border-radius: 3px;
@@ -263,6 +269,21 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
 
   /* The "NEW" chip from design-reference/Roadmap.dc.html: amber hairline and
      wash, a mono label in --amber, and the brighter --text for the title. */
+  /* Level 7 is amber throughout, per design-reference/Roadmap.dc.html: filled
+     marker with a glow, amber card border, and a "NEW LEVEL" badge. */
+  .row--new .body { border-color: var(--amber-border); }
+  .row--new .node {
+    background: var(--amber); border-color: var(--amber); color: var(--bg);
+    box-shadow: 0 0 24px rgba(255, 181, 71, 0.3);
+  }
+  .row--new .line { background: linear-gradient(180deg, var(--amber), var(--hair)); }
+  .badge-new {
+    margin-left: 8px; vertical-align: middle;
+    font-family: var(--font-label); font-size: 12px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--amber);
+  }
+
   .chip--new {
     border-color: var(--amber-border);
     background: var(--amber-bg);
@@ -313,6 +334,6 @@ const ordered = all.map((a) => ({ slug: a.data.slug, title: a.data.title }));
   @media (max-width: 640px) {
     .row { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
     .body { padding: 18px; }
-    .ticks { grid-template-columns: repeat(var(--ticks-sm, 11), 1fr); }
+    .ticks { grid-template-columns: repeat(var(--ticks-sm), 1fr); }
   }
 </style>

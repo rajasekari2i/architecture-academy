@@ -120,6 +120,18 @@ export const QUIZZES: Quiz[] = [
     wrong: 'Not quite. The cost of an unused interface is files and reading time, not runtime speed — and Tomato never permits business rules in the controller. That separation is the half it keeps.',
   },
   {
+    slug: 'functional-core-imperative-shell',
+    question: "In Functional Core / Imperative Shell, why can the core's decisions be tested without a database, a network or a clock?",
+    options: [
+      'Because the core is written in a functional programming language',
+      'Because the core only decides — it never reads or writes anything, so the same inputs always give the same answer',
+      'Because the shell mocks the database before calling the core',
+    ],
+    answer: 1,
+    correct: 'Correct. The core is pure: no database, no API calls, no clock. You put ingredients in front of the chef and check what they decide — no kitchen required.',
+    wrong: 'Not quite. It is not about the language or about mocking. The core is testable because it performs no side effects at all; the shell does every bit of loading, saving and sending.',
+  },
+  {
     slug: 'vertical-slice',
     question: 'What is the main risk of Vertical Slice Architecture?',
     options: [
@@ -190,6 +202,18 @@ export const QUIZZES: Quiz[] = [
     answer: 1,
     correct: 'Correct. Netflix and Amazon moved to microservices after they were large. Wrong boundaries plus no DevOps produces a distributed monolith.',
     wrong: 'Not quite. Microservices trade code complexity for operational complexity, and a shared database would remove their main benefit entirely.',
+  },
+  {
+    slug: 'self-contained-systems',
+    question: 'A retailer splits its platform into Self-Contained Systems. Search goes down. Why can a customer still place an order?',
+    options: [
+      'Because the order system falls back to a cached copy of search',
+      'Because each SCS has its own UI, logic and database, and integrates mainly through UI links and asynchronous messages rather than synchronous calls',
+      'Because all the systems share one database that stays up',
+    ],
+    answer: 1,
+    correct: 'Correct. Autonomy is the point: each SCS works on its own, so one being down degrades that area rather than stopping the others.',
+    wrong: 'Not quite. Self-Contained Systems share no database and no business code. What keeps ordering alive is that it never makes a synchronous call to search to do its job.',
   },
   {
     slug: 'micro-frontends',
@@ -288,6 +312,18 @@ export const QUIZZES: Quiz[] = [
     wrong: 'Not quite. No database engine is fast enough at that burst, and queueing would not keep latency low. The data grid holds the data in memory instead.',
   },
   {
+    slug: 'cell-based',
+    question: 'A SaaS platform moves to a cell-based architecture. What does that actually buy it?',
+    options: [
+      'Lower running costs, because cells share infrastructure',
+      'A bad deployment or overload hits only the users in one cell, not everyone',
+      'Faster responses, because requests are spread across more servers',
+    ],
+    answer: 1,
+    correct: 'Correct. This is the bulkhead idea. Each cell is a complete copy serving a fixed slice of users, so flooding one compartment does not sink the ship.',
+    wrong: 'Not quite. Cells duplicate infrastructure rather than share it, so cost goes up, not down. What you are buying is a smaller blast radius.',
+  },
+  {
     slug: 'peer-to-peer',
     question: 'What happens to a peer-to-peer network’s capacity as more users join?',
     options: [
@@ -298,6 +334,30 @@ export const QUIZZES: Quiz[] = [
     answer: 0,
     correct: 'Correct. Every peer is both client and server, so capacity and resilience increase with the crowd — and there is no single point of failure.',
     wrong: 'Not quite. There is no central server carrying the load; even in hybrid P2P the tracker only helps with discovery, while peers transfer the data.',
+  },
+  {
+    slug: 'rag',
+    question: 'Why does RAG search your documents before the model answers, instead of relying on the model alone?',
+    options: [
+      'Because it makes the model run faster',
+      "Because the model knows nothing about your company's data and can confidently make things up; retrieved passages give it evidence to answer from and cite",
+      'Because it permanently teaches the model your documents',
+    ],
+    answer: 1,
+    correct: 'Correct. It is an open-book exam: find the right pages first, then answer from them and note where it came from, so the answer can be checked.',
+    wrong: 'Not quite. Retrieval adds a step rather than saving time, and it does not train the model — the passages go into the prompt as evidence each time.',
+  },
+  {
+    slug: 'agentic-ai',
+    question: 'A back-office process has fixed, predictable steps. Why is an AI agent usually the wrong tool for it?',
+    options: [
+      'Because agents cannot call APIs or query databases',
+      "Because a normal workflow is cheaper and more reliable when the steps never change — an agent's plan-act-observe loop can vary from run to run",
+      'Because agents always require a human to approve every step',
+    ],
+    answer: 1,
+    correct: 'Correct. Agents earn their cost when the path is not known in advance. If it is, a fixed workflow does the job for less and repeats exactly.',
+    wrong: 'Not quite. Agents do use tools, and human approval is applied to risky steps rather than all of them. The problem is paying for open-ended planning on a process that never varies.',
   },
 ];
 

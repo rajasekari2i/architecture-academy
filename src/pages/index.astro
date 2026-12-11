@@ -1,13 +1,16 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getArchitectures, getDiagramCount, getLevels } from '@/lib/architectures';
+import { getArchitectures, getDiagramCount, getLevels, isNewLevel } from '@/lib/architectures';
 
 const all = await getArchitectures();
 const levels = await getLevels();
 
 const diagramCount = await getDiagramCount();
 
-const marquee = all.map((a) => a.data.title.replace(/ Architecture.*$/, '').replace(/ \(.*\)$/, ''));
+const marquee = all.map((a) => ({
+  name: a.data.title.replace(/ Architecture.*$/, '').replace(/ \(.*\)$/, ''),
+  isNew: isNewLevel(a.data.level),
+}));
 
 const steps = [
   ['Step 01', 'What it means', 'The idea in plain words, with one everyday analogy.'],
@@ -117,7 +120,7 @@ const qualities = [
   <!-- ============ STATS ============ -->
   <section class="shell stats" aria-label="What the site covers">
     <div class="stat"><span class="stat__n">{all.length}</span><span class="stat__l">architecture lessons</span></div>
-    <div class="stat"><span class="stat__n">{levels.length}</span><span class="stat__l">levels, foundations to extreme scale</span></div>
+    <div class="stat"><span class="stat__n">{levels.length}</span><span class="stat__l">levels, foundations to {levels[levels.length - 1]!.short}</span></div>
     <div class="stat"><span class="stat__n">{diagramCount}</span><span class="stat__l">diagrams, every box explained</span></div>
     <div class="stat"><span class="stat__n">{all.length}</span><span class="stat__l">ready client explanations</span></div>
   </section>
@@ -126,8 +129,11 @@ const qualities = [
   <section class="marquee" aria-label="Architectures covered">
     <div class="marq">
       {[0, 1].map((pass) =>
-        marquee.map((name) => (
-          <span class="marq__item" aria-hidden={pass === 1 ? 'true' : undefined}>{name}</span>
+        marquee.map((m) => (
+          <span
+            class:list={['marq__item', { 'marq__item--new': m.isNew }]}
+            aria-hidden={pass === 1 ? 'true' : undefined}
+          >{m.name}</span>
         )),
       )}
     </div>
@@ -186,11 +192,14 @@ const qualities = [
       </article>
 
       <article class="cell lift cell--2">
-        <h3>Three families of styles</h3>
+        <h3>Four families of styles</h3>
+        {/* Mirrors "Four groups of architecture styles" in
+            content/01-introduction.md — keep the two in step. */}
         <div class="families">
           <div><b>Inside one app</b><span>Layered, Hexagonal, Clean</span></div>
           <div><b>How it is split</b><span>Monolith, Microservices</span></div>
           <div><b>How parts talk</b><span>Event-Driven, CQRS</span></div>
+          <div class="families__new"><b>How AI fits in</b><span>RAG, Agentic AI</span></div>
         </div>
       </article>
     </div>
@@ -211,9 +220,15 @@ const qualities = [
     <ol class="levels">
       {levels.map((lvl) => (
         <li>
-          <a href="/roadmap" class="lift level">
+          <a
+            href="/roadmap"
+            class:list={['lift', 'level', { 'level--new': isNewLevel(lvl.level) }]}
+          >
             <span class="level__n">{String(lvl.level).padStart(2, '0')}</span>
-            <b>{lvl.name}</b>
+            <b>
+              {lvl.name}
+              {isNewLevel(lvl.level) && <span class="level__new">New</span>}
+            </b>
             <span class="level__items">
               {lvl.items.map((a) => a.data.title.replace(/ Architecture.*$/, '').replace(/ \(.*\)$/, '')).join(', ')}
             </span>
@@ -411,16 +426,30 @@ const qualities = [
     padding: 14px; border-radius: var(--r-sm);
     border: 1px solid var(--hair); background: var(--wash-1);
   }
+  /* The AI family is amber, like Level 7 everywhere else (Main.dc.html). */
+  .families__new { border-color: var(--amber-border) !important; background: var(--amber-bg) !important; }
   .families b { color: var(--text); font-size: 14px; }
   .families span { color: var(--muted-2); font-size: 13px; }
 
   /* ---------- level strip ---------- */
   .levels {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+    /* auto-fit, not repeat(6): the level count is data, and a 7th level used
+       to orphan onto its own row. */
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
   }
   @media (max-width: 1080px) { .levels { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 620px) { .levels { grid-template-columns: 1fr; } }
+  .level--new { border-color: var(--amber-border); background: var(--amber-bg); }
+  .level--new .level__n { border-color: var(--amber); color: var(--amber-soft); }
+  .level__new {
+    margin-left: 6px;
+    font-family: var(--font-label); font-size: 11px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--amber);
+  }
+  .marq__item--new { border-color: var(--amber-border); color: var(--amber-soft); }
+
   .level {
     display: flex; flex-direction: column; gap: 8px; height: 100%;
     padding: 18px;

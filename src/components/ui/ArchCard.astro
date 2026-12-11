@@ -15,7 +15,7 @@ const d = entry.data;
   data-haystack={`${d.title} ${d.category} ${d.one_liner} ${d.analogy} ${d.level_name}`.toLowerCase()}
 >
   <span class="top">
-    <span class="lvl"><span class="lvl__n">L{d.level}</span>{LEVEL_SHORT[d.level]}</span>
+    <span class="lvl"><span class="lvl__n">L{d.level}</span>{LEVEL_SHORT[d.level] ?? d.level_name}</span>
     <span class="cat">{d.category}</span>
   </span>
 
@@ -25,7 +25,7 @@ const d = entry.data;
   <span class="analogy"><span class="quote" aria-hidden="true">“</span>{smartQuotes(d.analogy)}</span>
 
   <span class="foot">
-    <span class="meta">6 sections · diagrams · quiz</span>
+    <span class="meta">Sections · diagrams · quiz</span>
     <span class="done" data-lesson-done={d.slug} hidden>✓ Completed</span>
     <span class="arrow" aria-hidden="true">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"

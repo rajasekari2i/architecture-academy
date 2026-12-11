@@ -50,7 +50,7 @@ const sections = headings.filter((h) => h.depth === 2);
           <a href="/roadmap" class="lift next-card next-card--primary">
             <span class="eyebrow">Step 2</span>
             <strong>Follow the roadmap</strong>
-            <span>Six levels, in the order that makes each new idea make sense.</span>
+            <span>{levels.length} levels, in the order that makes each new idea make sense.</span>
           </a>
           <a href={lessonHref(levels[0]!.items[0]!.data.slug)} class="lift next-card">
             <span class="eyebrow">Or jump in</span>

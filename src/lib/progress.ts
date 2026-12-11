@@ -25,7 +25,7 @@ export const PROGRESS_EVENT = 'aa:progress';
  * would silently hand the learner the wrong lesson.
  *
  * This list is frozen history and cannot be derived from the content
- * collection, which now holds 23 lessons in a different order. Never re-sort
+ * collection, which now holds 28 lessons in a different order. Never re-sort
  * it, and never add to it.
  */
 const LEGACY_ORDER = [

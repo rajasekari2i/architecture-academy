@@ -7,7 +7,7 @@
  * in sync if that design is revised.
  */
 
-export type AnswerKey = 'team' | 'rules' | 'traffic' | 'audit' | 'custom';
+export type AnswerKey = 'team' | 'rules' | 'traffic' | 'audit' | 'custom' | 'uptime' | 'ai';
 
 export interface Option {
   value: string;
@@ -76,6 +76,27 @@ export const QUESTIONS: Question[] = [
       { value: 'yes', label: 'Yes', desc: 'Per-client or per-region behaviour' },
     ],
   },
+  {
+    key: 'uptime',
+    tag: 'Uptime',
+    question: 'Can the business afford an outage that hits every user?',
+    hint: 'Think contracts, reputation and lost revenue.',
+    options: [
+      { value: 'normal', label: 'A short outage is acceptable', desc: 'Normal availability targets' },
+      { value: 'critical', label: 'No — it must never hit everyone', desc: 'Failures must stay contained to a few users' },
+    ],
+  },
+  {
+    key: 'ai',
+    tag: 'AI',
+    question: 'Does the product need AI features?',
+    hint: 'What should the AI actually do?',
+    options: [
+      { value: 'none', label: 'No AI', desc: 'Not needed right now' },
+      { value: 'docs', label: 'Answer questions', desc: 'From company documents, with sources' },
+      { value: 'tasks', label: 'Carry out tasks', desc: 'Multi-step work across systems' },
+    ],
+  },
 ];
 
 export type Answers = Record<AnswerKey, string>;
@@ -86,6 +107,8 @@ export const DEFAULT_ANSWERS: Answers = {
   traffic: 'steady',
   audit: 'no',
   custom: 'no',
+  uptime: 'normal',
+  ai: 'none',
 };
 
 interface MainShape {
@@ -101,8 +124,8 @@ const MAINS: Record<string, MainShape> = {
     pitch: 'Since your team is small and speed matters, we’ll start with one well-organised application divided into clear business areas — fast and affordable to build and run.',
   },
   medium: {
-    main: 'Modular Monolith',
-    tradeoff: 'All modules still release together, so very independent teams may eventually outgrow it.',
+    main: 'Modular Monolith or Self-Contained Systems',
+    tradeoff: 'A modular monolith still releases as one unit; Self-Contained Systems give teams independence but need more operations work.',
     pitch: 'We’ll build one application split into strongly separated business modules, so several teams can work in parallel without the cost of running many services.',
   },
   large: {
@@ -140,6 +163,18 @@ export function recommend(a: Answers): Recommendation {
     extras.push('Microkernel plug-ins');
     pitch += ' Client-specific features are added as plug-ins without touching the core.';
   }
+  if (a.uptime === 'critical') {
+    extras.push('Cell-Based isolation');
+    pitch += ' Customers are split into isolated cells, so a failure or bad update affects only a small group.';
+  }
+  if (a.ai === 'docs') {
+    extras.push('RAG over company documents');
+    pitch += ' An AI assistant answers from your own up-to-date documents and shows its sources.';
+  }
+  if (a.ai === 'tasks') {
+    extras.push('Agentic AI with human approval');
+    pitch += ' AI agents handle routine multi-step work, asking a person before anything risky.';
+  }
 
   return {
     main: m.main,
@@ -149,8 +184,8 @@ export function recommend(a: Answers): Recommendation {
     // Mirrors the DCLogic ternary in design-reference/DecisionGuide.dc.html.
     inside: a.rules === 'complex'
       ? (a.custom === 'yes' || a.team === 'large'
-          ? 'Hexagonal or Clean, with DDD for boundaries'
-          : 'Tomato or Clean, with DDD for boundaries')
+          ? 'Hexagonal or Clean + Functional Core, with DDD'
+          : 'Tomato or Clean + Functional Core, with DDD')
       : 'Layered architecture',
     extras,
     tradeoff: m.tradeoff,

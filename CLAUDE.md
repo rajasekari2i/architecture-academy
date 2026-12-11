@@ -1,6 +1,6 @@
 # Architecture Academy
 
-A static Astro site teaching the 23 major software architecture styles, built
+A static Astro site teaching the 28 major software architecture styles, built
 from the brief in `README-FOR-CLAUDE-CODE.md` and the approved page designs in
 `design-reference/`.
 
@@ -21,24 +21,22 @@ glob loaders. Editing a `.md` file updates the site; nothing is copied into
 
 **The lesson structure is derived, not hand-written.** Lessons share an
 identical H2 order (`What it means` → `Architecture diagram` → `Layer-by-layer`
-→ `Real-world example` → `Purpose & use cases` → `Design principles` → `How to
-explain it to a client`). Four rehype plugins in `src/plugins/` turn that into
-the approved design at build time. Never duplicate lesson prose into a
-component.
+→ `Real-world example` → `Purpose & use cases` → `How to explain it to a
+client`). Four rehype plugins in `src/plugins/` turn that into the approved
+design at build time. Never duplicate lesson prose into a component.
 
-Nothing enforces that order, or that all seven are present — numbering and ids
-are computed from whatever H2s a file actually has. All 23 carry all seven;
-`08-tomato.md` arrived with six and had its *Design principles* written from the
-eight implementation guidelines in the source article.
+Nothing enforces that order, or that every section is present — numbering and
+ids are computed from whatever H2s a file actually has. All 28 carry those six.
+Two carry a seventh comparison section: `06-onion.md` (*Hexagonal vs Onion vs
+Clean*) and `14-soa.md` (*SOA vs Microservices*), which number through to 07.
 
-`Design principles` was added after the original build, on request, sourced
-from the GeeksforGeeks monolithic-architecture article and then written
-per-architecture. The other five sections were then deepened across all 23
-lessons (roughly 2.5x), using a consistent shape per section type — "The
-problem it solves" in *What it means*, "What to notice" under the diagram,
-"Why this matters" under *Layer-by-layer*, a second worked example, and
-"Signs it is working / signs of strain" closing *Purpose & use cases*. Keep
-that shape when adding a lesson, so the 23 pages stay recognisably one course. Canonical section ids live in **two** places that must agree:
+**There is no `Design principles` section.** The `principles` id still exists in
+both CANONICAL tables so the plugins keep working, but no lesson in the current
+pack emits it. An earlier revision of this site had a seventh `Design
+principles` section in every lesson and roughly 2.5x the prose throughout; the
+28-lesson content pack replaced all of it. That deepened variant is preserved
+at commit `91616f6` if it is ever wanted back — it is not reachable from the
+current content. Canonical section ids live in **two** places that must agree:
 `CANONICAL` in `src/lib/toc.ts` (rail label) and in
 `src/plugins/rehype-lesson-sections.ts` (the `id` and anchor). Add a heading to
 one without the other and it silently falls back to a slugified id.
@@ -64,9 +62,9 @@ still no sitemap or `robots.txt`.
    (`title, slug, order, level, level_name, category, one_liner, analogy`).
    The zod schema is strict — a missing or out-of-range field fails the build
    with a clear message rather than rendering a broken card.
-2. Keep the seven H2s in template order. Extra H2s are fine: section numbering
-   and ids are computed, not hardcoded (`13-soa.md` carries an eighth
-   comparison section, `## SOA vs Microservices`, and numbers through to 08).
+2. Keep the six H2s in template order. Extra H2s are fine: section numbering
+   and ids are computed, not hardcoded (`14-soa.md` carries a seventh
+   comparison section, `## SOA vs Microservices`, and numbers through to 07).
 3. Add a matching entry to `src/data/quizzes.ts`, keyed by the same `slug`.
    This is the one hand-maintained list. `quizFor()` returns `null` on a miss
    and the lesson renders with no knowledge check and no rail item — it fails
@@ -75,10 +73,20 @@ still no sitemap or `robots.txt`.
    and bump their `order` by one. **Slugs must not change** — saved progress
    (`aa:completed:v1`) is a set of slug strings, so renumbering is invisible to
    learners, but a renamed slug silently loses their tick.
-5. Run `npm run diagrams` (it renders the new fences into `diagrams/`), then
+5. If the lesson opens a **new level**, add one row to `LEVELS` in
+   `src/lib/architectures.ts` — the short filter-chip label, plus `isNew: true`
+   if it should carry the amber "NEW LEVEL" treatment. That is the single level
+   table; the long name stays in frontmatter. Omit the row and the level still
+   renders, falling back to `level_name`.
+6. To flag a lesson as new, add its slug to `NEW_SLUGS` in the same file.
+7. Run `npm run diagrams` (it renders the new fences into `diagrams/`), then
    `npm run build:clean`. Cards, roadmap chips, prev/next, the ⌘K index, the
    level filter and **every count on the site** derive from the collection —
    nothing else to update.
+
+> `npm run diagrams` and `npm run build:clean` both call `npm run clean`, which
+> deletes the markdown cache out from under a running dev server and leaves it
+> serving stale pages. Restart `astro dev` afterwards.
 
 **No count is hardcoded anywhere.** There used to be a `TOTAL_LESSONS = 22`
 constant — in *two* files, `lib/architectures.ts` and `lib/progress.ts` — plus
@@ -91,20 +99,23 @@ number down through `[data-progress-total]`; the tick grid gets `--ticks` /
 
 ## What a lesson has to contain
 
-All 23 lessons were rewritten against primary sources (the HTML/PDF articles in
-`../` plus the linked web references) to a common depth standard. A new or
-edited lesson should match it, or it will read as a stub next to its neighbours.
-Rough per-section character counts across the 23:
+All 28 lessons come from the content pack and share one shape and one rough
+size: **six H2s, 2,800-5,900 bytes**, with the five newest (Functional Core,
+Self-Contained Systems, Cell-Based, RAG, Agentic AI) at the top of that range.
+A new lesson should match, or it will read as an outlier in either direction.
 
 | Section | Target | What it has to do |
 |---|---|---|
-| What it means | ~2000 | Layman's explanation first, jargon second. Name the thing, then say what problem it removes. |
-| Architecture diagram | ~1400 | **Structural, not a flow.** Boxes are parts of the system and arrows are dependencies or calls between them — not "step 1 → step 2". |
-| Layer-by-layer | ~1800 | Walk each part in order, in plain words, saying what lives there and what must not. |
-| Real-world example | ~1500 | One concrete business, named, followed end to end. |
-| Purpose & use cases | ~1500 | Good fit / not a good fit, plus the signs a system is straining against this style. |
-| Design principles | ~2500 | Each principle opens with `**The business scenario.**` — the cost of ignoring it, in money or delivery terms. |
-| How to explain it to a client | ~2700 | A named scenario, the pitch, then objection handling in `**If she asks...**` paragraphs. |
+| What it means | ~900 | Layman's explanation first, jargon second. Name the thing, then say what problem it removes. One everyday analogy. |
+| Architecture diagram | ~700 | **Structural, not a flow.** Boxes are parts of the system and arrows are dependencies or calls between them — not "step 1 → step 2". Followed by an `**Explanation:**` bullet per box. |
+| Layer-by-layer | ~700 | A second diagram and a walk through each part, saying what lives there and what must not. |
+| Real-world example | ~500 | One concrete business, named, in plain words. |
+| Purpose & use cases | ~600 | **Good fit** and **Not a good fit** bullet lists. |
+| How to explain it to a client | ~350 | A single blockquote a consultant could read aloud. The plugin appends the "practise saying this" prompt. |
+
+Do not restore the older, longer standard for one lesson in isolation. Depth was
+raised across all of them once and then replaced wholesale; mixing the two makes
+whichever lesson differs look wrong, in whichever direction.
 
 Two rules the content pipeline enforces and one it cannot:
 
@@ -153,7 +164,8 @@ Two things to know before redrawing it:
 throwaway HTML file and screenshotted at 1200x630 with the real `Geist` and
 `Instrument Serif` faces loaded from `dist/_astro/fonts/`. If the wording or
 palette changes, re-render it — nothing regenerates it automatically; it last
-said "22 architecture styles / 51 diagrams" for a while after neither was true.
+said "22 architecture styles / 51 diagrams" for a while after neither was true;
+it now reads 28 / 7 / 58 / 28.
 
 Two things bite when re-rendering it. The throwaway page must be served over
 HTTP from inside `dist/` (a `file://` page will not load the hashed woff2
@@ -178,7 +190,8 @@ takes ~13-20s (Mermaid renders 50 diagrams in headless Chromium); a warm one
 
 ## Diagrams
 
-The site renders **55 diagrams** — 50 Mermaid plus 5 hand-authored SVG:
+The site renders **58 diagrams**, all Mermaid — two per lesson, one on the
+decision guide and one on the roadmap:
 two per lesson, one on the decision guide,
 one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
 and N-tier (added from the AlgoMaster client-server article) and two more on
@@ -211,61 +224,39 @@ Two consequences worth knowing:
   override must be `is:global`, because the diagram arrives via `set:html` and
   carries no scope attribute for Astro's scoped CSS to match.
 
-Three lessons use `###` subsections so that one comparison becomes several
-diagrams rather than one wide one: `02-client-server.md` (a panel per tier),
-`04-mvc-mvp-mvvm.md` (a panel per pattern) and `08-tomato.md` (Hexagonal vs
-Tomato for the same feature). Combining them is not an option — Mermaid ignores
-a subgraph's `direction` as soon as subgraphs are linked, so a single combined
-diagram renders either as reversed columns or a 1500px-tall sliver.
+Lessons may use `###` subsections so that one comparison becomes several
+diagrams rather than one wide one — the mechanism exists and the framing plugin
+gives each its own panel. No lesson in the current pack needs it, but the rule
+that forces it still applies: Mermaid ignores a subgraph's `direction` as soon
+as subgraphs are linked, so two comparison subgraphs in one `flowchart` are laid
+out side by side. One such diagram once measured **2883px wide, 0.30 scale** in
+the 874px column; an invisible `~~~` edge to force a stack only reached 0.51.
+Split into `###` panels it rendered at 1.00.
 
-Tomato is the worked example of why that rule exists. Its two comparison chains
-in one `flowchart TB` were laid out side by side at **2883px wide, 0.30 scale**
-in the 874px column — the worst the site has had, with unreadable labels. An
-invisible `~~~` edge to force a stack only reached 0.51; Mermaid still columned
-them. Split into two `###` panels they render at **1.00**.
+The decision-guide flowchart is the widest Mermaid diagram on the site and the
+one to re-measure after any change to its fence — it grew again with the
+Self-Contained Systems branch and the three AI special-needs nodes. `<br>`
+breaks in the `R*` and `X*` labels are the lever; see the measurement in the
+Verification section.
 
-The decision-guide flowchart has the same shape of problem, less severely. The
-Tomato branch added a `Q5` question and an `R6` result, widening it from 1489px
-to 1683px and dropping it from **0.77 to 0.68**. `<br>` breaks in the six `R*`
-and five `X*` labels bring it back to 1502px / 0.77 without changing a word —
-a `content/` edit, so it is noted rather than applied.
+**No diagram is hand-authored inline SVG any more.** An earlier revision had
+five — Onion, Clean, Vertical Slice, Space-Based and Tomato — because Mermaid
+lays nodes out but does not let you place them, so it cannot draw concentric
+rings, one box *overlapping* four others, or a band spanning the full width
+beneath two columns. The content pack replaced all five with Mermaid.
 
-**Five diagrams are hand-authored inline SVG, not Mermaid** — Onion, Clean,
-Vertical Slice, Space-Based and Tomato. Mermaid lays nodes out; it does not let
-you place them, so it cannot draw concentric rings (Onion, Clean), one box
-*overlapping* four others (Vertical Slice, whose whole point is a column
-crossing the layer bands), a layout that nests three sub-boxes inside each
-of three units and routes the persistence path up the left margin
-(Space-Based — the faithful Mermaid version measured 1646px wide, 0.53 scale
-in the 874px column, with unreadable labels), or a band that spans the full
-width *beneath* two columns (Tomato: the Shared Domain Model sits under both
-the feature components and External Service Integrations, and that is a
-placement, not a relationship).
-
-Tomato's diagram is drawn from the one in Siva Prasad Reddy's original post,
-and the arrows are the point of it: **nothing in a feature component reaches
-the outside world.** Every outbound call leaves through External Service
-Integrations, which is *inside* the Application Core — not a ring of adapters
-around it. An earlier Mermaid version wired the components straight to the
-database and put the external systems in a subgraph outside the core, which
-inverted the argument the lesson makes. It also omitted Message Listeners and
-the Shared Domain Model. Nested subgraphs render as left-aligned rectangles
-with large dead space. `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>`
-block in markdown into real hast elements so `rehype-diagram-frames` frames it
-like any other diagram, and the `.rings` / `.slices` / `.space` / `.tomato` styles in
-`lesson.css` colour them from the design tokens (inline SVG can read CSS custom properties,
-so nothing is hardcoded). In `.slices`, paint order is document order — the
-slice rect must stay last or the bands cover it. Double-headed arrows need
-`orient="auto-start-reverse"` on the marker, or `marker-start` points the same
-way as `marker-end` and the arrow reads as two heads chasing each other. Two markdown rules matter when editing them: **no blank line inside
-the SVG** (a blank line ends the HTML block and the rest becomes stray
-paragraphs) and **a blank line after `</svg>`** (without it the following
-`**Explanation:**` is swallowed into the HTML block — the plugin throws rather
-than dropping it silently).
-
-Ring labels sit on each band's mid-radius directly above the centre, which is
-where horizontal room is tightest; one line per ring fits, two do not. Put the
-examples in the explanation list below instead.
+The machinery is still in place and still works, because it is general and
+costs nothing idle: `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block
+in markdown into real hast elements so `rehype-diagram-frames` frames it like
+any other diagram, and `.rings` / `.slices` / `.space` / `.tomato` in
+`lesson.css` colour them from the design tokens. Those class blocks are
+currently unused — leave them or delete them together, but do not delete the
+plugin: a future structural diagram will need it. Two markdown rules apply when
+writing one: **no blank line inside the SVG** (a blank line ends the HTML block
+and the rest becomes stray paragraphs) and **a blank line after `</svg>`**
+(without it the following `**Explanation:**` is swallowed and the plugin
+throws). In `.slices`, paint order is document order. Double-headed arrows need
+`orient="auto-start-reverse"`.
 
 `05-hexagonal.md` is the only lesson using a Mermaid `classDef`. Its core is a
 hexagon node (`{{ }}`) with the palette's accent values written out literally,
@@ -365,13 +356,14 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 55 diagrams render and are framed, 0 raw mermaid
-blocks, all 23 lessons emit sections in template order with ids
-`meaning/diagram/layers/example/purpose/principles/check/client`, prev/next
-walks 1→23 and ends at the Decision Guide, 741 internal links and all 209
-search entries resolve, axe reports 0 WCAG 2.1 AA violations on every page type
+Then against `npm run preview`: 58 diagrams render and are framed, 0 raw mermaid
+blocks, all 28 lessons emit sections in template order with ids
+`meaning/diagram/layers/example/purpose/check/client` (onion and soa add a
+comparison section), prev/next walks 1→28 and ends at the Decision Guide, 825
+internal links and all 222 search entries resolve, the seven level filters show
+4/6/3/6/4/3/2 cards, axe reports 0 WCAG 2.1 AA violations on every page type
 (including the open palette and the answered quiz), and no page overflows
-horizontally at 390/820/1440px.
+horizontally at 360/820/1440px.
 
 **Search scope:** the ⌘K index is full-text. Besides titles, one-liners,
 analogies and headings it carries each section's prose (first 1200 chars),

@@ -106,7 +106,10 @@ export async function getRoadmap(): Promise<{
     const end = i + 1 < matches.length ? matches[i + 1]!.index! : body.length;
     const block = body.slice(start, end);
 
-    const whyMatch = block.match(/^Why (?:first|next|last):\s*(.+)$/m);
+    // `here` matters: Level 6 uses "Why here:" and was silently dropped —
+    // the regex matched only first|next|last, so that level rendered with no
+    // explanation paragraph at all.
+    const whyMatch = block.match(/^Why (?:first|next|last|here):\s*(.+)$/m);
     const readyMatch = block.match(/^\*\*Ready to move on when:?\*\*:?\s*(.+)$/m);
 
     levels.push({

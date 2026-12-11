@@ -11,7 +11,7 @@ content/
   01-introduction.md          → "What is Architecture?" page
   02-roadmap.md               → Learning roadmap page (start → finish)
   03-decision-guide.md        → "Choosing the right architecture" page
-  architectures/*.md          → One page per architecture type (22 pages)
+  architectures/*.md          → One page per architecture type (28 pages)
 ```
 Every architecture file starts with YAML frontmatter:
 `title, slug, order, level, level_name, category, one_liner, analogy`.

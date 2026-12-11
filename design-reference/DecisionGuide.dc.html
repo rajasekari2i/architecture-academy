@@ -49,16 +49,16 @@ a{color:#9DB4FF}a:hover{color:#C7D4FF}
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 24px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #FFB547">DECISION GUIDE</span>
 <h1 style="margin: 0; max-width: 900px; font-weight: 600; font-size: clamp(2.4rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF">Start with the business, <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #FFB547">not the technology.</span></h1>
-<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #A9B2C3">Answer five questions about a client’s business. Get a recommended combination, the trade-off to mention, and a ready explanation for the client.</p>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #A9B2C3">Answer seven questions about a client’s business. Get a recommended combination, the trade-off to mention, and a ready explanation for the client.</p>
 </div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 1 1 600px; min-width: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; background: #0E1525; padding: 32px; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; color: #98A2B3"><span>QUESTION {{ stepNum }} OF 5</span><span>{{ stepName }}</span></div>
-<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; color: #98A2B3"><span>QUESTION {{ stepNum }} OF 7</span><span>{{ stepName }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="7">
 <sc-if value="{{ st.reached }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Go to question {{ st.num }}" onClick="{{ st.pick }}" style="height: 44px; border: 0; padding: 18px 0; background: transparent; cursor: pointer"><span style="display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #7C9CFF, #FFB547)"></span></button></sc-if>
 <sc-if value="{{ st.ahead }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Go to question {{ st.num }}" onClick="{{ st.pick }}" style="height: 44px; border: 0; padding: 18px 0; background: transparent; cursor: pointer"><span style="display: block; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1)"></span></button></sc-if>
 </sc-for>
@@ -113,6 +113,9 @@ a{color:#9DB4FF}a:hover{color:#C7D4FF}
 <tbody style="color: #C2C9D6">
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Startup MVP</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Monolith or Modular Monolith + Layered / Clean</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Fastest to launch, cheapest to run, can be split later.</td></tr>
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Web app on a settled tech stack</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Modular Monolith + Tomato</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Clean separation without extra interfaces; fast to build.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Pricing, tax or eligibility engine</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Tomato or Hexagonal + Functional Core</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Rules are pure calculations — fast to test, safe to change.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Retailer or portal with a few business areas</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Self-Contained Systems + Event-Driven</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Independent teams and UIs without hundreds of services.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">SaaS that must never go down for everyone</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Cell-Based + Microservices</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">A failure or bad release hits only one cell of customers.</td></tr>
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Internal HR or admin tool</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Layered monolith + MVC</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Simple forms and reports any developer can maintain.</td></tr>
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Growing SaaS product</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Modular Monolith + DDD + Clean</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Clear modules for growing teams, no distributed complexity.</td></tr>
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Large e-commerce platform</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Microservices + Event-Driven + CQRS + Micro-frontends</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Independent teams and scaling, fast browsing.</td></tr>
@@ -121,6 +124,8 @@ a{color:#9DB4FF}a:hover{color:#C7D4FF}
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Food delivery or ride-hailing</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Microservices + Event-Driven</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Many real-time reactions to every order.</td></tr>
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Video or data processing</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Pipe and Filter + Serverless</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Step-by-step processing that scales with uploads.</td></tr>
 <tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Tickets, flash sales, auctions</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Space-Based + Event-Driven</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Survives massive, sudden traffic spikes.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">Support or staff knowledge assistant</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">RAG on top of the existing system</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Answers from up-to-date documents, with sources.</td></tr>
+<tr><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #FFFFFF; font-weight: 500">AI automation of back-office work</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #C7D4FF">Agentic AI + Event-Driven, human approval</td><td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06)">Routine steps automated; people approve risky actions.</td></tr>
 <tr><td style="padding: 16px 20px; color: #FFFFFF; font-weight: 500">Enterprise with legacy systems</td><td style="padding: 16px 20px; color: #C7D4FF">SOA or Broker, moving toward Event-Driven</td><td style="padding: 16px 20px">Reuses existing systems through integration.</td></tr>
 </tbody>
 </table>
@@ -145,6 +150,7 @@ a{color:#9DB4FF}a:hover{color:#C7D4FF}
 <li>Microservices because big companies use them.</li>
 <li>Splitting before understanding the business.</li>
 <li>Event Sourcing or CQRS everywhere.</li>
+<li>An AI agent where a fixed workflow would do.</li>
 <li>Ignoring the cost of running the system.</li>
 <li>Treating the architecture as permanent.</li>
 </ul>
@@ -160,11 +166,11 @@ a{color:#9DB4FF}a:hover{color:#C7D4FF}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { step: 0, team: 'small', rules: 'complex', traffic: 'steady', audit: 'no', custom: 'no' };
+    this.state = { step: 0, team: 'small', rules: 'complex', traffic: 'steady', audit: 'no', custom: 'no', uptime: 'normal', ai: 'none' };
   }
   renderVals() {
     const s = this.state;
@@ -173,12 +179,14 @@ class Component extends DCLogic {
       ['rules', 'RULES', 'How complex are the business rules?', 'Pricing, approvals, regulations, workflows.', [['simple', 'Mostly simple', 'Forms, lists and reports'], ['complex', 'Complex', 'Rules that change and must be protected']]],
       ['traffic', 'TRAFFIC', 'What does the traffic look like?', 'Steady growth, or sudden rushes?', [['steady', 'Steady', 'Predictable daily load'], ['spiky', 'Spiky', 'Sales, launches, unpredictable bursts']]],
       ['audit', 'AUDIT', 'Is a full audit history required?', 'Finance, healthcare, legal disputes.', [['no', 'No', 'Current state is enough'], ['yes', 'Yes', 'Every change must be traceable']]],
-      ['custom', 'CUSTOM', 'Do clients or regions need custom features?', 'Different rules per customer or country.', [['no', 'No', 'One product for everyone'], ['yes', 'Yes', 'Per-client or per-region behaviour']]]
+      ['custom', 'CUSTOM', 'Do clients or regions need custom features?', 'Different rules per customer or country.', [['no', 'No', 'One product for everyone'], ['yes', 'Yes', 'Per-client or per-region behaviour']]],
+      ['uptime', 'UPTIME', 'Can the business afford an outage that hits every user?', 'Think contracts, reputation and lost revenue.', [['normal', 'A short outage is acceptable', 'Normal availability targets'], ['critical', 'No — it must never hit everyone', 'Failures must stay contained to a few users']]],
+      ['ai', 'AI', 'Does the product need AI features?', 'What should the AI actually do?', [['none', 'No AI', 'Not needed right now'], ['docs', 'Answer questions', 'From company documents, with sources'], ['tasks', 'Carry out tasks', 'Multi-step work across systems']]]
     ];
     const d = defs[s.step];
     const mains = {
       small: ['Monolith or Modular Monolith', 'If the business grows very large, some modules may later need to become separate services.', 'Since your team is small and speed matters, we’ll start with one well-organised application divided into clear business areas — fast and affordable to build and run.'],
-      medium: ['Modular Monolith', 'All modules still release together, so very independent teams may eventually outgrow it.', 'We’ll build one application split into strongly separated business modules, so several teams can work in parallel without the cost of running many services.'],
+      medium: ['Modular Monolith or Self-Contained Systems', 'A modular monolith still releases as one unit; Self-Contained Systems give teams independence but need more operations work.', 'We’ll build one application split into strongly separated business modules, so several teams can work in parallel without the cost of running many services.'],
       large: ['Microservices + Event-Driven', 'It needs more infrastructure, monitoring and DevOps skill than a single application.', 'We’ll split the platform into independent services that talk through events, so each team can release and scale its own part.']
     };
     const m = mains[s.team];
@@ -188,6 +196,9 @@ class Component extends DCLogic {
     if (s.audit === 'yes') { extras.push('Event Sourcing + CQRS'); pitch += ' Every change is recorded permanently, like a passbook.'; }
     if (s.traffic === 'spiky') { extras.push(s.team === 'large' ? 'Serverless or Space-Based' : 'Serverless for bursts'); pitch += ' Busy moments are handled by capacity that scales automatically.'; }
     if (s.custom === 'yes') { extras.push('Microkernel plug-ins'); pitch += ' Client-specific features are added as plug-ins without touching the core.'; }
+    if (s.uptime === 'critical') { extras.push('Cell-Based isolation'); pitch += ' Customers are split into isolated cells, so a failure or bad update affects only a small group.'; }
+    if (s.ai === 'docs') { extras.push('RAG over company documents'); pitch += ' An AI assistant answers from your own up-to-date documents and shows its sources.'; }
+    if (s.ai === 'tasks') { extras.push('Agentic AI with human approval'); pitch += ' AI agents handle routine multi-step work, asking a person before anything risky.'; }
     return {
       stepNum: s.step + 1,
       stepName: d[1],
@@ -196,11 +207,11 @@ class Component extends DCLogic {
       steps: defs.map((x, i) => ({ num: i + 1, reached: i <= s.step, ahead: i > s.step, pick: () => this.setState({ step: i }) })),
       options: d[4].map((o) => ({ label: o[1], desc: o[2], selected: s[d[0]] === o[0], unselected: s[d[0]] !== o[0], pick: () => this.setState({ [d[0]]: o[0] }) })),
       back: () => this.setState({ step: Math.max(0, s.step - 1) }),
-      next: () => this.setState({ step: Math.min(4, s.step + 1) }),
-      notLast: s.step < 4,
-      isLast: s.step === 4,
+      next: () => this.setState({ step: Math.min(6, s.step + 1) }),
+      notLast: s.step < 6,
+      isLast: s.step === 6,
       main: m[0],
-      inside: s.rules === 'complex' ? (s.custom === 'yes' || s.team === 'large' ? 'Hexagonal or Clean, with DDD for boundaries' : 'Tomato or Clean, with DDD for boundaries') : 'Layered architecture',
+      inside: s.rules === 'complex' ? (s.custom === 'yes' || s.team === 'large' ? 'Hexagonal or Clean + Functional Core, with DDD' : 'Tomato or Clean + Functional Core, with DDD') : 'Layered architecture',
       extras,
       noExtras: extras.length === 0,
       tradeoff: m[1],
