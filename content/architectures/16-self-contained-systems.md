@@ -73,4 +73,26 @@ German online retailer **Otto** is often cited as an example: it rebuilt its sho
 - Business areas that constantly need each other's data in real time.
 
 ## How to explain it to a client
-> "We'll split your platform into a few independent web applications, one per business area, each with its own team, screens and data. If one area has a problem, the others keep running — and we avoid the cost of managing hundreds of tiny services."
+**The situation.** Your client is the managing director of an online retailer. Forty developers in four teams, one large application, one release every second Thursday. Three weeks ago a bug in product search took the whole site down for ninety minutes — on a sale day. Her CTO is now proposing microservices; her finance director has heard what that costs to run. She wants to know whether there is anything in between.
+
+**What to say:**
+
+> "There is, and it is worth understanding why your outage was so expensive.
+>
+> Today everything you sell runs inside one application — search, product pages, checkout, accounts. That has one consequence you felt directly: a fault anywhere can take down everything, because it is all one program. And it has a second one you feel every fortnight: all four teams have to be ready on the same Thursday, so the slowest piece of work sets the pace for everyone.
+>
+> Now picture a market street instead. The bakery, the pharmacy and the bookshop each have their own shopfront, their own stockroom and their own staff. Customers walk from one to the next without thinking about it. If the bookshop closes for a day, you can still buy bread.
+>
+> That is what we would build. **We'll split your platform into a few independent web applications, one per business area, each with its own team, screens and data.** Catalogue is one. Checkout is another. Accounts is a third. A customer clicks from a product page to the basket and simply moves from one to the next — to them it is one website.
+>
+> Two things follow. **If one area has a problem, the others keep running** — a search outage costs you search, not checkout. And each team releases when its own work is ready, so nobody waits for the fortnightly train.
+>
+> The important part is what we are *not* proposing. The fashionable answer is microservices — breaking the shop into hundreds of tiny pieces. That genuinely suits companies with a thousand engineers. At your size it would mean paying for a great deal of monitoring, automation and on-call cover to manage complexity you created on purpose. **We avoid the cost of managing hundreds of tiny services** by stopping at four or five real business areas — roughly one per team you already have."
+
+**If she asks "won't it feel like three different websites?"** — "That is the real trade-off, and I would rather you hear it from me now. The areas are separate applications, so keeping them looking and feeling identical takes deliberate work: one shared design system, one set of components, and the discipline to use them. It is very achievable — large retailers run exactly this way — but if your ambition is a single seamless app where nothing ever reloads, this is the wrong shape and we should talk about something else."
+
+**If she asks "what happens when checkout needs a price from the catalogue?"** — "It already has it. Rather than phoning the catalogue every time a customer loads the basket, checkout keeps its own copy of the prices it needs, updated in the background whenever catalogue changes one. That is why checkout survives a catalogue outage. The cost is that a price change takes a few seconds to appear everywhere rather than being instant — which for a price is almost always fine, and we would handle the rare exceptions explicitly."
+
+**If she asks "do we have to rewrite everything first?"** — "No, and I would advise against it. We carve off one business area at a time, starting with whichever hurts most — probably search, given the outage. The old application keeps serving everything else while the new area takes over its traffic. If an area turns out to be the wrong boundary, you have lost one area's work, not a year."
+
+**If she asks "how do I know four is the right number?"** — "Count the conversations, not the code. If two areas need each other's data constantly and in real time, they are one area and we should not split them. If a team can describe what it owns in a sentence a customer would recognise — 'everything about finding a product' — that is a system. You already have four teams organised roughly that way, which is usually the strongest clue."
