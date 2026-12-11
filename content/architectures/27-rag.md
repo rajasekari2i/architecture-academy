@@ -73,4 +73,24 @@ sequenceDiagram
 - High-stakes answers with no human review — retrieval can still miss or mis-rank the right passage.
 
 ## How to explain it to a client
-> "Your assistant will look up the answer in your own up-to-date documents before replying, and show where the answer came from. That way it speaks from your policies rather than guessing, and your staff can always check the source."
+**The situation.** Your client is the head of retail banking operations. Twelve hundred branch staff answer customer questions from policy documents that change by circular, sometimes weekly. An audit has just found staff quoting superseded document requirements to customers. The bank tried a chatbot last year; it answered confidently and was sometimes wrong, so nobody trusts it and nobody uses it.
+
+**What to say:**
+
+> "The problem with last year's assistant was not that it was not clever enough. It was that you asked it to answer from memory.
+>
+> Think of an open-book exam. A student answering from memory may be fluent and completely wrong, and you cannot tell which until afterwards. A student who first finds the right pages, writes the answer from them and notes the page numbers gives you something you can check.
+>
+> That is the change. **Your assistant will look up the answer in your own up-to-date documents before replying, and show where the answer came from.** When a branch officer asks what documents a non-resident needs to open a savings account, the assistant searches your current procedure manual and the latest circulars, pulls the relevant passages, and answers from those — with a link to each one.
+>
+> **That way it speaks from your policies rather than guessing, and your staff can always check the source.**
+>
+> Two things follow that matter for the audit finding. When a circular supersedes a procedure, you publish it as you do today and the assistant is current from that moment — there is no retraining and no waiting. And every answer carries its source, so an officer who is about to tell a customer something can see the document behind it in one click, and your auditors can see it too."
+
+**If she asks "how is this different from the chatbot that made things up?"** — "The chatbot was asked to recall. This one is asked to read. The question first goes to a search over your own documents; only the passages that come back are given to the model, with an instruction to answer from them and cite them. It can still get things wrong — it is reading and summarising, and the search can rank the wrong passage first — but it is wrong in a way your staff can see and correct, rather than invisibly."
+
+**If she asks "do we have to train it on our documents?"** — "No, and that is the point. Nothing is baked into the model, so there is no retraining cost and no lag. Your documents stay where they are, in your control. Add a circular this morning and the assistant uses it this morning. Withdraw one and it stops using it."
+
+**If she asks "what about confidential documents?"** — "The search step runs as the person asking, not as a superuser. A branch officer's question only ever retrieves documents that officer is allowed to open, so the assistant cannot leak upward. That is easier to get right here than in a system that has memorised everything, because the permission check happens at the moment of the lookup."
+
+**If she asks "can it replace the helpdesk?"** — "I would not sell it to you that way. It is very good at 'what is the current rule and where does it say so', which is most of your volume. It is poor at anything needing a calculation across all your data, and it should not be the last word on a high-stakes decision without a person reading the source. Treat it as making your existing staff faster and more accurate, not as removing a step."

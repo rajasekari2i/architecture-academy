@@ -99,4 +99,26 @@ The project's authors publish sample applications (including a Spring Boot demo 
 - Teams that would read "pragmatic" as permission to mix business logic into controllers — the separation rules still apply.
 
 ## How to explain it to a client
-> "We'll keep your business rules organised in one clear place, separate from the screens and background jobs. But we won't spend your budget building flexibility you're unlikely to need — we've chosen proven technology and we'll use it fully. If something truly needs to change later, we'll change that part then."
+**The situation.** Your client is the operations director of a schools trust, and she is not technical. The outgoing contractor told her the fee system was "properly architected". He also quoted **four weeks** to change how sibling discounts are calculated — one rule, in a system the trust has already paid for twice. Those two statements are, to her, obviously in tension, and she wants to know which one to stop believing. Her constraint is a September go-live and a budget that will not move.
+
+**What to say:**
+
+> "Think about renovating a house you own and intend to live in for the next ten years.
+>
+> You would absolutely keep it well organised. The wiring goes in the walls, not across the floor. The kitchen is a kitchen. When you want to change how the heating works, you know which room to go to. That part is not optional, and we are keeping all of it: **we'll keep your business rules organised in one clear place, separate from the screens and background jobs.**
+>
+> What you would *not* do is fit universal adapters to every socket in the house, in case you one day import appliances from five different countries. That costs money today, it clutters every room, and it guards against something you have no plan to do. If that day ever came, you would change the sockets then.
+>
+> That is the decision in front of us. The previous team fitted the adapters everywhere. They weren't careless — it's a respected approach, right for some systems. But it was built as though you were about to replace your database and launch on four new platforms, and you are doing neither. That extra structure is most of what makes a one-rule change cost four weeks.
+>
+> So **we won't spend your budget building flexibility you're unlikely to need — we've chosen proven technology and we'll use it fully. If something truly needs to change later, we'll change that part then.**
+>
+> There is one place we will keep the adapter, deliberately: the payment gateway. That contract goes out to tender every three years, so that change is real and worth isolating. Everything else gets built straight.
+>
+> What this buys you is September, and a system where a rule change is a day rather than a month."
+
+**If she asks "isn't this just cutting corners to hit the date?"** — "No, and the difference is testable. Cutting corners would mean putting the fee rules into the screens, which is how you end up with three versions of the sibling discount that quietly disagree — one in the billing run, one in the admin screen, one in the parent portal. We are not doing that; the rules stay in one place and that is not negotiable. What we are removing is a layer of indirection whose only job is to make swapping your database easy. You are not swapping your database."
+
+**If she asks "what if we do need to change something later?"** — "Then we add the flexibility at that point, and it is a small job. Here is the real example: if the trust wins a council contract that mandates a different payments provider, we introduce a proper switch between providers. That change touches one component, because we already made sure one component is the only thing that knows about payments. We buy flexibility when there is a reason, not in advance of one — buying it in advance is what is costing you four weeks a rule today."
+
+**If she asks "the contractor said this was best practice — was he wrong?"** — "He wasn't wrong, he was answering a different question. That approach is genuinely best practice for a product that must run on several databases, ship through many channels, or prove to a regulator where each decision is made. Yours does none of those. Best practice is relative to what you are actually building, and the cost of applying the wrong one isn't visible in the code — it's visible in your quotes."

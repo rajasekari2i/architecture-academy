@@ -76,4 +76,24 @@ A widely shared piece of advice: **start with the simplest level that works**, a
 - Organisations not ready to monitor, log and review what agents do.
 
 ## How to explain it to a client
-> "We'll give an AI assistant a clear goal and a limited set of tools, like a new team member with a company card. It handles the routine steps on its own, asks a person before anything risky, and records everything it does so your team can always see and review its work."
+**The situation.** Your client is the director of customer operations at an airline. When a flight cancels, 180 passengers need rebooking, and her agents work a queue by hand — open the itinerary, search alternatives, hold seats, phone or message the passenger. A bad weather day means hours of overtime, a collapsed satisfaction score, and passengers who found out from an app before anyone called them. She has been told "AI" is the answer and is sceptical.
+
+**What to say:**
+
+> "Scepticism is the right starting position, because most of what gets called AI here would be a bad fit. Let me describe the narrow thing that is not.
+>
+> **We'll give an AI assistant a clear goal and a limited set of tools, like a new team member with a company card.** The goal is 'rebook the passengers on this cancelled flight'. The tools are exactly four: read an itinerary, search availability, hold a seat, send a message. It cannot do anything else, because nothing else has been given to it.
+>
+> It then works the way your best agent works. It looks at a passenger's itinerary, sees they have a connection in Dubai and a wheelchair request, searches for options that preserve both, holds the seats and messages the passenger with two choices. Then it moves to the next passenger. On a 180-passenger cancellation it does the routine 150 while your people take the 30 that need judgement.
+>
+> The reason this is an agent rather than a normal automation is that the steps are not the same twice. One passenger needs a hotel, one is a minor travelling alone, one has a connecting partner airline. A fixed script would have to anticipate every branch. An agent works out the next step from what it has just found.
+>
+> **It handles the routine steps on its own, asks a person before anything risky, and records everything it does so your team can always see and review its work.** Anything above a value threshold — a fare difference over a limit, a compensation payment, anything involving an unaccompanied minor — stops and waits for one of your staff to approve."
+
+**If he asks "what stops it doing something expensive or stupid?"** — "Three things, and they are the architecture, not an afterthought. It only has the four tools we gave it, so it literally cannot issue a refund. Anything above a limit you set needs a human approval before it happens. And every step it takes is logged — what it saw, what it decided, what it did — so you can review any case afterwards the way you would review an agent's call recording."
+
+**If he asks "why not just write a normal automation?"** — "If the steps were fixed, you should. A workflow is cheaper, faster and perfectly repeatable, and I would recommend it without hesitation for something like issuing a standard delay voucher. The reason rebooking is different is that the right next step depends on what the previous step found. Pay for an agent only where that is true — and be suspicious of anyone selling you one where it isn't."
+
+**If he asks "will it treat two similar passengers the same way?"** — "Not necessarily identically, and you should know that before you buy. These systems can vary between runs. That is why this fits rebooking — where options genuinely differ and a passenger gets a choice — and does not fit anything that must be provably consistent, like fare calculation or compensation entitlement. Those stay as fixed rules the agent is allowed to call, not decisions it makes."
+
+**If he asks "what happens when it gets stuck?"** — "It hands back. The agent has a limited number of attempts and a clear definition of done; if it cannot reach one, the passenger goes into your agents' queue with everything it already found attached. Your team's worst case is the position they are in today, minus the 150 passengers already handled."

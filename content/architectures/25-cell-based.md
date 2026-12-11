@@ -78,4 +78,24 @@ sequenceDiagram
 - Teams without strong automation for deployment and monitoring.
 
 ## How to explain it to a client
-> "Instead of one giant system, we run several identical, fully separate copies, each serving a group of your customers. If anything goes wrong — a bad update or a hardware failure — only one group is affected for a short time, while everyone else carries on as normal."
+**The situation.** Your client is the COO of a payroll SaaS serving 5,000 companies. On the 28th of last month — payday — a faulty release corrupted salary slips for **every customer at once**. It was fixed in forty minutes, but forty minutes on payday meant penalty clauses, a weekend of apologies, and two of her largest accounts now asking pointed questions about availability guarantees before renewal. She wants to know how to make sure the next bad release cannot reach everybody.
+
+**What to say:**
+
+> "Nothing I can offer will stop a bad release existing. What we can change is how many of your customers one ever reaches.
+>
+> Think of a ship. The reason a hull breach does not sink it is that the hull is divided into watertight compartments. One floods, the doors close, the ship keeps sailing. It is not that the ship never springs a leak — it is that a leak is survivable by design.
+>
+> **Instead of one giant system, we run several identical, fully separate copies, each serving a group of your customers.** Call them cells. Ten cells, five hundred companies each. Every cell has its own servers, its own database, its own copy of the application. A thin router in front knows which cell each customer belongs to.
+>
+> Now replay last month. The faulty release goes out to one cell first. Five hundred companies see it, not five thousand. We watch for ten minutes, spot the problem, and roll that cell back — and the other 4,500 companies never knew there was an incident. **If anything goes wrong — a bad update or a hardware failure — only one group is affected for a short time, while everyone else carries on as normal.**
+>
+> There is a second benefit your sales team will want. Because a cell is a real boundary, you can promise a large customer their own cell, or a cell in a particular country, and actually mean it — which is a conversation you cannot have today."
+
+**If she asks "doesn't running ten copies cost ten times as much?"** — "Not ten times, but yes, meaningfully more — you are duplicating infrastructure on purpose, and you will need real automation to manage it. Price it against what you already know: the penalty clauses from one payday outage, and the renewal risk on the two accounts now asking. For most platforms this is cheap insurance; for a small product it would be an extravagance, and I would tell you so."
+
+**If she asks "can customers in different cells still see each other's data?"** — "They do not need to, and that is what makes your business a good fit. Payroll is naturally private per company. Where this pattern struggles is a product built around data everyone shares — one global leaderboard, one social graph — because splitting that is genuinely hard. You do not have that problem."
+
+**If she asks "won't releases get slower?"** — "They get safer, and in practice faster. Today a release is one frightening all-or-nothing event, so it happens rarely and carries a lot of change. With cells you release to one, watch, then continue — so the blast radius of any mistake is a tenth of what it is now, and the team stops needing a big-bang Thursday."
+
+**If she asks "how many cells?"** — "Enough that losing one is an inconvenience rather than a crisis, and few enough that your team can still reason about them. For five thousand customers, something like ten is a sensible start. The number should follow your contracts: if your largest customer cannot share a failure with anyone, they get their own."
