@@ -242,6 +242,49 @@
 .rings__arrow { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
 .rings__head  { fill: var(--accent-soft); stroke: none; }
 
+/* Cell-Based (25). Hand-authored because the picture is a containment
+   structure, not a journey: a control plane in its own column OUTSIDE the data
+   plane, one router spanning the top, and three identical cells beneath it,
+   each holding its own load balancer, services and data. Mermaid read as a
+   flow — users, then router, then cells — which is the one thing this diagram
+   must not say. Follows the reference architecture in AWS's "Reducing the
+   Scope of Impact with Cell-Based Architecture" guidance. */
+.cells { display: block; margin: 0 auto; height: auto; max-width: 760px; }
+.cells text { font-family: var(--font-ui); }
+
+.cells__plane {
+  fill: none;
+  stroke: var(--hair-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+}
+.cells__planetitle { fill: var(--muted); font-size: 12.5px; font-weight: 600; }
+.cells__cell {
+  fill: var(--wash-1);
+  stroke: var(--accent-border);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+.cells__celltitle { fill: var(--text); font-size: 13px; font-weight: 600; }
+.cells__router { fill: var(--surface-accent); stroke: var(--accent); stroke-width: 1.6; }
+/* The load balancer is tinted so the eye reads it as part of the cell, not as
+   another shared layer like the router above it. */
+.cells__lb {
+  fill: color-mix(in srgb, var(--accent) 24%, transparent);
+  stroke: var(--accent-soft);
+  stroke-width: 1.2;
+}
+.cells__box { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.cells__label { fill: var(--text); font-size: 12.5px; font-weight: 600; }
+.cells__sub { fill: var(--muted); font-size: 10.5px; }
+
+.cells__cyl { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.cells__cyltop { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+
+.cells__link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.cells__dash { fill: none; stroke: var(--accent-soft); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.cells__head { fill: var(--accent-soft); stroke: none; }
+
 /* Self-Contained Systems (16). Hand-authored because the point of the picture
    is three IDENTICAL rows stacked in parallel inside one product boundary —
    the repetition is the message. Mermaid lays nodes out rather than letting

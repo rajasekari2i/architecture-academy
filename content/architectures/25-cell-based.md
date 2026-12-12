@@ -19,30 +19,93 @@ A thin **cell router** in front sends every request to the right cell. A **contr
 Think of a **ship's watertight compartments** (the "bulkhead" idea). If one compartment floods, the doors close and the ship keeps sailing. In software, if a bad deployment, overload or hardware fault hits one cell, only that cell's users are affected — not everyone.
 
 ## Architecture diagram
-```mermaid
-flowchart TB
-    U["Users"] --> R["Cell router<br>thin, very reliable"]
-    CP["Control plane<br>creates cells,<br>assigns users"] -.-> R
-    R --> C1
-    R --> C2
-    R --> C3
-    subgraph C1["Cell 1 — users A to H"]
-        S1["App services"] --> D1[("Data")]
-    end
-    subgraph C2["Cell 2 — users I to Q"]
-        S2["App services"] --> D2[("Data")]
-    end
-    subgraph C3["Cell 3 — users R to Z"]
-        S3["App services"] --> D3[("Data")]
-    end
-```
+<svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" class="cells" role="img" aria-label="Users enter at the top. A control plane sits in its own column on the left, outside the data plane. Inside the data plane a single wide cell router spans the top and fans out to three identical cells. Each cell contains its own load balancer, its own app services and its own data, stacked vertically and sharing nothing with the other cells.">
+<text class="cells__sub" x="440" y="22" text-anchor="middle">Users</text>
+<path class="cells__link" d="M440 30 V104" marker-end="url(#cells-head)" />
+<rect class="cells__plane" x="16" y="74" width="104" height="364" rx="10" />
+<text class="cells__planetitle" x="68" y="240" text-anchor="middle">Control</text>
+<text class="cells__planetitle" x="68" y="258" text-anchor="middle">plane</text>
+<text class="cells__sub" x="68" y="280" text-anchor="middle">creates cells,</text>
+<text class="cells__sub" x="68" y="295" text-anchor="middle">assigns and</text>
+<text class="cells__sub" x="68" y="310" text-anchor="middle">moves users</text>
+<rect class="cells__plane" x="136" y="74" width="608" height="364" rx="10" />
+<text class="cells__planetitle" x="150" y="96">Data plane</text>
+<path class="cells__dash" d="M122 134 H146" marker-end="url(#cells-head)" />
+<rect class="cells__router" x="152" y="110" width="576" height="48" rx="6" />
+<text class="cells__label" x="440" y="130" text-anchor="middle">Cell router</text>
+<text class="cells__sub" x="440" y="147" text-anchor="middle">the thinnest possible layer — maps a partition key to a cell</text>
+<path class="cells__link" d="M250 158 V188" marker-end="url(#cells-head)" />
+<rect class="cells__cell" x="164" y="194" width="172" height="230" rx="8" />
+<text class="cells__celltitle" x="250" y="216" text-anchor="middle">Cell 1</text>
+<text class="cells__sub" x="250" y="231" text-anchor="middle">users A–H</text>
+<rect class="cells__lb" x="180" y="244" width="140" height="44" rx="6" />
+<text class="cells__label" x="250" y="271" text-anchor="middle">Load balancer</text>
+<path class="cells__link" d="M250 288 V300" marker-end="url(#cells-head)" />
+<rect class="cells__box" x="180" y="304" width="140" height="44" rx="6" />
+<text class="cells__label" x="250" y="331" text-anchor="middle">App services</text>
+<path class="cells__link" d="M250 348 V360" marker-end="url(#cells-head)" />
+<path class="cells__cyl" d="M222 371 a28 7 0 0 1 56 0 v26 a28 7 0 0 1 -56 0 z" />
+<ellipse class="cells__cyltop" cx="250" cy="371" rx="28" ry="7" />
+<text class="cells__sub" x="250" y="418" text-anchor="middle">Its own data</text>
+<path class="cells__link" d="M440 158 V188" marker-end="url(#cells-head)" />
+<rect class="cells__cell" x="354" y="194" width="172" height="230" rx="8" />
+<text class="cells__celltitle" x="440" y="216" text-anchor="middle">Cell 2</text>
+<text class="cells__sub" x="440" y="231" text-anchor="middle">users I–Q</text>
+<rect class="cells__lb" x="370" y="244" width="140" height="44" rx="6" />
+<text class="cells__label" x="440" y="271" text-anchor="middle">Load balancer</text>
+<path class="cells__link" d="M440 288 V300" marker-end="url(#cells-head)" />
+<rect class="cells__box" x="370" y="304" width="140" height="44" rx="6" />
+<text class="cells__label" x="440" y="331" text-anchor="middle">App services</text>
+<path class="cells__link" d="M440 348 V360" marker-end="url(#cells-head)" />
+<path class="cells__cyl" d="M412 371 a28 7 0 0 1 56 0 v26 a28 7 0 0 1 -56 0 z" />
+<ellipse class="cells__cyltop" cx="440" cy="371" rx="28" ry="7" />
+<text class="cells__sub" x="440" y="418" text-anchor="middle">Its own data</text>
+<path class="cells__link" d="M630 158 V188" marker-end="url(#cells-head)" />
+<rect class="cells__cell" x="544" y="194" width="172" height="230" rx="8" />
+<text class="cells__celltitle" x="630" y="216" text-anchor="middle">Cell 3</text>
+<text class="cells__sub" x="630" y="231" text-anchor="middle">users R–Z</text>
+<rect class="cells__lb" x="560" y="244" width="140" height="44" rx="6" />
+<text class="cells__label" x="630" y="271" text-anchor="middle">Load balancer</text>
+<path class="cells__link" d="M630 288 V300" marker-end="url(#cells-head)" />
+<rect class="cells__box" x="560" y="304" width="140" height="44" rx="6" />
+<text class="cells__label" x="630" y="331" text-anchor="middle">App services</text>
+<path class="cells__link" d="M630 348 V360" marker-end="url(#cells-head)" />
+<path class="cells__cyl" d="M602 371 a28 7 0 0 1 56 0 v26 a28 7 0 0 1 -56 0 z" />
+<ellipse class="cells__cyltop" cx="630" cy="371" rx="28" ry="7" />
+<text class="cells__sub" x="630" y="418" text-anchor="middle">Its own data</text>
+<defs><marker id="cells-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="cells__head" d="M0 0 L10 5 L0 10 z" /></marker></defs>
+</svg>
+
 **Explanation:**
 - **Cells** are identical, complete copies of the system that share nothing with each other.
+- **Each cell has its own load balancer.** It is part of the cell, not a shared layer in front of all of them — AWS's own guidance describes a cell as "an Application Load Balancer, some EC2 instances and a database", all inside the boundary. Spreading traffic across the servers *within* one cell is a different job from choosing which cell a user belongs to, and keeping them separate is what stops a busy cell from affecting a quiet one.
 - The **cell router** only looks up "which cell does this user belong to?" and forwards the request. It is kept extremely simple because everything depends on it.
 - The **control plane** works in the background: adding cells as the business grows and moving users between cells.
 - To grow, you **add more cells** rather than making one huge system bigger.
 
-## Layer-by-layer: containing a failure
+**What to notice:**
+- **There are two balancing decisions, and they are deliberately not the same one.** The router picks a *cell* by partition key — the customer or tenant id — and always sends the same user to the same cell. The load balancer inside picks a *server* within that cell, and may pick a different one every request. Collapse the two into a single shared load balancer and you have lost the architecture: every user could reach every server again.
+- **The control plane is outside the data plane.** Requests never pass through it. If the provisioning system is down, no customer notices — cells keep serving. That separation is the reason an incident in tooling is not an outage.
+- **The arithmetic is the whole argument.** With ten cells, a failure contained to one leaves 90% of requests unaffected. The more cells, the smaller the blast radius — and the more infrastructure to run.
+- **It contains the failures that are hardest to contain otherwise.** A bad deployment, or a single malformed request that reliably crashes whatever processes it — a "poison pill" — stops at the cell boundary instead of travelling everywhere.
+- **It need not multiply your infrastructure.** If the system runs on thirty servers today, a cellular version can run on the same thirty, divided between cells, plus the router. You are repartitioning capacity, not necessarily buying more.
+- **Cells must not call each other.** No cross-cell API calls and no shared database — the moment one cell depends on another, a failure crosses the boundary and the isolation you paid for is gone.
+
+## Layer-by-layer: one normal request, then one bad release
+Most of the time nothing is failing, and it is worth seeing what the architecture does on an ordinary Tuesday — because the isolation is not a mode it switches into, it is how every single request is already served.
+
+**One request, step by step.**
+
+1. **A customer signs in and loads their dashboard.** The request arrives at the cell router.
+2. **The router reads the partition key** — the customer id — and looks up which cell owns it. It does nothing else: no business logic, no database query, no authentication decisions. This is the "thinnest possible layer", and it is thin on purpose, because every request in the system passes through it.
+3. **The request enters that cell and meets the cell's own load balancer.** That balancer only knows about the servers inside this cell. It picks one with capacity and forwards the request.
+4. **An app service in that cell handles it,** reading and writing that cell's own database. It never reaches into another cell's data, and there is no shared database to reach into.
+5. **The response goes back the way it came.** The customer has no idea a cell exists, and their next request will land in the same cell — the partition key guarantees it.
+
+**Why this matters:** step 2 and step 3 look similar and are doing completely different jobs. The router answers *which cell*, and the answer is always the same for a given customer. The load balancer answers *which server*, and the answer may differ every time. Keeping those decisions in separate places is what makes a cell a real boundary rather than a label — a busy cell can be saturated without a quiet cell noticing, because nothing is shared between them to be saturated.
+
+Now the day something goes wrong.
+
 ```mermaid
 sequenceDiagram
     participant Dev as Release pipeline
