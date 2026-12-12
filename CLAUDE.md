@@ -185,12 +185,12 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 59 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 58 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **62 diagrams** — 59 Mermaid plus 3 hand-authored SVG — two per lesson, one on the
+The site renders **62 diagrams** — 58 Mermaid plus 4 hand-authored SVG — two per lesson, one on the
 roadmap and two on the decision guide, plus the extra `###` panels on
 MVC/MVP/MVVM (3) and Tomato (2):
 two per lesson, one on the decision guide,
@@ -262,8 +262,8 @@ than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
 size. That is the pre-existing mobile trade-off and is deliberate: raising it
 buys readability at the cost of much more scrolling.
 
-**Three diagrams are hand-authored inline SVG: Functional Core Imperative
-Shell, Self-Contained Systems and Cell-Based.**
+**Four diagrams are hand-authored inline SVG: Functional Core Imperative
+Shell, Self-Contained Systems, Cell-Based and RAG.**
 It is two concentric circles — the functional core inside the imperative shell,
 with arrows leaving the ring outward to the database, APIs, the clock and
 email. Mermaid lays nodes out but does not let you place them, so it cannot
@@ -271,6 +271,13 @@ draw concentric rings at all; the Mermaid version was a `flowchart TB` that
 read as a pipeline (step 1 → step 2 → step 3), which is exactly what the
 *Architecture diagram* section is not supposed to be. Drawn from the diagram in
 Javier Gonzalez's write-up of the pattern.
+
+RAG is two independent pipelines that meet at one shared store: indexing
+writes to the vector database, answering reads from it, and that meeting point
+is the architecture. Mermaid drew it as one long chain, which hides the fact
+that the two halves run at completely different times — one on a schedule, one
+per question. Follows the canonical indexing / retrieval-and-generation
+reference diagram.
 
 Cell-Based is a containment structure: a control plane in its own column
 *outside* the data plane, one router spanning the top, and three identical
@@ -296,9 +303,9 @@ a flow rather than a structure, that is the fix to reach for.
 
 `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block in markdown into
 real hast elements so `rehype-diagram-frames` frames it like any other diagram,
-and `.rings` / `.scs` / `.cells` / `.slices` / `.space` / `.tomato` in `lesson.css` colour them from
-the design tokens, so no colour is hardcoded. `.rings`, `.scs` and `.cells`
-are in use today; `.slices`, `.space` and `.tomato` are dormant — leave them, they cost nothing and
+and `.rings` / `.scs` / `.cells` / `.rag` / `.slices` / `.space` / `.tomato` in `lesson.css` colour them from
+the design tokens, so no colour is hardcoded. `.rings`, `.scs`, `.cells` and
+`.rag` are in use today; `.slices`, `.space` and `.tomato` are dormant — leave them, they cost nothing and
 document the shapes. Two markdown rules apply: **no blank line inside the SVG**
 (a blank line ends the HTML block and the rest becomes stray paragraphs) and
 **a blank line after `</svg>`** (without it the following `**Explanation:**` is

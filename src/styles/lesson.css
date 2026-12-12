@@ -242,6 +242,42 @@
 .rings__arrow { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
 .rings__head  { fill: var(--accent-soft); stroke: none; }
 
+/* RAG (27). Hand-authored because the shape of the thing is two independent
+   pipelines that meet at ONE shared store: indexing writes to the vector
+   database, answering reads from it, and that meeting point is the whole
+   architecture. Mermaid drew it as one long chain, which hides the fact that
+   the two halves run at completely different times. Follows the canonical
+   indexing / retrieval-and-generation reference diagram. */
+.rag { display: block; margin: 0 auto; height: auto; max-width: 760px; }
+.rag text { font-family: var(--font-ui); }
+
+.rag__phase { fill: var(--accent-pale); font-size: 12px; font-weight: 600; }
+.rag__divider { fill: none; stroke: var(--hair-3); stroke-width: 1.2; stroke-dasharray: 6 5; }
+
+.rag__box { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+/* The two embedding boxes and the language model are tinted so the eye pairs
+   them across the divider — it is the same model doing both jobs. */
+.rag__model {
+  fill: color-mix(in srgb, var(--accent) 24%, transparent);
+  stroke: var(--accent-soft);
+  stroke-width: 1.2;
+}
+.rag__chunk { fill: var(--wash-2); stroke: var(--hair-3); stroke-width: 1; }
+.rag__doc { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.rag__docfold { fill: none; stroke: var(--accent-soft); stroke-width: 1.2; }
+.rag__user { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+
+.rag__cyl { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.6; }
+.rag__cyltop { fill: var(--surface-accent); stroke: var(--accent); stroke-width: 1.6; }
+.rag__dbtitle { fill: var(--text); font-size: 14px; font-weight: 600; }
+
+.rag__label { fill: var(--text); font-size: 12.5px; font-weight: 600; }
+.rag__small { fill: var(--text-2); font-size: 11px; }
+.rag__sub { fill: var(--muted); font-size: 10.5px; }
+
+.rag__link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.rag__head { fill: var(--accent-soft); stroke: none; }
+
 /* Cell-Based (25). Hand-authored because the picture is a containment
    structure, not a journey: a control plane in its own column OUTSIDE the data
    plane, one router spanning the top, and three identical cells beneath it,
