@@ -242,6 +242,49 @@
 .rings__arrow { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
 .rings__head  { fill: var(--accent-soft); stroke: none; }
 
+/* Self-Contained Systems (16). Hand-authored because the point of the picture
+   is three IDENTICAL rows stacked in parallel inside one product boundary —
+   the repetition is the message. Mermaid lays nodes out rather than letting
+   you place them, so it cannot hold three aligned rows with one client
+   pointing in; its version routed the inter-system links across the middle
+   and read as a web rather than as three complete, independent applications.
+   Drawn after the reference diagram in TechWorld With Milan's SCS write-up. */
+.scs { display: block; margin: 0 auto; height: auto; max-width: 760px; }
+.scs text { font-family: var(--font-ui); }
+
+.scs__outer {
+  fill: none;
+  stroke: var(--hair-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+}
+.scs__row {
+  fill: var(--wash-1);
+  stroke: var(--accent-border);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+.scs__ui {
+  fill: color-mix(in srgb, var(--accent) 24%, transparent);
+  stroke: var(--accent-soft);
+  stroke-width: 1.2;
+}
+.scs__box { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.scs__label { fill: var(--text); font-size: 13px; font-weight: 600; }
+.scs__title { fill: var(--text); font-size: 14px; font-weight: 600; }
+.scs__sub { fill: var(--muted); font-size: 11px; }
+.scs__tech { fill: var(--accent-pale); font-size: 10.5px; }
+.scs__note { fill: var(--muted-2); font-size: 11px; }
+
+.scs__client { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.scs__screen { fill: color-mix(in srgb, var(--accent) 24%, transparent); stroke: none; }
+.scs__cyl { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent-soft); stroke-width: 1.2; }
+.scs__cyltop { fill: var(--surface-accent); stroke: var(--accent-soft); stroke-width: 1.2; }
+
+.scs__link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.scs__dash { fill: none; stroke: var(--accent-soft); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.scs__head { fill: var(--accent-soft); stroke: none; }
+
 /* Vertical Slice (08). Hand-authored for the same reason as the rings above:
    the whole point of the picture is one box OVERLAPPING four others, and
    Mermaid has no way to draw overlapping shapes — it lays nodes out, it does

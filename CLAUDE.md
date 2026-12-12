@@ -185,12 +185,12 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 61 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 60 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **62 diagrams** — 61 Mermaid plus 1 hand-authored SVG — two per lesson, one on the
+The site renders **62 diagrams** — 60 Mermaid plus 2 hand-authored SVG — two per lesson, one on the
 roadmap and two on the decision guide, plus the extra `###` panels on
 MVC/MVP/MVVM (3) and Tomato (2):
 two per lesson, one on the decision guide,
@@ -262,7 +262,8 @@ than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
 size. That is the pre-existing mobile trade-off and is deliberate: raising it
 buys readability at the cost of much more scrolling.
 
-**One diagram is hand-authored inline SVG: Functional Core, Imperative Shell.**
+**Two diagrams are hand-authored inline SVG: Functional Core, Imperative Shell
+and Self-Contained Systems.**
 It is two concentric circles — the functional core inside the imperative shell,
 with arrows leaving the ring outward to the database, APIs, the clock and
 email. Mermaid lays nodes out but does not let you place them, so it cannot
@@ -270,6 +271,13 @@ draw concentric rings at all; the Mermaid version was a `flowchart TB` that
 read as a pipeline (step 1 → step 2 → step 3), which is exactly what the
 *Architecture diagram* section is not supposed to be. Drawn from the diagram in
 Javier Gonzalez's write-up of the pattern.
+
+SCS is three **identical** rows stacked in parallel inside one product
+boundary, with a client pointing in. The repetition is the message — a
+self-contained system is a whole web application, not a layer — and Mermaid
+cannot hold three aligned rows with one client pointing at them. Its version
+routed the inter-system links across the middle, so the picture read as a web
+rather than as three independent applications.
 
 Four others were inline SVG before the 28-lesson pack — Onion, Clean, Vertical
 Slice and Space-Based — for the same reason: concentric rings, one box
@@ -279,9 +287,9 @@ a flow rather than a structure, that is the fix to reach for.
 
 `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block in markdown into
 real hast elements so `rehype-diagram-frames` frames it like any other diagram,
-and `.rings` / `.slices` / `.space` / `.tomato` in `lesson.css` colour them from
-the design tokens, so no colour is hardcoded. Only `.rings` is in use today;
-the other three class blocks are dormant — leave them, they cost nothing and
+and `.rings` / `.scs` / `.slices` / `.space` / `.tomato` in `lesson.css` colour them from
+the design tokens, so no colour is hardcoded. `.rings` and `.scs` are in use
+today; `.slices`, `.space` and `.tomato` are dormant — leave them, they cost nothing and
 document the shapes. Two markdown rules apply: **no blank line inside the SVG**
 (a blank line ends the HTML block and the rest becomes stray paragraphs) and
 **a blank line after `</svg>`** (without it the following `**Explanation:**` is

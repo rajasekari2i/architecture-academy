@@ -22,25 +22,70 @@ Self-Contained Systems, promoted by the consultancy INNOQ, sit **between a modul
 Think of a **market street**. The bakery, the pharmacy and the bookshop each have their own shopfront, stockroom and staff. Customers walk from one shop to the next. If the bookshop closes for a day, you can still buy bread. Compare that with microservices, which are more like many tiny stalls *inside* one shop, all sharing the same shopfront.
 
 ## Architecture diagram
-```mermaid
-flowchart TB
-    U(["Customer's browser"])
-    subgraph S1["Catalog SCS — Team A"]
-        UI1["Web UI"] --> L1["Logic"] --> D1[("Catalog DB")]
-    end
-    subgraph S2["Checkout SCS — Team B"]
-        UI2["Web UI"] --> L2["Logic"] --> D2[("Orders DB")]
-    end
-    subgraph S3["Account SCS — Team C"]
-        UI3["Web UI"] --> L3["Logic"] --> D3[("Customers DB")]
-    end
-    U --> UI1
-    UI1 -- "link: Add to cart" --> UI2
-    UI2 -- "link: My account" --> UI3
-    L2 -. "OrderPlaced event" .-> L3
-    L1 -. "PriceChanged event" .-> L2
-```
+<svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" class="scs" role="img" aria-label="A customer on the left points into one dashed boundary labelled one website to the customer. Inside are three identical rows, each a self-contained system: Catalog owned by Team A, Checkout by Team B, Account by Team C. Every row is the same shape — a UI box, then a Backend box, then its own database, with Catalog and Checkout on PostgreSQL and Account on MongoDB. Thin arrows down the UI column mark links between systems, and dashed arrows down the Backend column mark asynchronous events.">
+<rect class="scs__client" x="20" y="186" width="64" height="44" rx="4" />
+<rect class="scs__screen" x="27" y="193" width="50" height="30" rx="2" />
+<rect class="scs__client" x="46" y="230" width="12" height="7" />
+<rect class="scs__client" x="34" y="237" width="36" height="5" rx="2" />
+<text class="scs__sub" x="52" y="258" text-anchor="middle">Customer</text>
+<path class="scs__link" d="M92 208 H131" marker-end="url(#scs-head)" />
+<rect class="scs__outer" x="134" y="24" width="610" height="372" rx="12" />
+<text class="scs__note" x="148" y="48">One website to the customer</text>
+<rect class="scs__row" x="150" y="76" width="562" height="88" rx="8" />
+<text class="scs__title" x="164" y="118">Catalog</text>
+<text class="scs__sub" x="164" y="136">Team A</text>
+<rect class="scs__ui" x="262" y="98" width="96" height="44" rx="6" />
+<text class="scs__label" x="310" y="125" text-anchor="middle">UI</text>
+<path class="scs__link" d="M358 120 H392" marker-end="url(#scs-head)" />
+<rect class="scs__box" x="400" y="98" width="104" height="44" rx="6" />
+<text class="scs__label" x="452" y="125" text-anchor="middle">Backend</text>
+<path class="scs__link" d="M504 120 H544" marker-end="url(#scs-head)" />
+<path class="scs__cyl" d="M556 106 a28 7 0 0 1 56 0 v28 a28 7 0 0 1 -56 0 z" />
+<ellipse class="scs__cyltop" cx="584" cy="106" rx="28" ry="7" />
+<text class="scs__sub" x="624" y="116">Catalog DB</text>
+<text class="scs__tech" x="624" y="133">PostgreSQL</text>
+<rect class="scs__row" x="150" y="180" width="562" height="88" rx="8" />
+<text class="scs__title" x="164" y="222">Checkout</text>
+<text class="scs__sub" x="164" y="240">Team B</text>
+<rect class="scs__ui" x="262" y="202" width="96" height="44" rx="6" />
+<text class="scs__label" x="310" y="229" text-anchor="middle">UI</text>
+<path class="scs__link" d="M358 224 H392" marker-end="url(#scs-head)" />
+<rect class="scs__box" x="400" y="202" width="104" height="44" rx="6" />
+<text class="scs__label" x="452" y="229" text-anchor="middle">Backend</text>
+<path class="scs__link" d="M504 224 H544" marker-end="url(#scs-head)" />
+<path class="scs__cyl" d="M556 210 a28 7 0 0 1 56 0 v28 a28 7 0 0 1 -56 0 z" />
+<ellipse class="scs__cyltop" cx="584" cy="210" rx="28" ry="7" />
+<text class="scs__sub" x="624" y="220">Orders DB</text>
+<text class="scs__tech" x="624" y="237">PostgreSQL</text>
+<rect class="scs__row" x="150" y="284" width="562" height="88" rx="8" />
+<text class="scs__title" x="164" y="326">Account</text>
+<text class="scs__sub" x="164" y="344">Team C</text>
+<rect class="scs__ui" x="262" y="306" width="96" height="44" rx="6" />
+<text class="scs__label" x="310" y="333" text-anchor="middle">UI</text>
+<path class="scs__link" d="M358 328 H392" marker-end="url(#scs-head)" />
+<rect class="scs__box" x="400" y="306" width="104" height="44" rx="6" />
+<text class="scs__label" x="452" y="333" text-anchor="middle">Backend</text>
+<path class="scs__link" d="M504 328 H544" marker-end="url(#scs-head)" />
+<path class="scs__cyl" d="M556 314 a28 7 0 0 1 56 0 v28 a28 7 0 0 1 -56 0 z" />
+<ellipse class="scs__cyltop" cx="584" cy="314" rx="28" ry="7" />
+<text class="scs__sub" x="624" y="324">Customers DB</text>
+<text class="scs__tech" x="624" y="341">MongoDB</text>
+<path class="scs__link" d="M310 142 V196" marker-end="url(#scs-head)" />
+<path class="scs__link" d="M310 246 V300" marker-end="url(#scs-head)" />
+<path class="scs__dash" d="M452 142 V196" marker-end="url(#scs-head)" />
+<path class="scs__dash" d="M452 246 V300" marker-end="url(#scs-head)" />
+<text class="scs__note" x="320" y="176">links</text>
+<text class="scs__note" x="462" y="176">events</text>
+<defs><marker id="scs-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="scs__head" d="M0 0 L10 5 L0 10 z" /></marker></defs>
+</svg>
+
 **Explanation:** Each system is a complete vertical web app. Users move between them through ordinary links, so the UIs are stitched together like pages of one website. Data that one system needs from another is copied asynchronously through events (for example Checkout keeps its own copy of prices), so no system has to wait for another one to answer.
+
+**What to notice:**
+- **Every row is the same shape.** That repetition is the whole idea: a self-contained system is a complete web application — its own screens, its own logic, its own data — not a layer or a service that only makes sense next to others.
+- **The rows do not share a database.** Catalog and Checkout both happen to run PostgreSQL; Account runs MongoDB because its team chose it. Nothing stops them differing, because nothing reaches across.
+- **The customer sees one website.** The dashed boundary is a product boundary, not a deployment one. Clicking from a product page to the basket moves you between two separately deployed applications, and you are not meant to notice.
+- **The two thin columns are the only integration.** Links down the UI column, asynchronous events down the Backend column. There is no arrow from one Backend directly into another, and that absence is deliberate — it is what lets Checkout keep serving while Catalog is down.
 
 ## Layer-by-layer: SCS compared with its neighbours
 ```mermaid
