@@ -104,6 +104,17 @@ Most of the time nothing is failing, and it is worth seeing what the architectur
 
 **Why this matters:** step 2 and step 3 look similar and are doing completely different jobs. The router answers *which cell*, and the answer is always the same for a given customer. The load balancer answers *which server*, and the answer may differ every time. Keeping those decisions in separate places is what makes a cell a real boundary rather than a label — a busy cell can be saturated without a quiet cell noticing, because nothing is shared between them to be saturated.
 
+**The two halves of the system, in plain words.** The diagram labels them *data plane* and *control plane*, and the difference between them is the one idea most worth taking away.
+
+Think of a town. The **data plane** is the roads and the signposts. Every single journey happens on it. The **control plane** is the council planning office: it decides where new streets go, which houses belong to which postal district, and prints the signposts. **No car ever drives through the planning office.**
+
+- **The data plane is everything a customer's request actually touches.** The router, the cell's load balancer, the services, the data. It has one job — get this request to the right cell — and it is deliberately kept stupid. Routing can be as simple as DNS or an API gateway reading a mapping table. Business logic is kept out of it on purpose, because it is the one piece every request passes through: the single point of failure you cannot avoid, so it must be the piece least likely to break.
+- **The control plane is the back office.** It creates new cells when existing ones fill up, decides which customer belongs to which cell, moves customers between cells when one gets too busy, watches the health of all of them, and publishes the mapping the router reads. It is where all the clever, complicated work lives — and moving one customer's data from one cell to another, without losing anything or taking them offline, is the hardest job in the whole architecture.
+
+**The rule that makes it work: the data plane must keep running when the control plane is down.** The router does not ask the control plane anything; it reads a copy of the mapping that the control plane published earlier. So if the provisioning system, the dashboards and the migration tooling all fail at once, **no customer notices** — the signposts are still standing even though the planning office is shut. You simply cannot add cells or move customers until it is back.
+
+That independence is not a nice-to-have. Wire the router to call the control plane on every request and you have quietly rebuilt the thing you were trying to escape: one shared component whose failure takes down everybody.
+
 Now the day something goes wrong.
 
 ```mermaid
