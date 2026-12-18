@@ -12,7 +12,9 @@ analogy: Renovating a house you own — keep the rooms well organised, but don't
 # Tomato Architecture
 
 ## What it means
-Tomato Architecture was proposed by Java developer Siva Prasad Reddy as a **common-sense reaction** to over-engineered Hexagonal and Clean Architecture projects. It keeps their best idea — the business logic should not be mixed up with web, scheduling or command-line code — but rejects layers of interfaces added only "in case we change technology one day".
+Tomato Architecture was proposed by Java developer Siva Prasad Reddy as a **common-sense reaction** to over-engineered [Hexagonal](/architectures/hexagonal) and [Clean](/architectures/clean) Architecture projects. It keeps their best idea — the business logic should not be mixed up with web, scheduling or command-line code — but rejects layers of interfaces added only "in case we change technology one day".
+
+Reddy is blunt that none of it is new: it is *"just a few good coding practices and architectural decisions to keep things simple and bring back some sanity to prevent over-engineering."* That is the point — there is no framework to adopt and no new vocabulary, only permission to stop doing things you were doing out of habit.
 
 Its guiding ideas, in plain words:
 - Do what is best for *your* software, not what is fashionable.
@@ -22,7 +24,13 @@ Its guiding ideas, in plain words:
 
 Think of **renovating a house you own and plan to live in**. You keep the kitchen, bedrooms and wiring well organised. But you don't fit universal adapters in every socket in case you one day import appliances from five different countries. If that day comes, you'll change the sockets then.
 
-The name is a joke: Hexagonal's six sides mean nothing, and there is already an Onion Architecture — so why not a Tomato?
+**The problem it solves.** Hexagonal and Clean earn their structure when a swap is genuinely coming. The trouble is that teams adopt the structure *first* and look for the swap afterwards. The result is a codebase where adding one field means editing an input port, a use case, an output port, an adapter and two mappers; where almost every interface has exactly one implementation and always will; and where a new joiner needs a week to find the three lines that actually calculate anything. Nobody decides to build that. It accumulates, one defensible file at a time, and each file is easy to justify in review — which is precisely why it keeps happening.
+
+**Why those abstractions got there in the first place.** The usual argument for them is testability: hide the database behind an interface and you can unit-test the core with no database at all. Reddy's answer is that this was a solution to a problem that has since been fixed. *"I wonder this whole idea of 'We should have core domain completely independent of external dependencies' philosophy came from the time when testing with real dependencies is very challenging or not possible at all. Luckily, we have better technology now (ex: Testcontainers)."* If you can start a real PostgreSQL in a container in seconds, you no longer have to distort the design to get a fast test.
+
+Two things follow. Enterprise systems run for decades with developers joining and leaving throughout, so simple, boring code is the cheaper thing to hand over. And — a caveat Reddy states himself — these guidelines target **enterprise business applications**, the systems he has spent his career on. A library, or a product that genuinely ships against several databases, is a different problem, and ports and adapters are worth their cost there.
+
+The name is a joke: Hexagonal's six sides mean nothing, and there is already an [Onion](/architectures/onion) Architecture — so why not a Tomato?
 
 ## Architecture diagram
 <svg viewBox="0 0 780 472" xmlns="http://www.w3.org/2000/svg" class="tomato" role="img" aria-label="One deployable application box. Inside it on the left, a group of thin input sources: WebApp and REST APIs, Scheduled Jobs, Message Listeners and CLI, each arrowing right into the Application Core. Inside the Application Core, three components packaged by feature (Orders, Payments, Customers) sit beside a single External Service Integrations block, with a Shared Domain Model spanning underneath them. Only the External Service Integrations block has arrows leaving the application, fanning out to a database, a message broker and third-party web services.">
@@ -138,24 +146,56 @@ One more rule cuts across all four: **if a calculation only needs one object's o
 **Testing differs too, and this is the part that makes the trade safe.** Hexagonal's interfaces let you test the use case with every dependency faked, so the tests run in milliseconds — but a passing suite of fakes tells you the code agrees with your *assumptions* about the database, not with the database. Tomato drops the fakes and tests the whole feature against a **real** database and a **real** message broker, started automatically in a throwaway container for the test run (tools like Testcontainers). Those tests take seconds rather than milliseconds, and in exchange they catch the mistakes that fakes are structurally incapable of catching: a wrong column type, a constraint you forgot, a query that works until the table has ten thousand rows.
 
 ## Real-world example (in plain words)
-A **school fee management system** built with Spring Boot and PostgreSQL. The team chose PostgreSQL deliberately and has no plan to change it.
-- With strict Hexagonal, every feature (Admissions, Fees, Timetable) would need input ports, output ports and adapter classes — dozens of extra files.
-- With Tomato, each feature has a controller, a service with the fee rules, and a repository using the framework directly. The fee rules still live only in the service, so they are easy to find and test.
-- The one external integration — the payment gateway — gets a small wrapper client, because external APIs change and are worth isolating.
+A **schools trust runs its own fee management system** — Spring Boot and PostgreSQL, four developers, fourteen schools. PostgreSQL was chosen deliberately and nobody intends to leave it. Here is the whole source tree, which is the quickest way to tell whether your own project already works this way:
 
-The project's authors publish sample applications (including a Spring Boot demo and a URL-shortener) that follow this style.
+```text
+com.trust.fees
+├── admissions/      AdmissionController, AdmissionService, ApplicationRepository
+├── fees/            FeeController, FeeService, Invoice, InvoiceRepository
+├── timetable/       TimetableController, TimetableService, SlotRepository
+├── integrations/    PaymentGatewayClient, SmsClient
+└── common/          Money, AcademicTerm, exceptions
+```
+
+Four business folders, and nothing named `controllers/`, `services/` or `repositories/`. "Show me how fees work" is one directory, not a trail through four.
+
+**Follow one payment end to end.** A parent pays a term invoice. `FeeController` reads the invoice id and amount and calls `FeeService` — that is all it does. `FeeService` holds the rules worth protecting: the sibling discount, the staff-child concession, the hardship waiver needing trustee approval above a threshold, the late-payment ladder. It loads and saves through `InvoiceRepository`, a plain Spring Data interface used directly, including a projection that fetches the twelve columns the billing run needs rather than whole entities. There is no `InvoicePort`, no `JpaInvoiceAdapter`, no mapper between a domain `Invoice` and a persistence `InvoiceEntity`. Taking the money leaves through `PaymentGatewayClient` — the only class that knows the gateway's field names, retry rules and webhook signatures.
+
+**Now the same rules through a different door.** The nightly job raises next term's invoices for every pupil. It reimplements nothing: it calls the same `FeeService`. That is the "callable from a `main()` method" test passing in practice, and it is why a discount change is edited once rather than once per channel.
+
+**What strict Hexagonal would have added.** An input port and an output port per use case, plus adapters, across Admissions, Fees and Timetable — roughly forty extra files for four developers to maintain, defending a database migration nobody has planned. The trust gets the same separation without them, and keeps the one wrapper that earns its place, because the payment contract is re-tendered every three years.
+
+A Spring Boot reference implementation laid out this way is published at [tomato-architecture.github.io](https://tomato-architecture.github.io/).
 
 ## Purpose & use cases
 **Good fit**
 - Most business web applications and REST APIs with a settled technology stack.
-- Monoliths and modular monoliths organised by feature.
+- Monoliths and [modular monoliths](/architectures/modular-monolith) organised by feature.
 - Teams that want clean separation without the ceremony of many interfaces.
 - Projects where fast delivery and readable code matter more than theoretical replaceability.
+- Teams willing to invest in integration tests, because that is where Tomato's safety net actually sits.
 
 **Not a good fit**
 - Systems that genuinely need to swap vendors or support several (for example multiple payment gateways or databases per client) — Hexagonal's ports and adapters earn their cost there.
 - Products that must run the same core through many very different channels or platforms.
 - Teams that would read "pragmatic" as permission to mix business logic into controllers — the separation rules still apply.
+- Libraries and frameworks, rather than applications: replaceability is the product there, so the abstraction *is* the value.
+
+**Signs it is working:** a new developer finds a feature's rules in one folder on their first day; adding a field touches two files rather than seven; the integration suite runs against a real database and fails for reasons that would also have failed in production; and nobody can point at an interface in the codebase and be unable to say what it is for.
+
+**Signs of strain:** you find yourself writing the same `if (provider == ...)` branch in three services — that is a port asking to be born, and the honest move is to create it rather than defend the absence. The opposite symptom is worse: controllers growing conditionals, services thinning into pass-throughs, and the same rule appearing in two places. The first is Tomato telling you a boundary has become real. The second is a team that kept the licence and dropped the discipline.
+
+## Design principles
+**The business scenario.** The school fee management system is inherited from a contractor who left mid-build: three hundred files, and an `AdmissionsService` you cannot read without opening four other packages to find out what a `CustomerPort` does. The team is four people and the next billing run is six weeks away. Each of these eight guidelines answers a cost Siva Prasad Reddy's teams actually paid, and ignoring any of them shows up the same way — an estimate that keeps growing while the feature stays the same size.
+
+- **Package by feature.** Split by `admissions/`, `fees/`, `timetable/` before splitting by `controllers/`, `services/`, `repositories/`. Work arrives as "change how sibling discounts work", never as "change the service layer". Layer-first packaging is defensible inside a microservice already scoped to one capability; in a monolith it scatters every change across four packages.
+- **Keep the Application Core independent of the delivery mechanism.** The core "should expose APIs that can be invoked from a `main()` method" — apply that literally. If the fee calculation needs an HTTP request object, it will not run from the nightly job either, and you will end up with a second copy that drifts.
+- **Separate business logic execution from input sources.** Controllers, listeners and scheduled jobs pull data out of the request and delegate. A controller that checks `existsByEmail` before saving has taken ownership of a rule; when the CLI needs the same behaviour, that check is duplicated or missed.
+- **Don't let External Service Integrations influence the Application Core too much.** People skip this one because it sounds like what Tomato argues against — it isn't. Building a `Pageable` inside `CustomerService` leaks Spring Data into business code; asking the repository for `findAll(pageNo)` keeps that vocabulary in one class. Not an interface at the boundary; persistence terms simply stop at the repository.
+- **Keep domain logic in domain objects.** If a method only reads or changes one object's own state, it belongs on that object: `cart.getTotal()`, not `cartService.calculateCartTotal(cart)`. A service that accumulates these turns domain objects into bags of fields.
+- **No unnecessary interfaces.** Don't write one "with the hope that someday we might add another implementation" — if that day comes, extracting it is a couple of keystrokes. If the reason is testing, Mockito mocks classes without one. The fee system's twenty-nine single-implementation interfaces bought nothing and cost a package hop on every read.
+- **Embrace the framework's power and flexibility.** You chose Spring deliberately; use its declarative transactions, caching and security instead of reimplementing them behind your own annotations in case you switch one day. Where you want extra meaning, compose on top — a `@UseCase` annotation that is itself `@Transactional`.
+- **Test not only units, but whole features.** Unit-test the logic, then prove the feature works against a real database and a real broker. The idea that the core must be wholly independent of external dependencies grew up when testing against real ones was impractical; with Testcontainers it is not. Slightly slower tests buy the only thing that matters on a billing run.
 
 ## How to explain it to a client
 **The situation.** Your client is the operations director of a schools trust, and she is not technical. The outgoing contractor told her the fee system was "properly architected". He also quoted **four weeks** to change how sibling discounts are calculated — one rule, in a system the trust has already paid for twice. Those two statements are, to her, obviously in tension, and she wants to know which one to stop believing. Her constraint is a September go-live and a budget that will not move.

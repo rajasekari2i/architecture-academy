@@ -33,16 +33,19 @@ section: `14-soa.md` (*SOA vs Microservices*) and
 `06-onion.md` carries **two** — *Design principles* and *Hexagonal vs Onion vs
 Clean* — numbering through to 08.
 
-**`Design principles` is emitted by two lessons so far: `01-monolithic.md`
-and `06-onion.md`.** The
-`principles` id lives in both CANONICAL tables, so a lesson that wants the
-section gets the right id and rail label for free — onion proves the path still
-works end to end. An earlier revision of this site had that section in *every*
-lesson and roughly 2.5x the prose throughout; the 28-lesson content pack
-replaced all of it, and **production was still serving that older, deeper build
-long after the pack landed**, which is how the regression was spotted. The
-deepened variant of every lesson is preserved at commit `91616f6`; restoring
-one is a matter of lifting its sections across, as onion now has. Canonical section ids live in **two** places that must agree:
+**`Design principles` is emitted by 23 of the 28 lessons** — every lesson that
+existed at `91616f6`. The five written later (functional-core, scs, cell-based,
+rag, agentic-ai) do not have one yet; if the section matters, they are the gap. The
+`principles` id lives in both CANONICAL tables, so the section gets its id and
+rail label for free.
+
+**History worth knowing.** Commit `9f3364a` added five architectures and Level
+7, and in the same pass rewrote all 23 existing lessons down to roughly a
+quarter of their length, dropping `Design principles` from every one. That cut
+was never deployed: **production went on serving the pre-cut build**, which is
+how it surfaced — the live pages were visibly richer than the repo. All 23 have
+since been restored from `91616f6`, merged with the diagram work done after the
+cut (width fixes, `###` panel splits, redrawn SVGs) rather than blind-reverted. Canonical section ids live in **two** places that must agree:
 `CANONICAL` in `src/lib/toc.ts` (rail label) and in
 `src/plugins/rehype-lesson-sections.ts` (the `id` and anchor). Add a heading to
 one without the other and it silently falls back to a slugified id.
@@ -106,9 +109,10 @@ number down through `[data-progress-total]`; the tick grid gets `--ticks` /
 ## What a lesson has to contain
 
 Most lessons come from the content pack and share one shape and one rough
-size: **six H2s, 2,800-5,900 bytes**. Seven no longer do — monolithic (14.7KB)
-and onion (17.9KB) restored from `91616f6`, plus tomato, cell-based, rag,
-scs and agentic-ai (47KB) written or deepened since. Check which
+size — but that describes only the five lessons written after the cut. **The
+23 restored lessons run 14-27KB and carry seven or eight H2s**, including
+`Design principles`. A new lesson should match the restored majority, not the
+band below. Check which
 neighbourhood a lesson is in before matching its depth; the band below
 describes the pack, not those five, with the five newest (Functional Core,
 Self-Contained Systems, Cell-Based, RAG, Agentic AI) at the top of that range.
@@ -195,12 +199,12 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 59 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 60 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **73 diagrams** — 59 Mermaid plus 14 hand-authored SVG — two per
+The site renders **77 diagrams** — 60 Mermaid plus 17 hand-authored SVG — two per
 lesson, one on the roadmap and two on the decision guide, plus the extra `###`
 panels on MVC/MVP/MVVM (3), Tomato (2) and Agentic AI (**13** — one platform
 diagram, seven layer diagrams and five topologies):
@@ -273,9 +277,10 @@ than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
 size. That is the pre-existing mobile trade-off and is deliberate: raising it
 buys readability at the cost of much more scrolling.
 
-**Fourteen diagrams are hand-authored inline SVG: Onion, Functional Core
-Imperative Shell, Self-Contained Systems, Cell-Based, RAG, Tomato, and all
-eight on Agentic AI (the platform diagram plus the seven layer diagrams).**
+**Seventeen diagrams are hand-authored inline SVG: Onion, Clean, Vertical
+Slice, Space-Based, Functional Core Imperative Shell, Self-Contained Systems,
+Cell-Based, RAG, Tomato, and all eight on Agentic AI (the platform diagram plus
+the seven layer diagrams).**
 It is two concentric circles — the functional core inside the imperative shell,
 with arrows leaving the ring outward to the database, APIs, the clock and
 email. Mermaid lays nodes out but does not let you place them, so it cannot
@@ -339,23 +344,22 @@ diagram", and a Mermaid flowchart cannot help with any of those shapes. If an
 eighth layer is ever added, reuse `.lay` rather than inventing a class — the
 set reading as a set is the point.
 
-Onion is back to inline SVG — four concentric circles and one arrow pointing
-inward — after a spell as Mermaid. That spell is the worked example of why this
-list exists: Mermaid drew rectangles instead of rings, placed *Domain services*
-**beside** the Domain Model rather than around it (a subgraph's own nodes are
-siblings of its nested subgraph, not a ring around it), spilled UI, database
-and external services out of the outer ring as loose boxes, and dropped the
-dependency arrow — the one rule of the style. Three others are still Mermaid
-after the pack replaced them: Clean, Vertical Slice and Space-Based. If one of
-them ever reads as a flow rather than a structure, reach for `.rings` and the
-others here.
+Onion, Clean, Vertical Slice and Space-Based are all back to inline SVG after
+a spell as Mermaid during the cut. Onion is the worked example of why: Mermaid
+drew rectangles instead of rings, placed *Domain services* **beside** the
+Domain Model rather than around it (a subgraph's own nodes are siblings of its
+nested subgraph, not a ring around it), spilled UI, database and external
+services out of the outer ring as loose boxes, and dropped the dependency
+arrow — the one rule of the style. **No SVG class is dormant any more**:
+`.rings` serves Onion and Clean, `.slices` Vertical Slice, `.space`
+Space-Based.
 
 `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block in markdown into
 real hast elements so `rehype-diagram-frames` frames it like any other diagram,
 and `.rings` / `.scs` / `.cells` / `.rag` / `.tomato` / `.agent` / `.lay` / `.slices` / `.space` in `lesson.css` colour them from
 the design tokens, so no colour is hardcoded. `.scs`, `.cells`,
-`.rings`, `.rag`, `.tomato`, `.agent` and `.lay` are in use today; `.slices` and `.space` are dormant —
-leave them, they cost nothing and document the shapes. Two markdown rules apply: **no blank line inside the SVG**
+all nine are in use today — `.rings` (Onion, Clean), `.scs`, `.cells`, `.rag`,
+`.tomato`, `.agent`, `.lay`, `.slices` (Vertical Slice) and `.space`. Two markdown rules apply: **no blank line inside the SVG**
 (a blank line ends the HTML block and the rest becomes stray paragraphs) and
 **a blank line after `</svg>`** (without it the following `**Explanation:**` is
 swallowed and the plugin throws). In `.slices`, paint order is document order.
@@ -459,12 +463,12 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 73 diagrams render and are framed, 0 raw mermaid
+Then against `npm run preview`: 77 diagrams render and are framed, 0 raw mermaid
 blocks, all 28 lessons emit sections in template order with ids
 `meaning/diagram/layers/example/purpose/check/client` (soa and agentic-ai add a
 seventh section; onion adds `principles` plus a comparison section, so it runs
 to eight), prev/next walks 1→28 and ends at the Decision Guide, 825 internal
-links and all 224 search entries resolve, the seven level filters show
+links and all 247 search entries resolve, the seven level filters show
 4/6/3/6/4/3/2 cards, axe reports 0 WCAG 2.1 AA violations on every page type
 (including the open palette and the answered quiz), and no page overflows
 horizontally at 360/820/1440px.
