@@ -27,8 +27,9 @@ design at build time. Never duplicate lesson prose into a component.
 
 Nothing enforces that order, or that every section is present — numbering and
 ids are computed from whatever H2s a file actually has. All 28 carry those six.
-Two carry a seventh comparison section: `06-onion.md` (*Hexagonal vs Onion vs
-Clean*) and `14-soa.md` (*SOA vs Microservices*), which number through to 07.
+Three carry a seventh section: `06-onion.md` (*Hexagonal vs Onion vs Clean*),
+`14-soa.md` (*SOA vs Microservices*) and `28-agentic-ai.md` (*Agent
+topologies*), which number through to 07.
 
 **There is no `Design principles` section.** The `principles` id still exists in
 both CANONICAL tables so the plugins keep working, but no lesson in the current
@@ -185,14 +186,15 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 58 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 60 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **62 diagrams** — 58 Mermaid plus 4 hand-authored SVG — two per lesson, one on the
-roadmap and two on the decision guide, plus the extra `###` panels on
-MVC/MVP/MVVM (3) and Tomato (2):
+The site renders **73 diagrams** — 60 Mermaid plus 13 hand-authored SVG — two per
+lesson, one on the roadmap and two on the decision guide, plus the extra `###`
+panels on MVC/MVP/MVVM (3), Tomato (2) and Agentic AI (**13** — one platform
+diagram, seven layer diagrams and five topologies):
 two per lesson, one on the decision guide,
 one on the roadmap, four more on the client-server page comparing 1-, 2-, 3-
 and N-tier (added from the AlgoMaster client-server article) and two more on
@@ -262,8 +264,9 @@ than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
 size. That is the pre-existing mobile trade-off and is deliberate: raising it
 buys readability at the cost of much more scrolling.
 
-**Four diagrams are hand-authored inline SVG: Functional Core Imperative
-Shell, Self-Contained Systems, Cell-Based and RAG.**
+**Thirteen diagrams are hand-authored inline SVG: Functional Core Imperative
+Shell, Self-Contained Systems, Cell-Based, RAG, Tomato, and all eight on
+Agentic AI (the platform diagram plus the seven layer diagrams).**
 It is two concentric circles — the functional core inside the imperative shell,
 with arrows leaving the ring outward to the database, APIs, the clock and
 email. Mermaid lays nodes out but does not let you place them, so it cannot
@@ -295,6 +298,38 @@ cannot hold three aligned rows with one client pointing at them. Its version
 routed the inter-system links across the middle, so the picture read as a web
 rather than as three independent applications.
 
+Tomato is a containment picture with a box *inside* a box: one deployable
+application holding a thin column of input sources (web, scheduler, message
+listeners, CLI) and an Application Core, and inside that core an **External
+Service Integrations** block that is the only thing with arrows leaving the
+application. Mermaid cannot nest that way and cannot span a Shared Domain Model
+across the bottom of the core; its version had each feature reaching the
+database directly, which contradicts the rule the diagram exists to state.
+Redrawn from the diagram in Siva Prasad Reddy's original "Tomato Architecture"
+post, including its three handwritten callouts.
+
+Agentic AI has two **cross-cutting bands** — policy/guardrails and
+observability — that span every layer above them, and a **policy gate standing
+between the runtime and the tool layer** rather than after it. Both are the
+point of the picture (guardrails are enforced at all four hops; the agent can
+never call a tool directly), and Mermaid can express neither. Amber marks the
+three safety controls: the gate, the human-in-the-loop stop and the guardrail
+band. Built from the production blueprint in Monoj Kanti Saha's "Agentic AI
+Architecture: A Practical, Production-Ready Guide", whose seven layers the
+*Layer-by-layer* section walks, with topologies from that piece and from
+GeeksforGeeks' agentic-architecture overview.
+
+**The seven layer diagrams share one class family, `.lay`**, so they read as a
+set rather than seven unrelated pictures — same 560px viewBox width, same type
+scale, same meaning for amber. Each one deliberately shows what its layer *is*
+rather than what happens next: a boundary that stamps a budget, a stored plan
+with a cursor, a catalogue table, three bars on a lifetime axis, a sieve with
+four exits, one rule set at four checkpoints, one append-only tape with writers
+above and readers below. The brief for them was explicitly "not a flow
+diagram", and a Mermaid flowchart cannot help with any of those shapes. If an
+eighth layer is ever added, reuse `.lay` rather than inventing a class — the
+set reading as a set is the point.
+
 Four others were inline SVG before the 28-lesson pack — Onion, Clean, Vertical
 Slice and Space-Based — for the same reason: concentric rings, one box
 *overlapping* four others, or three sub-boxes nested inside each of three
@@ -303,10 +338,10 @@ a flow rather than a structure, that is the fix to reach for.
 
 `src/plugins/rehype-inline-svg.ts` turns a raw `<svg>` block in markdown into
 real hast elements so `rehype-diagram-frames` frames it like any other diagram,
-and `.rings` / `.scs` / `.cells` / `.rag` / `.slices` / `.space` / `.tomato` in `lesson.css` colour them from
-the design tokens, so no colour is hardcoded. `.rings`, `.scs`, `.cells` and
-`.rag` are in use today; `.slices`, `.space` and `.tomato` are dormant — leave them, they cost nothing and
-document the shapes. Two markdown rules apply: **no blank line inside the SVG**
+and `.rings` / `.scs` / `.cells` / `.rag` / `.tomato` / `.agent` / `.lay` / `.slices` / `.space` in `lesson.css` colour them from
+the design tokens, so no colour is hardcoded. `.rings`, `.scs`, `.cells`,
+`.rag`, `.tomato`, `.agent` and `.lay` are in use today; `.slices` and `.space` are dormant —
+leave them, they cost nothing and document the shapes. Two markdown rules apply: **no blank line inside the SVG**
 (a blank line ends the HTML block and the rest becomes stray paragraphs) and
 **a blank line after `</svg>`** (without it the following `**Explanation:**` is
 swallowed and the plugin throws). In `.slices`, paint order is document order.
@@ -410,11 +445,11 @@ global `.label` rule** — that is why the site's eyebrow utility is `.eyebrow`.
 ```bash
 npm run build:clean && npx astro check   # 0 errors
 ```
-Then against `npm run preview`: 62 diagrams render and are framed, 0 raw mermaid
+Then against `npm run preview`: 73 diagrams render and are framed, 0 raw mermaid
 blocks, all 28 lessons emit sections in template order with ids
-`meaning/diagram/layers/example/purpose/check/client` (onion and soa add a
-comparison section), prev/next walks 1→28 and ends at the Decision Guide, 825
-internal links and all 222 search entries resolve, the seven level filters show
+`meaning/diagram/layers/example/purpose/check/client` (onion, soa and
+agentic-ai add a seventh section), prev/next walks 1→28 and ends at the
+Decision Guide, 825 internal links and all 223 search entries resolve, the seven level filters show
 4/6/3/6/4/3/2 cards, axe reports 0 WCAG 2.1 AA violations on every page type
 (including the open palette and the answered quiz), and no page overflows
 horizontally at 360/820/1440px.
@@ -422,7 +457,12 @@ horizontally at 360/820/1440px.
 **Search scope:** the ⌘K index is full-text. Besides titles, one-liners,
 analogies and headings it carries each section's prose (first 1200 chars),
 attached to that section's entry so a hit on "idempotent" lands on the section
-discussing it, with a highlighted snippet. `src/lib/markdown-text.ts` strips
+discussing it, with a highlighted snippet. **Only H2s become entries — an `###`
+panel heading is not indexed**, so a term that must be findable belongs in the
+section's opening prose, inside `MAX_TEXT`, not only in a subheading. That is
+why the agentic topologies section names *vertical*, *horizontal* and *hybrid*
+up front: those are the words other sources use, and a reader arriving with
+them has to land somewhere. `src/lib/markdown-text.ts` strips
 markdown and drops ```mermaid fences — indexing diagram source would surface
 matches on node ids like `OP1`. The index is ~460KB (~94KB gzipped) and is
 fetched lazily on first open; `MAX_TEXT` in that file caps how much of each
