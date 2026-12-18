@@ -92,14 +92,15 @@ Think of a **market street**. The bakery, the pharmacy and the bookshop each hav
 flowchart LR
     MM["Modular Monolith: 1 deployable app, many modules"] --> SCS["Self-Contained Systems: 3 to 15 independent web apps, each with UI"] --> MS["Microservices: dozens to hundreds of small services, shared UI"]
 ```
+
+**Explanation:** SCS gives teams real independence — separate releases, technology choices and databases — while keeping the number of moving parts far lower than microservices.
+
 | | Modular Monolith | Self-Contained Systems | Microservices |
 |---|---|---|---|
 | Deployable units | 1 | A few (one per business area) | Many |
 | User interface | Shared | **Each system has its own** | Usually one shared frontend |
 | Communication | In-process calls | Links + async events | APIs + events, often synchronous |
 | Operations effort | Low | Medium | High |
-
-**Explanation:** SCS gives teams real independence — separate releases, technology choices and databases — while keeping the number of moving parts far lower than microservices.
 
 ## Real-world example (in plain words)
 German online retailer **Otto** is often cited as an example: it rebuilt its shop as independent "verticals" such as search, product pages and ordering, each owned by its own team.
