@@ -431,6 +431,19 @@ The same shape runs underneath **AI coding assistants** that read a codebase, ch
 - Situations where every action must be exactly repeatable — agents can vary from run to run.
 - Organisations not ready to monitor, log and review what agents do.
 
+## Design principles
+**The business scenario.** A logistics company runs an "exception desk" of nine people. When a shipment goes wrong — customs hold, failed delivery, damaged pallet — someone opens four systems to work out what happened, then decides: rebook, reroute, refund, or escalate. Volume is 400 exceptions a day and rising; the work is genuinely non-routine, because the right next step depends on what the previous system said. Two of the four systems have APIs, two do not. Nobody on the desk trusts "AI", because last year a chatbot pilot answered customer emails confidently and wrongly.
+
+- **Earn each increment of autonomy; never start at the top.** A fixed workflow that calls a model for one step is cheaper, faster and testable. Reach for an agent only where the steps genuinely differ per case — which, on this desk, is true for rerouting and false for issuing a standard delay credit.
+- **The tool catalogue is the ceiling, so put every limit in the tools.** A refund tool capped at £500 cannot issue £5,000, no matter what the model is asked. Limits written in the prompt are requests; limits written in the tool are controls.
+- **Budget every run at the door.** Tokens, seconds and pounds, enforced at the edge. Normal services fail by returning an error; agents fail by *continuing to try*, and the number set at ingress is what turns a loop into a cheap failure rather than an invoice.
+- **Checkpoint after every significant step.** This is what makes human approval practical: the run pauses overnight for a supervisor and resumes exactly where it stopped, instead of discarding the work and starting over.
+- **Validate with deterministic code, never with another model.** Schemas, ranges and business rules decide whether an answer may be acted on. A model asked to check a model gives you a confident second opinion on the same mistake.
+- **Make human approval a stop, not a notification.** Anything irreversible — a refund, a reroute that strands a pallet, a customer promise — halts and waits. A message in a channel that an agent has *already* refunded someone is an audit trail, not a control.
+- **Decide the compensating action for every side effect, in advance.** "It half worked" is the normal failure of a multi-step agent, not an edge case. If the agent books the reroute and then fails to cancel the original, someone must know what undoes it.
+- **Instrument before launch, append-only.** The same input can produce different behaviour on different days, so "why did it do that" is answerable only from a record nobody edited. Retrofitted logging cannot explain the incident that prompted it.
+- **Hold a golden set, and run it before and after every prompt change.** Fifty real exceptions with known-good outcomes. Without it, a one-word prompt edit is an unmeasured change to a system that acts on its own — which is how the chatbot pilot lost the desk's trust in the first place.
+
 ## How to explain it to a client
 **The situation.** Your client is the director of customer operations at an airline. When a flight cancels, 180 passengers need rebooking, and her agents work a queue by hand — open the itinerary, search alternatives, hold seats, phone or message the passenger. A bad weather day means hours of overtime, a collapsed satisfaction score, and passengers who found out from an app before anyone called them. She has been told "AI" is the answer and is sceptical.
 

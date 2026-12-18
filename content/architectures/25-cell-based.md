@@ -151,6 +151,19 @@ sequenceDiagram
 - Systems built around global data that every user shares (a single social graph, global leaderboards) — splitting into cells is hard.
 - Teams without strong automation for deployment and monitoring.
 
+## Design principles
+**The business scenario.** A digital bank has 4.1 million retail customers on one shared platform. Availability is 99.95%, which sounds respectable until you notice that every incident is a *total* incident — when card authorisation failed for eleven minutes in March, it failed for all 4.1 million, and the regulator asked for a written explanation. The engineering team is competent and the platform is modern; the problem is not reliability, it is that nothing limits how far a failure travels. Their new licence conditions set an explicit cap on how many customers one incident may affect.
+
+- **Choose the partition key before anything else.** Customer id, tenant, region — this is the decision you cannot reverse cheaply, because it determines what can never be queried together. Pick the dimension that matches how failure and load actually arrive, not how your data model happens to be shaped.
+- **A cell must be a complete, independent stack.** Its own compute, its own database, its own cache and queues. A cell that borrows anything from a neighbour is not a cell; it is a shard with better marketing, and it will fail in company.
+- **Nothing crosses cells. Nothing.** No shared database, no shared cache, no cross-cell transaction. The moment one cell reads another's data, the blast radius is every cell again and the licence condition is unmet.
+- **Keep the router the thinnest thing you can build.** It maps a partition key to a cell and does nothing else — no business logic, no enrichment, no database lookup. It is the one component shared by everyone, so it is the one component whose failure is total. Treat its simplicity as a hard requirement.
+- **Keep the control plane out of the request path.** Creating cells, migrating customers and rebalancing are control-plane jobs. If a customer's payment fails because the control plane is down, you have built a dependency you specifically set out not to have.
+- **Size the cell by blast radius first, cost second.** Work backwards from the licence condition: if no incident may affect more than 2% of customers, that fixes the maximum cell size and therefore the cell count. Then check the largest single customer still fits.
+- **Deploy cell by cell, always.** Cells exist so that a bad release reaches one of them. A pipeline that updates all cells at once throws away the entire benefit on the most common cause of outages — your own deployments.
+- **Prove it by killing a cell on purpose.** Regularly, in production. An untested blast radius is a hypothesis, and the regulator is asking for evidence, not architecture diagrams.
+- **Plan rebalancing before you need it.** Customers grow unevenly and one cell will become hot. Decide early how a customer moves between cells, and accept that this is the hardest operation in the whole design — far harder than creating a cell.
+
 ## How to explain it to a client
 **The situation.** Your client is the COO of a payroll SaaS serving 5,000 companies. On the 28th of last month — payday — a faulty release corrupted salary slips for **every customer at once**. It was fixed in forty minutes, but forty minutes on payday meant penalty clauses, a weekend of apologies, and two of her largest accounts now asking pointed questions about availability guarantees before renewal. She wants to know how to make sure the next bad release cannot reach everybody.
 

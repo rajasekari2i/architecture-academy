@@ -117,6 +117,19 @@ German online retailer **Otto** is often cited as an example: it rebuilt its sho
 - Products that need one seamless single-page app experience across all areas (separate UIs are harder to make feel identical).
 - Business areas that constantly need each other's data in real time.
 
+## Design principles
+**The business scenario.** A city council runs its resident portal as one application covering Council Tax, Waste & Recycling and Planning Applications. Three departments, three very different release appetites: waste wants weekly changes for route updates, planning is bound to statutory processes and changes twice a year. They share one deployment, so planning's caution sets everyone's pace. A failed waste release last winter took Council Tax offline during the January payment peak, and the three teams now negotiate every release in a weekly meeting nobody enjoys.
+
+- **A self-contained system is a whole application, not a layer.** Each one owns its UI, its logic and its data. If something has no user interface of its own, it is a service, and you are building [microservices](/architectures/microservices) — a different cost profile and a different operational burden.
+- **Own your data outright.** No shared database, no shared schema, not even a read-only view. Waste may know a property reference; it may not read the Council Tax tables. The shared database is the single decision that quietly turns three systems back into one.
+- **Integrate in the browser, with links.** A resident clicks from a Council Tax page to Waste & Recycling the way they click any link. This is the cheapest integration that exists, it needs no shared runtime, and it keeps the systems genuinely independent.
+- **Prefer a redirect over a shared JavaScript bundle.** Composing systems client-side couples their build pipelines and their upgrade cycles. If you must compose, compose server-side at the edge — and accept that you have just added a thing that can break all three.
+- **Communicate asynchronously between systems.** When a property changes owner, publish it and let the others react. A synchronous call between systems recreates the shared failure you split up to avoid, and it will be made at the worst possible moment.
+- **Each system must stay usable when its neighbours are down.** Planning should still accept applications when Waste is being redeployed — degraded, with a missing panel, but working. If it cannot, you have distribution without independence: all the cost, none of the benefit.
+- **One team owns one system, end to end.** Including its UI, its database and its on-call. The architecture exists to match the org chart; if two teams share a system, the boundary is in the wrong place.
+- **Share design, not code.** A common stylesheet and design tokens keep the portal feeling like one council. A shared component library becomes a shared release train, which is exactly what they are escaping.
+- **Keep the number of systems small.** Three is a good number. Each one costs a deployment, a database and an on-call rota, so the right count is the number of genuinely independent business capabilities — not the number of nouns. Below that threshold, a [modular monolith](/architectures/modular-monolith) is cheaper and honest.
+
 ## How to explain it to a client
 **The situation.** Your client is the managing director of an online retailer. Forty developers in four teams, one large application, one release every second Thursday. Three weeks ago a bug in product search took the whole site down for ninety minutes — on a sale day. Her CTO is now proposing microservices; her finance director has heard what that costs to run. She wants to know whether there is anything in between.
 

@@ -144,6 +144,19 @@ The model never needs to have been trained on the HR policy. When the policy cha
 - When the knowledge is small enough to include in the prompt directly — the search step adds complexity for nothing.
 - High-stakes answers with no human review — retrieval can still miss or mis-rank the right passage.
 
+## Design principles
+**The business scenario.** A water utility has 1,400 field engineers working from 9,000 pages of installation, isolation and safety procedures, revised by bulletin roughly monthly. Engineers currently phone a technical helpdesk, which is open 8am to 6pm; out-of-hours work runs on memory. A safety audit found engineers following a superseded isolation procedure that had been replaced fourteen months earlier. The documents are good — finding the right paragraph at the right moment is the problem, and being confidently wrong here is not an inconvenience, it is a safety incident.
+
+- **Retrieval quality is the system. The model is the smaller half.** Almost every bad RAG answer is a retrieval failure wearing a fluent sentence. Spend your effort on what comes back from the search, not on prompt wording.
+- **Chunk for meaning, not for a character count.** A procedure split mid-step produces an answer missing the step that makes it safe. Chunk on the document's own structure — section, procedure, step — and accept the uneven sizes.
+- **Carry metadata on every chunk: source, version, effective date, permissions.** This is what lets you filter out the superseded procedure instead of hoping the model prefers the newer one. It will not.
+- **Enforce permissions at retrieval, never in the prompt.** Filter before the model ever sees the content. A prompt asking the model not to reveal something it has already been given is not a control.
+- **Ground every claim, and cite it.** The engineer needs the procedure number and revision date, not a paraphrase. Citation is not decoration here; it is what converts an answer into something an auditor and an engineer can both check.
+- **"I don't know" must be a first-class, supported answer.** If retrieval finds nothing relevant above a confidence threshold, the system says so and offers the helpdesk. Forcing an answer from weak context is precisely how the fourteen-month-old procedure gets quoted again.
+- **Keep the index fresh, and make freshness someone's job.** A bulletin published on Monday must be retrievable on Monday, and the superseded version must stop being retrievable the same day. Expiry matters more than ingestion.
+- **Evaluate retrieval and generation separately.** Measure whether the right passage came back, then whether the answer used it faithfully. A single end-to-end score tells you something is wrong and nothing about which half.
+- **Treat the corpus as an attack surface.** Anything retrievable can steer the model, so ingest only from trusted, signed sources and quarantine the rest. This matters doubly when retrieval feeds an [agent](/architectures/agentic-ai) that can act on what it reads.
+
 ## How to explain it to a client
 **The situation.** Your client is the head of retail banking operations. Twelve hundred branch staff answer customer questions from policy documents that change by circular, sometimes weekly. An audit has just found staff quoting superseded document requirements to customers. The bank tried a chatbot last year; it answered confidently and was sometimes wrong, so nobody trusts it and nobody uses it.
 

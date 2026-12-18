@@ -27,15 +27,21 @@ design at build time. Never duplicate lesson prose into a component.
 
 Nothing enforces that order, or that every section is present — numbering and
 ids are computed from whatever H2s a file actually has. All 28 carry those six.
-`01-monolithic.md` carries *Design principles*. Three more carry an extra
-section: `14-soa.md` (*SOA vs Microservices*) and
+All 28 now carry *Design principles*, so the common shape is **seven** H2s.
+Two carry an extra comparison section: `14-soa.md` (*SOA vs Microservices*) and
 `28-agentic-ai.md` (*Agent topologies*) number through to 07, and
 `06-onion.md` carries **two** — *Design principles* and *Hexagonal vs Onion vs
 Clean* — numbering through to 08.
 
-**`Design principles` is emitted by 23 of the 28 lessons** — every lesson that
-existed at `91616f6`. The five written later (functional-core, scs, cell-based,
-rag, agentic-ai) do not have one yet; if the section matters, they are the gap. The
+**`Design principles` is emitted by all 28 lessons.** Twenty-three came back
+with the restore; the five written after the cut (functional-core, scs,
+cell-based, rag, agentic-ai) had theirs written to match. The shape is fixed
+and worth copying for any new lesson: a `**The business scenario.**` paragraph
+naming a specific company with real numbers and a specific pain, then **9
+bullets**, each a bold imperative followed by the reason and a consequence tied
+back to that scenario. Existing sections run 2.2-3.3KB, median 2,687 bytes and
+9 bullets. The scenario must differ from the one in *How to explain it to a
+client* on the same page — they sit two sections apart and repetition shows. The
 `principles` id lives in both CANONICAL tables, so the section gets its id and
 rail label for free.
 
@@ -468,7 +474,7 @@ blocks, all 28 lessons emit sections in template order with ids
 `meaning/diagram/layers/example/purpose/check/client` (soa and agentic-ai add a
 seventh section; onion adds `principles` plus a comparison section, so it runs
 to eight), prev/next walks 1→28 and ends at the Decision Guide, 825 internal
-links and all 247 search entries resolve, the seven level filters show
+links and all 252 search entries resolve, the seven level filters show
 4/6/3/6/4/3/2 cards, axe reports 0 WCAG 2.1 AA violations on every page type
 (including the open palette and the answered quiz), and no page overflows
 horizontally at 360/820/1440px.

@@ -102,6 +102,19 @@ The pattern is built into popular tools many developers already use:
 - Logic that must make many back-and-forth calls to outside systems mid-decision (the shell gets complicated).
 - Teams unfamiliar with the idea of pure functions, without time to learn it.
 
+## Design principles
+**The business scenario.** A payroll software company runs gross-to-net for 900 employers. The calculation is genuinely hard — tax bands, pension tiers, student loan plans, salary sacrifice, statutory pay — and it changes every April. Today those rules are spread through code that also reads the database, calls the pension provider's API and stamps `now()` in four places. Nobody can test a rule change without a database, so the April release is tested by running last month's payroll and eyeballing the diff. Last year two employees were underpaid and it took a week to explain why.
+
+- **Push decisions inward, push effects outward.** Every `if` about the business belongs in the core; every read, write, send and log belongs in the shell. The test for a line of code is simple: does it *decide* something, or does it *do* something to the world?
+- **The core returns a description of the work, not the work.** Instead of saving a payslip, the core returns "this payslip, these deductions, this BACS instruction". The shell carries it out. That one inversion is what makes the rules inspectable before anything irreversible happens.
+- **No clock, no randomness, no I/O in the core — pass them in.** `now()` inside a calculation is a hidden input that makes the same payroll produce different answers on different days. The pay date is an argument, not an ambient fact.
+- **Make the core total: return outcomes, don't throw them.** "This employee's NI category is invalid" is a result the business cares about, not an exception. Returning it keeps the whole payroll running and reportable instead of aborting on employee 400 of 900.
+- **Test the core with values, not mocks.** Thousands of rule cases run in milliseconds with no database and no network. If a test needs a mock, the thing it is testing has drifted out of the core.
+- **Keep the shell boring enough to read in one sitting.** It fetches, calls the core once, writes the results. If the shell grows branches, business logic has leaked outward — that is the main failure mode, and it is visible in a diff.
+- **Resist "just one quick query" in the core.** It is always one query, and it is always the beginning of the end. If the core needs more data, the shell fetches it first and hands it over.
+- **Let the shell own retries, timeouts and partial failure.** The pension API will time out. That is an effects problem, and keeping it at the edge means a flaky supplier can never corrupt a calculation.
+- **The measurable test of success:** can you run the complete April rule set, for every employer, with no database and no network? If yes, the core is real. This is the same instinct as [Hexagonal](/architectures/hexagonal), applied to functions rather than to modules.
+
 ## How to explain it to a client
 **The situation.** Your client runs a motor insurance business. Pricing changes often — a new regulation, a new no-claims band, a city-level loading — and every change is slow and frightening, because nobody can say with confidence what else it affects. The last rate change took three weeks and still produced two wrong quotes in the first week.
 
