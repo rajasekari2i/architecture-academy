@@ -27,12 +27,14 @@ design at build time. Never duplicate lesson prose into a component.
 
 Nothing enforces that order, or that every section is present — numbering and
 ids are computed from whatever H2s a file actually has. All 28 carry those six.
-Three carry an extra section: `14-soa.md` (*SOA vs Microservices*) and
+`01-monolithic.md` carries *Design principles*. Three more carry an extra
+section: `14-soa.md` (*SOA vs Microservices*) and
 `28-agentic-ai.md` (*Agent topologies*) number through to 07, and
 `06-onion.md` carries **two** — *Design principles* and *Hexagonal vs Onion vs
 Clean* — numbering through to 08.
 
-**`Design principles` is emitted by exactly one lesson: `06-onion.md`.** The
+**`Design principles` is emitted by two lessons so far: `01-monolithic.md`
+and `06-onion.md`.** The
 `principles` id lives in both CANONICAL tables, so a lesson that wants the
 section gets the right id and rail label for free — onion proves the path still
 works end to end. An earlier revision of this site had that section in *every*
@@ -104,9 +106,9 @@ number down through `[data-progress-total]`; the tick grid gets `--ticks` /
 ## What a lesson has to contain
 
 Most lessons come from the content pack and share one shape and one rough
-size: **six H2s, 2,800-5,900 bytes**. Five no longer do — onion (17.9KB),
-tomato (18.8KB), cell-based, rag and agentic-ai (45KB) carry the deeper
-treatment, either restored from `91616f6` or written since. Check which
+size: **six H2s, 2,800-5,900 bytes**. Seven no longer do — monolithic (14.7KB)
+and onion (17.9KB) restored from `91616f6`, plus tomato, cell-based, rag,
+scs and agentic-ai (47KB) written or deepened since. Check which
 neighbourhood a lesson is in before matching its depth; the band below
 describes the pack, not those five, with the five newest (Functional Core,
 Self-Contained Systems, Cell-Based, RAG, Agentic AI) at the top of that range.
