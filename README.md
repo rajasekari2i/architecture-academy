@@ -48,6 +48,7 @@ Diagrams come from the committed `diagrams/` cache, so an ordinary build needs
 no browser. You only need Chromium (`npx playwright install chromium`) if you
 edit a diagram and have to re-render it.
 
+
 ```bash
 npm install
 npm run dev     # http://localhost:4321
