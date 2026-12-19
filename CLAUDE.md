@@ -205,12 +205,12 @@ markdown config, run `npm run clean` first** — otherwise the cached HTML is
 reused and the change appears to do nothing. This bites `astro dev` as well as
 `astro build`: restart the dev server after `npm run clean`, or it will keep
 serving markdown rendered by the previous version of the plugins. A cold build
-takes ~13-20s (Mermaid renders 60 diagrams in headless Chromium); a warm one
+takes ~13-20s (Mermaid renders 59 diagrams in headless Chromium); a warm one
 ~1s, and a cold dev server needs ~15s before the first lesson page is ready.
 
 ## Diagrams
 
-The site renders **77 diagrams** — 60 Mermaid plus 17 hand-authored SVG — two per
+The site renders **77 diagrams** — 59 Mermaid plus 18 hand-authored SVG — two per
 lesson, one on the roadmap and two on the decision guide, plus the extra `###`
 panels on MVC/MVP/MVVM (3), Tomato (2) and Agentic AI (**13** — one platform
 diagram, seven layer diagrams and five topologies):
@@ -283,10 +283,10 @@ than shrink — on a 360px phone a wide diagram still measures ~0.35 of natural
 size. That is the pre-existing mobile trade-off and is deliberate: raising it
 buys readability at the cost of much more scrolling.
 
-**Seventeen diagrams are hand-authored inline SVG: Onion, Clean, Vertical
-Slice, Space-Based, Functional Core Imperative Shell, Self-Contained Systems,
-Cell-Based, RAG, Tomato, and all eight on Agentic AI (the platform diagram plus
-the seven layer diagrams).**
+**Eighteen diagrams are hand-authored inline SVG: Onion, Clean, Vertical
+Slice, Space-Based, Modular Monolith, Functional Core Imperative Shell,
+Self-Contained Systems, Cell-Based, RAG, Tomato, and all eight on Agentic AI
+(the platform diagram plus the seven layer diagrams).**
 It is two concentric circles — the functional core inside the imperative shell,
 with arrows leaving the ring outward to the database, APIs, the clock and
 email. Mermaid lays nodes out but does not let you place them, so it cannot
@@ -328,6 +328,14 @@ database directly, which contradicts the rule the diagram exists to state.
 Redrawn from the diagram in Siva Prasad Reddy's original "Tomato Architecture"
 post, including its three handwritten callouts.
 
+Modular Monolith bonds an **API strip to each module's right edge** inside a
+dashed one-deployment boundary, drawn from the reference diagram the user
+supplied. Mermaid cannot attach a sub-block to a node's edge, so its version
+put "Public API" and "Internal code" *inside* each subgraph and chained
+`Users -> app -> schemas` top to bottom, which read as a pipeline. Amber marks
+the API strip for the same reason it marks a gate elsewhere: it is the only
+way in.
+
 Agentic AI has two **cross-cutting bands** — policy/guardrails and
 observability — that span every layer above them, and a **policy gate standing
 between the runtime and the tool layer** rather than after it. Both are the
@@ -364,8 +372,9 @@ Space-Based.
 real hast elements so `rehype-diagram-frames` frames it like any other diagram,
 and `.rings` / `.scs` / `.cells` / `.rag` / `.tomato` / `.agent` / `.lay` / `.slices` / `.space` in `lesson.css` colour them from
 the design tokens, so no colour is hardcoded. `.scs`, `.cells`,
-all nine are in use today — `.rings` (Onion, Clean), `.scs`, `.cells`, `.rag`,
-`.tomato`, `.agent`, `.lay`, `.slices` (Vertical Slice) and `.space`. Two markdown rules apply: **no blank line inside the SVG**
+all ten are in use today — `.rings` (Onion, Clean), `.scs`, `.cells`, `.rag`,
+`.tomato`, `.agent`, `.lay`, `.slices` (Vertical Slice), `.space` and
+`.modmono`. Two markdown rules apply: **no blank line inside the SVG**
 (a blank line ends the HTML block and the rest becomes stray paragraphs) and
 **a blank line after `</svg>`** (without it the following `**Explanation:**` is
 swallowed and the plugin throws). In `.slices`, paint order is document order.

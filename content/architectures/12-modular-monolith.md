@@ -25,26 +25,74 @@ What you get is the **organisational** benefit of microservices — clear owners
 **The thing it buys that is hardest to value correctly is optionality.** You are not choosing "never microservices". You are deferring the decision until you have evidence, and making the eventual split cheap by drawing the seams now. Shopify, GitHub, Basecamp and Zendesk all run large systems this way — not because they cannot do microservices, but because they did not need to pay for them.
 
 ## Architecture diagram
-```mermaid
-flowchart TB
-    U["Users"] --> API
-    subgraph API["Single application<br>one deployment"]
-        subgraph M1["Catalog module"]
-            P1["Public API"] --- I1["Internal code"]
-        end
-        subgraph M2["Orders module"]
-            P2["Public API"] --- I2["Internal code"]
-        end
-        subgraph M3["Payments module"]
-            P3["Public API"] --- I3["Internal code"]
-        end
-        M2 -- "calls public API" --> M1
-        M2 -- "OrderPlaced event" --> M3
-    end
-    I1 --> D1[("catalog schema")]
-    I2 --> D2[("orders schema")]
-    I3 --> D3[("payments schema")]
-```
+<svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" class="modmono" role="img" aria-label="Three clients on the left — web app, mobile app and partner API — all reach one entry point. Inside a dashed boundary labelled Modular Monolith, one process and one deployment, six modules sit in a two by three grid: Catalog, Orders, Payments, Cart, Shipping and Reporting. Each module has an API strip bonded to its right edge, and that strip is the only way in. Two arrows inside the boundary show the only permitted conversations: Orders calls Catalog through its API, and Cart reaches Payments through its API by publishing an event. One arrow leaves the boundary to a database box holding one schema per module.">
+<rect class="mm__client" x="14" y="120" width="106" height="48" rx="6" />
+<text class="mm__label" x="67" y="149" text-anchor="middle">Web app</text>
+<rect class="mm__client" x="14" y="186" width="106" height="48" rx="6" />
+<text class="mm__label" x="67" y="215" text-anchor="middle">Mobile app</text>
+<rect class="mm__client" x="14" y="252" width="106" height="48" rx="6" />
+<text class="mm__label" x="67" y="281" text-anchor="middle">Partner API</text>
+<path class="mm__link" d="M120 144 C 136 152, 140 172, 144 184" marker-end="url(#mm-head)" />
+<path class="mm__link" d="M120 210 H144" marker-end="url(#mm-head)" />
+<path class="mm__link" d="M120 276 C 136 268, 140 248, 144 236" marker-end="url(#mm-head)" />
+<rect class="mm__gate" x="150" y="174" width="94" height="72" rx="8" />
+<text class="mm__label" x="197" y="202" text-anchor="middle">One entry</text>
+<text class="mm__label" x="197" y="218" text-anchor="middle">point</text>
+<text class="mm__sub" x="197" y="236" text-anchor="middle">web + API</text>
+<path class="mm__link" d="M244 210 H258" marker-end="url(#mm-head)" />
+<rect class="mm__boundary" x="264" y="70" width="380" height="330" rx="10" />
+<text class="mm__btitle" x="454" y="92" text-anchor="middle">Modular Monolith</text>
+<text class="mm__sub" x="454" y="108" text-anchor="middle">one process · one deployment · one release</text>
+<rect class="mm__mod" x="278" y="124" width="86" height="52" rx="5" />
+<text class="mm__label" x="321" y="155" text-anchor="middle">Catalog</text>
+<rect class="mm__api" x="364" y="124" width="40" height="52" rx="5" />
+<text class="mm__apilabel" x="384" y="155" text-anchor="middle">API</text>
+<rect class="mm__mod" x="510" y="124" width="86" height="52" rx="5" />
+<text class="mm__label" x="553" y="155" text-anchor="middle">Orders</text>
+<rect class="mm__api" x="596" y="124" width="40" height="52" rx="5" />
+<text class="mm__apilabel" x="616" y="155" text-anchor="middle">API</text>
+<rect class="mm__mod" x="278" y="192" width="86" height="52" rx="5" />
+<text class="mm__label" x="321" y="223" text-anchor="middle">Payments</text>
+<rect class="mm__api" x="364" y="192" width="40" height="52" rx="5" />
+<text class="mm__apilabel" x="384" y="223" text-anchor="middle">API</text>
+<rect class="mm__mod" x="510" y="192" width="86" height="52" rx="5" />
+<text class="mm__label" x="553" y="223" text-anchor="middle">Cart</text>
+<rect class="mm__api" x="596" y="192" width="40" height="52" rx="5" />
+<text class="mm__apilabel" x="616" y="223" text-anchor="middle">API</text>
+<rect class="mm__mod" x="278" y="260" width="86" height="52" rx="5" />
+<text class="mm__label" x="321" y="291" text-anchor="middle">Shipping</text>
+<rect class="mm__api" x="364" y="260" width="40" height="52" rx="5" />
+<text class="mm__apilabel" x="384" y="291" text-anchor="middle">API</text>
+<rect class="mm__mod" x="510" y="260" width="86" height="52" rx="5" />
+<text class="mm__label" x="553" y="291" text-anchor="middle">Reporting</text>
+<rect class="mm__api" x="596" y="260" width="40" height="52" rx="5" />
+<text class="mm__apilabel" x="616" y="291" text-anchor="middle">API</text>
+<path class="mm__link" d="M510 150 H410" marker-end="url(#mm-head)" />
+<text class="mm__edge" x="457" y="140" text-anchor="middle">calls its API</text>
+<path class="mm__evt" d="M510 218 H410" marker-end="url(#mm-head)" />
+<text class="mm__edge" x="457" y="208" text-anchor="middle">publishes an event</text>
+<text class="mm__note" x="454" y="362" text-anchor="middle">a module may call another’s API or publish an event —</text>
+<text class="mm__note" x="454" y="378" text-anchor="middle">never reach into its internals, never into its tables</text>
+<path class="mm__link" d="M644 218 H666" marker-end="url(#mm-head)" />
+<text class="mm__sub" x="740" y="106" text-anchor="middle">One database system</text>
+<rect class="mm__dbbox" x="672" y="116" width="136" height="200" rx="8" />
+<rect class="mm__schema" x="684" y="130" width="112" height="24" rx="4" />
+<text class="mm__note" x="740" y="146" text-anchor="middle">catalog schema</text>
+<rect class="mm__schema" x="684" y="160" width="112" height="24" rx="4" />
+<text class="mm__note" x="740" y="176" text-anchor="middle">orders schema</text>
+<rect class="mm__schema" x="684" y="190" width="112" height="24" rx="4" />
+<text class="mm__note" x="740" y="206" text-anchor="middle">payments schema</text>
+<rect class="mm__schema" x="684" y="220" width="112" height="24" rx="4" />
+<text class="mm__note" x="740" y="236" text-anchor="middle">cart schema</text>
+<rect class="mm__schema" x="684" y="250" width="112" height="24" rx="4" />
+<text class="mm__note" x="740" y="266" text-anchor="middle">shipping schema</text>
+<rect class="mm__schema" x="684" y="280" width="112" height="24" rx="4" />
+<text class="mm__note" x="740" y="296" text-anchor="middle">reporting schema</text>
+<text class="mm__note" x="740" y="338" text-anchor="middle">one schema per module —</text>
+<text class="mm__note" x="740" y="354" text-anchor="middle">no module reads another’s</text>
+<defs><marker id="mm-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mm__head" d="M0 0 L10 5 L0 10 z" /></marker></defs>
+</svg>
+
 **Explanation:** All modules run in the same process and are released together, so it stays as simple to operate as a monolith. But each module owns its own data (separate schema or tables) and exposes a small public API. This gives most of the organisational benefits of microservices without network complexity.
 
 **What to notice:**
